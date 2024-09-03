@@ -1,0 +1,42 @@
+//Designing this module is to avoid mux clock, then in module local_ring_data we don't need to mux clock. We can use the same clock source.
+module convert_2_ring_data( 
+             
+			 output reg wrreq,
+			 output reg [175:0] eth_data,
+			 output reg rdreq,
+			 
+			 input [175:0] data,
+			 input valid,
+			 input clk
+             ); 
+
+localparam 
+    start = 2'b00,
+	read_write  = 2'b01;
+	
+reg[1:0] sm = start;
+			 
+always @(posedge clk)  
+begin
+    case (sm) 
+        start: begin
+		    wrreq <= 1'b0;
+	        if (valid) begin
+                rdreq <= 1'b1;
+				sm <= read_write;
+            end			
+			else begin
+			    rdreq <= 1'b0;
+			end
+	    end
+	    
+		read_write: begin
+		    rdreq <= 1'b0;
+		    eth_data[175:0] <= data[175:0];    
+		    wrreq <= 1'b1;
+			sm <= start;
+		end
+    endcase    
+
+end	 
+endmodule                     

@@ -1,0 +1,38 @@
+
+
+E:/RLH_SFP/Dev/tse.v
+
+Nov 25 11AM:01:58>: Megafunction Triple Speed Ethernet v11.0 is not listed in any 
+wizard.lst file in the specified library path(s).Wizard launch aborted
+
+E:/RLH_SFP/Dev/tse.v
+
+Nov 25 11AM:02:02>: Megafunction Triple Speed Ethernet v11.0 is not listed in any 
+wizard.lst file in the specified library path(s).Wizard launch aborted
+
+E:/RLH_SFP/Dev/tse.v
+
+Nov 25 11AM:02:04>: Megafunction Triple Speed Ethernet v11.0 is not listed in any 
+wizard.lst file in the specified library path(s).Wizard launch aborted
+
+E:/RLH_SFP/Dev/tse.v
+
+Nov 25 11AM:02:06>: Megafunction Triple Speed Ethernet v11.0 is not listed in any 
+wizard.lst file in the specified library path(s).Wizard launch aborted
+
+E:/RLH_SFP/Dev/tse.v
+
+Nov 25 11AM:02:06>: Megafunction Triple Speed Ethernet v11.0 is not listed in any 
+wizard.lst file in the specified library path(s).Wizard launch aborted
+
+E:/RLH_SFP/Dev_1000M_FIBER/gmii_rgmii.v
+
+Apr 05 01PM:23:33>: The following design file, which has identical name but a different extension 
+from the specified variation file, already exists in the working directory:
+
+gmii_rgmii.bdf
+
+This may create a conflict of design files and/or lead to undesirable side
+effects.
+
+Is it OK to continue file generation?

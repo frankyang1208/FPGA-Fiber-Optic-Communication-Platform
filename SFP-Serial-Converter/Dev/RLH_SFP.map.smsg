@@ -1,0 +1,2 @@
+Warning (10268): Verilog HDL information at recover_serial_data.v(116): always construct contains both blocking and non-blocking assignments File: F:/Development/RLH_SFP/SFP-Serial-Converter/Dev/recover_serial_data.v Line: 116
+Warning (14284): Synthesized away the following node(s):

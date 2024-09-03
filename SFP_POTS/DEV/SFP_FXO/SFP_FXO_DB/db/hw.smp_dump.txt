@@ -1,0 +1,52 @@
+
+State Machine - |hw|phone_task:inst14|fs_state
+Name fs_state.FS_SET_RC fs_state.FS_CHECK_RC fs_state.FS_GET_RC fs_state.FS_DELAY fs_state.FS_RESET 
+fs_state.FS_RESET 0 0 0 0 0 
+fs_state.FS_DELAY 0 0 0 1 1 
+fs_state.FS_GET_RC 0 0 1 0 1 
+fs_state.FS_CHECK_RC 0 1 0 0 1 
+fs_state.FS_SET_RC 1 0 0 0 1 
+
+State Machine - |hw|phone_task:inst22|fs_state
+Name fs_state.FS_SET_RC fs_state.FS_CHECK_RC fs_state.FS_GET_RC fs_state.FS_DELAY fs_state.FS_RESET 
+fs_state.FS_RESET 0 0 0 0 0 
+fs_state.FS_DELAY 0 0 0 1 1 
+fs_state.FS_GET_RC 0 0 1 0 1 
+fs_state.FS_CHECK_RC 0 1 0 0 1 
+fs_state.FS_SET_RC 1 0 0 0 1 
+
+State Machine - |hw|phone_task:inst26|fs_state
+Name fs_state.FS_SET_RC fs_state.FS_CHECK_RC fs_state.FS_GET_RC fs_state.FS_DELAY fs_state.FS_RESET 
+fs_state.FS_RESET 0 0 0 0 0 
+fs_state.FS_DELAY 0 0 0 1 1 
+fs_state.FS_GET_RC 0 0 1 0 1 
+fs_state.FS_CHECK_RC 0 1 0 0 1 
+fs_state.FS_SET_RC 1 0 0 0 1 
+
+State Machine - |hw|phone_task:inst5|fs_state
+Name fs_state.FS_SET_RC fs_state.FS_CHECK_RC fs_state.FS_GET_RC fs_state.FS_DELAY fs_state.FS_RESET 
+fs_state.FS_RESET 0 0 0 0 0 
+fs_state.FS_DELAY 0 0 0 1 1 
+fs_state.FS_GET_RC 0 0 1 0 1 
+fs_state.FS_CHECK_RC 0 1 0 0 1 
+fs_state.FS_SET_RC 1 0 0 0 1 
+
+State Machine - |hw|receiver:inst|rx_state
+Name rx_state.FS_CAL_CRC rx_state.FS_RX_CRC rx_state.FS_RX_FRAME rx_state.FS_CHECK_HEAD rx_state.FS_WR_FIFO 
+rx_state.FS_CHECK_HEAD 0 0 0 0 0 
+rx_state.FS_RX_FRAME 0 0 1 1 0 
+rx_state.FS_RX_CRC 0 1 0 1 0 
+rx_state.FS_CAL_CRC 1 0 0 1 0 
+rx_state.FS_WR_FIFO 0 0 0 1 1 
+
+State Machine - |hw|reset:inst13|state
+Name state.FS_RESET_START state.FS_RST_END state.FS_KEEP_LOW_RST 
+state.FS_RESET_START 0 0 0 
+state.FS_KEEP_LOW_RST 1 0 1 
+state.FS_RST_END 1 1 0 
+
+State Machine - |hw|transmitter:inst12|tx_state
+Name tx_state.REQ_DATA tx_state.TX_DATA tx_state.GET_DATA 
+tx_state.REQ_DATA 0 0 0 
+tx_state.GET_DATA 1 0 1 
+tx_state.TX_DATA 1 1 0 

@@ -1,0 +1,1 @@
+create_generated_clock -name any_name -source [get_ports {clk}] -divide_by 2 [get_ports {div}]

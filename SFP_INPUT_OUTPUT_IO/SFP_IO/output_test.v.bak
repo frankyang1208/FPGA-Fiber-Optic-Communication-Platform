@@ -1,0 +1,8 @@
+module output_test(
+   output wire [3:0] led,
+   output wire [3:0] relay
+);
+
+
+assign led   = conn? 4'b1111 : 4'b0; 
+assign relay = conn? 4'b1111 : 4'h0;

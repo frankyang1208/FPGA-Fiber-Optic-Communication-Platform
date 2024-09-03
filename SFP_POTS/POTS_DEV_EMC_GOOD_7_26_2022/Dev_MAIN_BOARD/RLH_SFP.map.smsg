@@ -1,0 +1,11 @@
+Warning (10268): Verilog HDL information at transmitter.v(47): always construct contains both blocking and non-blocking assignments File: F:/Development/RLH_SFP/SFP_POTS/POTS_DEV_EMC_GOOD_7_26_2022/Dev_MAIN_BOARD/transmitter.v Line: 47
+Warning (10268): Verilog HDL information at ipsend.v(83): always construct contains both blocking and non-blocking assignments File: F:/Development/RLH_SFP/SFP_POTS/POTS_DEV_EMC_GOOD_7_26_2022/Dev_MAIN_BOARD/ipsend.v Line: 83
+Warning (10268): Verilog HDL information at ipreceive.v(77): always construct contains both blocking and non-blocking assignments File: F:/Development/RLH_SFP/SFP_POTS/POTS_DEV_EMC_GOOD_7_26_2022/Dev_MAIN_BOARD/ipreceive.v Line: 77
+Warning (10273): Verilog HDL warning at sfp_pin_mux.v(40): extended using "x" or "z" File: F:/Development/RLH_SFP/SFP_POTS/POTS_DEV_EMC_GOOD_7_26_2022/Dev_MAIN_BOARD/sfp_pin_mux.v Line: 40
+Warning (10273): Verilog HDL warning at sfp_pin_mux.v(41): extended using "x" or "z" File: F:/Development/RLH_SFP/SFP_POTS/POTS_DEV_EMC_GOOD_7_26_2022/Dev_MAIN_BOARD/sfp_pin_mux.v Line: 41
+Warning (10268): Verilog HDL information at receiver.v(48): always construct contains both blocking and non-blocking assignments File: F:/Development/RLH_SFP/SFP_POTS/POTS_DEV_EMC_GOOD_7_26_2022/Dev_MAIN_BOARD/receiver.v Line: 48
+Warning (10030): Net "mac_addr.data_a" at ipsend.v(29) has no driver or initial value, using a default initial value '0' File: F:/Development/RLH_SFP/SFP_POTS/POTS_DEV_EMC_GOOD_7_26_2022/Dev_MAIN_BOARD/ipsend.v Line: 29
+Warning (10030): Net "mac_addr.waddr_a" at ipsend.v(29) has no driver or initial value, using a default initial value '0' File: F:/Development/RLH_SFP/SFP_POTS/POTS_DEV_EMC_GOOD_7_26_2022/Dev_MAIN_BOARD/ipsend.v Line: 29
+Warning (10030): Net "mac_addr.we_a" at ipsend.v(29) has no driver or initial value, using a default initial value '0' File: F:/Development/RLH_SFP/SFP_POTS/POTS_DEV_EMC_GOOD_7_26_2022/Dev_MAIN_BOARD/ipsend.v Line: 29
+Warning (14284): Synthesized away the following node(s):
+Warning (12241): 1 hierarchies have connectivity warnings - see the Connectivity Checks report folder

@@ -1,0 +1,245 @@
+------------------------------------------------------------
+Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1000mV 100C Model Setup 'inst21|altpll_component|auto_generated|pll1|clk[0]'
+Slack : -1.370
+TNS   : -50.882
+
+Type  : Slow 1000mV 100C Model Setup 'inst101|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 0.000
+TNS   : 0.000
+
+Type  : Slow 1000mV 100C Model Setup 'inst101|altpll_component|auto_generated|pll1|clk[3]'
+Slack : 5.514
+TNS   : 0.000
+
+Type  : Slow 1000mV 100C Model Setup 'inst101|altpll_component|auto_generated|pll1|clk[2]'
+Slack : 494.378
+TNS   : 0.000
+
+Type  : Slow 1000mV 100C Model Hold 'inst21|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 0.314
+TNS   : 0.000
+
+Type  : Slow 1000mV 100C Model Hold 'inst101|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 0.406
+TNS   : 0.000
+
+Type  : Slow 1000mV 100C Model Hold 'inst101|altpll_component|auto_generated|pll1|clk[3]'
+Slack : 0.452
+TNS   : 0.000
+
+Type  : Slow 1000mV 100C Model Hold 'inst101|altpll_component|auto_generated|pll1|clk[2]'
+Slack : 0.530
+TNS   : 0.000
+
+Type  : Slow 1000mV 100C Model Recovery 'inst101|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 0.274
+TNS   : 0.000
+
+Type  : Slow 1000mV 100C Model Recovery 'inst21|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 0.580
+TNS   : 0.000
+
+Type  : Slow 1000mV 100C Model Recovery 'inst101|altpll_component|auto_generated|pll1|clk[3]'
+Slack : 6.449
+TNS   : 0.000
+
+Type  : Slow 1000mV 100C Model Removal 'inst21|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 0.768
+TNS   : 0.000
+
+Type  : Slow 1000mV 100C Model Removal 'inst101|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 1.686
+TNS   : 0.000
+
+Type  : Slow 1000mV 100C Model Removal 'inst101|altpll_component|auto_generated|pll1|clk[3]'
+Slack : 2.695
+TNS   : 0.000
+
+Type  : Slow 1000mV 100C Model Minimum Pulse Width 'inst101|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 3.000
+TNS   : 0.000
+
+Type  : Slow 1000mV 100C Model Minimum Pulse Width 'inst21|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 3.000
+TNS   : 0.000
+
+Type  : Slow 1000mV 100C Model Minimum Pulse Width 'RX_CLK'
+Slack : 3.961
+TNS   : 0.000
+
+Type  : Slow 1000mV 100C Model Minimum Pulse Width 'inst101|altpll_component|auto_generated|pll1|clk[3]'
+Slack : 4.672
+TNS   : 0.000
+
+Type  : Slow 1000mV 100C Model Minimum Pulse Width 'CLOCK'
+Slack : 19.960
+TNS   : 0.000
+
+Type  : Slow 1000mV 100C Model Minimum Pulse Width 'inst101|altpll_component|auto_generated|pll1|clk[2]'
+Slack : 249.675
+TNS   : 0.000
+
+Type  : Slow 1000mV -40C Model Setup 'inst21|altpll_component|auto_generated|pll1|clk[0]'
+Slack : -1.058
+TNS   : -20.784
+
+Type  : Slow 1000mV -40C Model Setup 'inst101|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 0.380
+TNS   : 0.000
+
+Type  : Slow 1000mV -40C Model Setup 'inst101|altpll_component|auto_generated|pll1|clk[3]'
+Slack : 5.621
+TNS   : 0.000
+
+Type  : Slow 1000mV -40C Model Setup 'inst101|altpll_component|auto_generated|pll1|clk[2]'
+Slack : 494.660
+TNS   : 0.000
+
+Type  : Slow 1000mV -40C Model Hold 'inst21|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 0.452
+TNS   : 0.000
+
+Type  : Slow 1000mV -40C Model Hold 'inst101|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 0.487
+TNS   : 0.000
+
+Type  : Slow 1000mV -40C Model Hold 'inst101|altpll_component|auto_generated|pll1|clk[3]'
+Slack : 0.488
+TNS   : 0.000
+
+Type  : Slow 1000mV -40C Model Hold 'inst101|altpll_component|auto_generated|pll1|clk[2]'
+Slack : 0.506
+TNS   : 0.000
+
+Type  : Slow 1000mV -40C Model Recovery 'inst101|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 0.261
+TNS   : 0.000
+
+Type  : Slow 1000mV -40C Model Recovery 'inst21|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 0.693
+TNS   : 0.000
+
+Type  : Slow 1000mV -40C Model Recovery 'inst101|altpll_component|auto_generated|pll1|clk[3]'
+Slack : 6.542
+TNS   : 0.000
+
+Type  : Slow 1000mV -40C Model Removal 'inst21|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 0.838
+TNS   : 0.000
+
+Type  : Slow 1000mV -40C Model Removal 'inst101|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 1.673
+TNS   : 0.000
+
+Type  : Slow 1000mV -40C Model Removal 'inst101|altpll_component|auto_generated|pll1|clk[3]'
+Slack : 2.577
+TNS   : 0.000
+
+Type  : Slow 1000mV -40C Model Minimum Pulse Width 'inst101|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 3.000
+TNS   : 0.000
+
+Type  : Slow 1000mV -40C Model Minimum Pulse Width 'inst21|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 3.000
+TNS   : 0.000
+
+Type  : Slow 1000mV -40C Model Minimum Pulse Width 'RX_CLK'
+Slack : 3.940
+TNS   : 0.000
+
+Type  : Slow 1000mV -40C Model Minimum Pulse Width 'inst101|altpll_component|auto_generated|pll1|clk[3]'
+Slack : 4.662
+TNS   : 0.000
+
+Type  : Slow 1000mV -40C Model Minimum Pulse Width 'CLOCK'
+Slack : 19.940
+TNS   : 0.000
+
+Type  : Slow 1000mV -40C Model Minimum Pulse Width 'inst101|altpll_component|auto_generated|pll1|clk[2]'
+Slack : 249.665
+TNS   : 0.000
+
+Type  : Fast 1000mV -40C Model Setup 'inst21|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 1.040
+TNS   : 0.000
+
+Type  : Fast 1000mV -40C Model Setup 'inst101|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 1.862
+TNS   : 0.000
+
+Type  : Fast 1000mV -40C Model Setup 'inst101|altpll_component|auto_generated|pll1|clk[3]'
+Slack : 7.514
+TNS   : 0.000
+
+Type  : Fast 1000mV -40C Model Setup 'inst101|altpll_component|auto_generated|pll1|clk[2]'
+Slack : 496.864
+TNS   : 0.000
+
+Type  : Fast 1000mV -40C Model Hold 'inst21|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 0.248
+TNS   : 0.000
+
+Type  : Fast 1000mV -40C Model Hold 'inst101|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 0.265
+TNS   : 0.000
+
+Type  : Fast 1000mV -40C Model Hold 'inst101|altpll_component|auto_generated|pll1|clk[3]'
+Slack : 0.272
+TNS   : 0.000
+
+Type  : Fast 1000mV -40C Model Hold 'inst101|altpll_component|auto_generated|pll1|clk[2]'
+Slack : 0.279
+TNS   : 0.000
+
+Type  : Fast 1000mV -40C Model Recovery 'inst101|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 1.930
+TNS   : 0.000
+
+Type  : Fast 1000mV -40C Model Recovery 'inst21|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 1.991
+TNS   : 0.000
+
+Type  : Fast 1000mV -40C Model Recovery 'inst101|altpll_component|auto_generated|pll1|clk[3]'
+Slack : 7.957
+TNS   : 0.000
+
+Type  : Fast 1000mV -40C Model Removal 'inst21|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 0.340
+TNS   : 0.000
+
+Type  : Fast 1000mV -40C Model Removal 'inst101|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 0.905
+TNS   : 0.000
+
+Type  : Fast 1000mV -40C Model Removal 'inst101|altpll_component|auto_generated|pll1|clk[3]'
+Slack : 1.467
+TNS   : 0.000
+
+Type  : Fast 1000mV -40C Model Minimum Pulse Width 'inst101|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 3.000
+TNS   : 0.000
+
+Type  : Fast 1000mV -40C Model Minimum Pulse Width 'inst21|altpll_component|auto_generated|pll1|clk[0]'
+Slack : 3.000
+TNS   : 0.000
+
+Type  : Fast 1000mV -40C Model Minimum Pulse Width 'RX_CLK'
+Slack : 3.741
+TNS   : 0.000
+
+Type  : Fast 1000mV -40C Model Minimum Pulse Width 'inst101|altpll_component|auto_generated|pll1|clk[3]'
+Slack : 4.641
+TNS   : 0.000
+
+Type  : Fast 1000mV -40C Model Minimum Pulse Width 'CLOCK'
+Slack : 19.741
+TNS   : 0.000
+
+Type  : Fast 1000mV -40C Model Minimum Pulse Width 'inst101|altpll_component|auto_generated|pll1|clk[2]'
+Slack : 249.762
+TNS   : 0.000
+
+------------------------------------------------------------

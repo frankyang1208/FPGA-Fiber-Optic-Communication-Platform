@@ -1,0 +1,17 @@
+module div2(
+   output reg div,
+   input       clk
+); 
+           
+//===============================================	                                                        
+//  
+reg [1:0] cnt;
+
+
+always @(posedge clk) 
+begin
+      cnt <= cnt + 1'b1;
+      div <= cnt[1];  
+end
+
+endmodule 

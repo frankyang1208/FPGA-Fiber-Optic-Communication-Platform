@@ -1,0 +1,1745 @@
+Analysis & Synthesis report for hw
+Fri Jun 14 11:06:00 2024
+Quartus Prime Version 20.1.0 Build 711 06/05/2020 SJ Standard Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Analysis & Synthesis RAM Summary
+  9. Analysis & Synthesis IP Cores Summary
+ 10. State Machine - |hw|phone_task:inst14|fs_state
+ 11. State Machine - |hw|phone_task:inst22|fs_state
+ 12. State Machine - |hw|phone_task:inst26|fs_state
+ 13. State Machine - |hw|phone_task:inst5|fs_state
+ 14. State Machine - |hw|receiver:inst|rx_state
+ 15. State Machine - |hw|reset:inst13|state
+ 16. State Machine - |hw|transmitter:inst12|tx_state
+ 17. Registers Protected by Synthesis
+ 18. Registers Removed During Synthesis
+ 19. General Register Statistics
+ 20. Inverted Register Statistics
+ 21. Physical Synthesis Netlist Optimizations
+ 22. Multiplexer Restructuring Statistics (No Restructuring Performed)
+ 23. Source assignments for spi_fifo:inst15|dcfifo:dcfifo_component
+ 24. Source assignments for spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated
+ 25. Source assignments for spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|a_graycounter_hn6:rdptr_g1p
+ 26. Source assignments for spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|a_graycounter_d5c:wrptr_g1p
+ 27. Source assignments for spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|altsyncram_fb41:fifo_ram
+ 28. Source assignments for spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_g9l:rs_dgwp
+ 29. Source assignments for spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_g9l:rs_dgwp|dffpipe_1v8:dffpipe5
+ 30. Source assignments for spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_h9l:ws_dgrp
+ 31. Source assignments for spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_h9l:ws_dgrp|dffpipe_2v8:dffpipe8
+ 32. Source assignments for fifo:inst3|dcfifo:dcfifo_component
+ 33. Source assignments for fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated
+ 34. Source assignments for fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|a_graycounter_hn6:rdptr_g1p
+ 35. Source assignments for fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|a_graycounter_d5c:wrptr_g1p
+ 36. Source assignments for fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|altsyncram_fb41:fifo_ram
+ 37. Source assignments for fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_o9l:rs_dgwp
+ 38. Source assignments for fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_o9l:rs_dgwp|dffpipe_9v8:dffpipe5
+ 39. Source assignments for fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_p9l:ws_dgrp
+ 40. Source assignments for fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_p9l:ws_dgrp|dffpipe_av8:dffpipe8
+ 41. Parameter Settings for User Entity Instance: PLL:inst1|altpll:altpll_component
+ 42. Parameter Settings for User Entity Instance: reset:inst13
+ 43. Parameter Settings for User Entity Instance: spi_fifo:inst15|dcfifo:dcfifo_component
+ 44. Parameter Settings for User Entity Instance: fifo:inst3|dcfifo:dcfifo_component
+ 45. altpll Parameter Settings by Entity Instance
+ 46. dcfifo Parameter Settings by Entity Instance
+ 47. Post-Synthesis Netlist Statistics for Top Partition
+ 48. Elapsed Time Per Partition
+ 49. Analysis & Synthesis Messages
+ 50. Analysis & Synthesis Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2020  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
+
+
+
++--------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                         ;
++------------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Fri Jun 14 11:06:00 2024           ;
+; Quartus Prime Version              ; 20.1.0 Build 711 06/05/2020 SJ Standard Edition ;
+; Revision Name                      ; hw                                              ;
+; Top-level Entity Name              ; hw                                              ;
+; Family                             ; Cyclone 10 LP                                   ;
+; Total logic elements               ; 1,169                                           ;
+;     Total combinational functions  ; 861                                             ;
+;     Dedicated logic registers      ; 697                                             ;
+; Total registers                    ; 697                                             ;
+; Total pins                         ; 50                                              ;
+; Total virtual pins                 ; 0                                               ;
+; Total memory bits                  ; 2,560                                           ;
+; Embedded Multiplier 9-bit elements ; 0                                               ;
+; Total PLLs                         ; 1                                               ;
++------------------------------------+-------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                              ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                           ; Setting            ; Default Value      ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                           ; 10CL006ZE144I8G    ;                    ;
+; Top-level entity name                                            ; hw                 ; hw                 ;
+; Family name                                                      ; Cyclone 10 LP      ; Cyclone IV GX      ;
+; Use smart compilation                                            ; On                 ; Off                ;
+; Restructure Multiplexers                                         ; Off                ; Auto               ;
+; Optimization Technique                                           ; Speed              ; Balanced           ;
+; Perform WYSIWYG Primitive Resynthesis                            ; On                 ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                      ; Off                ; Off                ;
+; Create Debugging Nodes for IP Cores                              ; Off                ; Off                ;
+; Preserve fewer node names                                        ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                    ; Enable             ; Enable             ;
+; Verilog Version                                                  ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                     ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                         ; Auto               ; Auto               ;
+; Safe State Machine                                               ; Off                ; Off                ;
+; Extract Verilog State Machines                                   ; On                 ; On                 ;
+; Extract VHDL State Machines                                      ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                       ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                   ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                          ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                        ; On                 ; On                 ;
+; Parallel Synthesis                                               ; On                 ; On                 ;
+; DSP Block Balancing                                              ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                               ; On                 ; On                 ;
+; Power-Up Don't Care                                              ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                     ; Off                ; Off                ;
+; Remove Duplicate Registers                                       ; On                 ; On                 ;
+; Ignore CARRY Buffers                                             ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                           ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                            ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                        ; Off                ; Off                ;
+; Ignore LCELL Buffers                                             ; Off                ; Off                ;
+; Ignore SOFT Buffers                                              ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                   ; Off                ; Off                ;
+; Carry Chain Length                                               ; 70                 ; 70                 ;
+; Auto Carry Chains                                                ; On                 ; On                 ;
+; Auto Open-Drain Pins                                             ; On                 ; On                 ;
+; Auto ROM Replacement                                             ; On                 ; On                 ;
+; Auto RAM Replacement                                             ; On                 ; On                 ;
+; Auto DSP Block Replacement                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                  ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                  ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                    ; On                 ; On                 ;
+; Strict RAM Replacement                                           ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                           ; Off                ; Off                ;
+; Auto RAM Block Balancing                                         ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                ; Off                ; Off                ;
+; Auto Resource Sharing                                            ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                    ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing              ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                ; Off                ; Off                ;
+; Timing-Driven Synthesis                                          ; On                 ; On                 ;
+; Report Parameter Settings                                        ; On                 ; On                 ;
+; Report Source Assignments                                        ; On                 ; On                 ;
+; Report Connectivity Checks                                       ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                               ; Off                ; Off                ;
+; Synchronization Register Chain Length                            ; 2                  ; 2                  ;
+; Power Optimization During Synthesis                              ; Normal compilation ; Normal compilation ;
+; HDL message level                                                ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                  ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report         ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report               ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report        ; 100                ; 100                ;
+; Clock MUX Protection                                             ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                      ; Off                ; Off                ;
+; Block Design Naming                                              ; Auto               ; Auto               ;
+; SDC constraint protection                                        ; Off                ; Off                ;
+; Synthesis Effort                                                 ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal     ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                             ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                               ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                      ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                           ; On                 ; On                 ;
++------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 8           ;
+; Maximum allowed            ; 4           ;
+;                            ;             ;
+; Average used               ; 1.01        ;
+; Maximum used               ; 4           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.3%      ;
+;     Processor 3            ;   0.3%      ;
+;     Processor 4            ;   0.3%      ;
++----------------------------+-------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                               ;
++----------------------------------+-----------------+------------------------------------+----------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                          ; File Name with Absolute Path                                                     ; Library ;
++----------------------------------+-----------------+------------------------------------+----------------------------------------------------------------------------------+---------+
+; receiver.v                       ; yes             ; User Verilog HDL File              ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/receiver.v                ;         ;
+; spi_fifo.v                       ; yes             ; User Wizard-Generated File         ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/spi_fifo.v                ;         ;
+; reset.v                          ; yes             ; User Verilog HDL File              ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/reset.v                   ;         ;
+; fifo.v                           ; yes             ; User Wizard-Generated File         ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/fifo.v                    ;         ;
+; sipo.v                           ; yes             ; User Verilog HDL File              ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/sipo.v                    ;         ;
+; piso.v                           ; yes             ; User Verilog HDL File              ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/piso.v                    ;         ;
+; hw.bdf                           ; yes             ; User Block Diagram/Schematic File  ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/hw.bdf                    ;         ;
+; phone_task.v                     ; yes             ; User Verilog HDL File              ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/phone_task.v              ;         ;
+; div256.v                         ; yes             ; User Verilog HDL File              ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/div256.v                  ;         ;
+; PLL.v                            ; yes             ; User Wizard-Generated File         ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/PLL.v                     ;         ;
+; transmitter.v                    ; yes             ; User Verilog HDL File              ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/transmitter.v             ;         ;
+; altpll.tdf                       ; yes             ; Megafunction                       ; c:/intelfpga/20.1/quartus/libraries/megafunctions/altpll.tdf                     ;         ;
+; aglobal201.inc                   ; yes             ; Megafunction                       ; c:/intelfpga/20.1/quartus/libraries/megafunctions/aglobal201.inc                 ;         ;
+; stratix_pll.inc                  ; yes             ; Megafunction                       ; c:/intelfpga/20.1/quartus/libraries/megafunctions/stratix_pll.inc                ;         ;
+; stratixii_pll.inc                ; yes             ; Megafunction                       ; c:/intelfpga/20.1/quartus/libraries/megafunctions/stratixii_pll.inc              ;         ;
+; cycloneii_pll.inc                ; yes             ; Megafunction                       ; c:/intelfpga/20.1/quartus/libraries/megafunctions/cycloneii_pll.inc              ;         ;
+; db/pll_altpll1.v                 ; yes             ; Auto-Generated Megafunction        ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/pll_altpll1.v          ;         ;
+; dcfifo.tdf                       ; yes             ; Megafunction                       ; c:/intelfpga/20.1/quartus/libraries/megafunctions/dcfifo.tdf                     ;         ;
+; lpm_counter.inc                  ; yes             ; Megafunction                       ; c:/intelfpga/20.1/quartus/libraries/megafunctions/lpm_counter.inc                ;         ;
+; lpm_add_sub.inc                  ; yes             ; Megafunction                       ; c:/intelfpga/20.1/quartus/libraries/megafunctions/lpm_add_sub.inc                ;         ;
+; altdpram.inc                     ; yes             ; Megafunction                       ; c:/intelfpga/20.1/quartus/libraries/megafunctions/altdpram.inc                   ;         ;
+; a_graycounter.inc                ; yes             ; Megafunction                       ; c:/intelfpga/20.1/quartus/libraries/megafunctions/a_graycounter.inc              ;         ;
+; a_fefifo.inc                     ; yes             ; Megafunction                       ; c:/intelfpga/20.1/quartus/libraries/megafunctions/a_fefifo.inc                   ;         ;
+; a_gray2bin.inc                   ; yes             ; Megafunction                       ; c:/intelfpga/20.1/quartus/libraries/megafunctions/a_gray2bin.inc                 ;         ;
+; dffpipe.inc                      ; yes             ; Megafunction                       ; c:/intelfpga/20.1/quartus/libraries/megafunctions/dffpipe.inc                    ;         ;
+; alt_sync_fifo.inc                ; yes             ; Megafunction                       ; c:/intelfpga/20.1/quartus/libraries/megafunctions/alt_sync_fifo.inc              ;         ;
+; lpm_compare.inc                  ; yes             ; Megafunction                       ; c:/intelfpga/20.1/quartus/libraries/megafunctions/lpm_compare.inc                ;         ;
+; altsyncram_fifo.inc              ; yes             ; Megafunction                       ; c:/intelfpga/20.1/quartus/libraries/megafunctions/altsyncram_fifo.inc            ;         ;
+; db/dcfifo_uif1.tdf               ; yes             ; Auto-Generated Megafunction        ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/dcfifo_uif1.tdf        ;         ;
+; db/a_graycounter_hn6.tdf         ; yes             ; Auto-Generated Megafunction        ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/a_graycounter_hn6.tdf  ;         ;
+; db/a_graycounter_d5c.tdf         ; yes             ; Auto-Generated Megafunction        ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/a_graycounter_d5c.tdf  ;         ;
+; db/altsyncram_fb41.tdf           ; yes             ; Auto-Generated Megafunction        ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/altsyncram_fb41.tdf    ;         ;
+; db/alt_synch_pipe_g9l.tdf        ; yes             ; Auto-Generated Megafunction        ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/alt_synch_pipe_g9l.tdf ;         ;
+; db/dffpipe_1v8.tdf               ; yes             ; Auto-Generated Megafunction        ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/dffpipe_1v8.tdf        ;         ;
+; db/alt_synch_pipe_h9l.tdf        ; yes             ; Auto-Generated Megafunction        ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/alt_synch_pipe_h9l.tdf ;         ;
+; db/dffpipe_2v8.tdf               ; yes             ; Auto-Generated Megafunction        ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/dffpipe_2v8.tdf        ;         ;
+; db/cmpr_566.tdf                  ; yes             ; Auto-Generated Megafunction        ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/cmpr_566.tdf           ;         ;
+; db/dcfifo_3te1.tdf               ; yes             ; Auto-Generated Megafunction        ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/dcfifo_3te1.tdf        ;         ;
+; db/alt_synch_pipe_o9l.tdf        ; yes             ; Auto-Generated Megafunction        ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/alt_synch_pipe_o9l.tdf ;         ;
+; db/dffpipe_9v8.tdf               ; yes             ; Auto-Generated Megafunction        ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/dffpipe_9v8.tdf        ;         ;
+; db/alt_synch_pipe_p9l.tdf        ; yes             ; Auto-Generated Megafunction        ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/alt_synch_pipe_p9l.tdf ;         ;
+; db/dffpipe_av8.tdf               ; yes             ; Auto-Generated Megafunction        ; F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/dffpipe_av8.tdf        ;         ;
++----------------------------------+-----------------+------------------------------------+----------------------------------------------------------------------------------+---------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                                                                                 ;
++---------------------------------------------+-------------------------------------------------------------------------------+
+; Resource                                    ; Usage                                                                         ;
++---------------------------------------------+-------------------------------------------------------------------------------+
+; Estimated Total logic elements              ; 1,169                                                                         ;
+;                                             ;                                                                               ;
+; Total combinational functions               ; 861                                                                           ;
+; Logic element usage by number of LUT inputs ;                                                                               ;
+;     -- 4 input functions                    ; 537                                                                           ;
+;     -- 3 input functions                    ; 137                                                                           ;
+;     -- <=2 input functions                  ; 187                                                                           ;
+;                                             ;                                                                               ;
+; Logic elements by mode                      ;                                                                               ;
+;     -- normal mode                          ; 765                                                                           ;
+;     -- arithmetic mode                      ; 96                                                                            ;
+;                                             ;                                                                               ;
+; Total registers                             ; 697                                                                           ;
+;     -- Dedicated logic registers            ; 697                                                                           ;
+;     -- I/O registers                        ; 0                                                                             ;
+;                                             ;                                                                               ;
+; I/O pins                                    ; 50                                                                            ;
+; Total memory bits                           ; 2560                                                                          ;
+;                                             ;                                                                               ;
+; Embedded Multiplier 9-bit elements          ; 0                                                                             ;
+;                                             ;                                                                               ;
+; Total PLLs                                  ; 1                                                                             ;
+;     -- PLLs                                 ; 1                                                                             ;
+;                                             ;                                                                               ;
+; Maximum fan-out node                        ; PLL:inst1|altpll:altpll_component|PLL_altpll1:auto_generated|wire_pll1_clk[0] ;
+; Maximum fan-out                             ; 472                                                                           ;
+; Total fan-out                               ; 6038                                                                          ;
+; Average fan-out                             ; 3.47                                                                          ;
++---------------------------------------------+-------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                               ;
++-------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------------------------------------------------------------------------------------+--------------------+--------------+
+; Compilation Hierarchy Node                ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                    ; Entity Name        ; Library Name ;
++-------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------------------------------------------------------------------------------------+--------------------+--------------+
+; |hw                                       ; 861 (0)             ; 697 (0)                   ; 2560        ; 0            ; 0       ; 0         ; 50   ; 0            ; |hw                                                                                                                    ; hw                 ; work         ;
+;    |PLL:inst1|                            ; 0 (0)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|PLL:inst1                                                                                                          ; PLL                ; work         ;
+;       |altpll:altpll_component|           ; 0 (0)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|PLL:inst1|altpll:altpll_component                                                                                  ; altpll             ; work         ;
+;          |PLL_altpll1:auto_generated|     ; 0 (0)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|PLL:inst1|altpll:altpll_component|PLL_altpll1:auto_generated                                                       ; PLL_altpll1        ; work         ;
+;    |div256:inst6|                         ; 8 (8)               ; 9 (9)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|div256:inst6                                                                                                       ; div256             ; work         ;
+;    |fifo:inst3|                           ; 35 (0)              ; 60 (0)                    ; 1280        ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|fifo:inst3                                                                                                         ; fifo               ; work         ;
+;       |dcfifo:dcfifo_component|           ; 35 (0)              ; 60 (0)                    ; 1280        ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|fifo:inst3|dcfifo:dcfifo_component                                                                                 ; dcfifo             ; work         ;
+;          |dcfifo_3te1:auto_generated|     ; 35 (6)              ; 60 (18)                   ; 1280        ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated                                                      ; dcfifo_3te1        ; work         ;
+;             |a_graycounter_d5c:wrptr_g1p| ; 11 (11)             ; 9 (9)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|a_graycounter_d5c:wrptr_g1p                          ; a_graycounter_d5c  ; work         ;
+;             |a_graycounter_hn6:rdptr_g1p| ; 11 (11)             ; 9 (9)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|a_graycounter_hn6:rdptr_g1p                          ; a_graycounter_hn6  ; work         ;
+;             |alt_synch_pipe_o9l:rs_dgwp|  ; 0 (0)               ; 12 (0)                    ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_o9l:rs_dgwp                           ; alt_synch_pipe_o9l ; work         ;
+;                |dffpipe_9v8:dffpipe5|     ; 0 (0)               ; 12 (12)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_o9l:rs_dgwp|dffpipe_9v8:dffpipe5      ; dffpipe_9v8        ; work         ;
+;             |alt_synch_pipe_p9l:ws_dgrp|  ; 0 (0)               ; 12 (0)                    ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_p9l:ws_dgrp                           ; alt_synch_pipe_p9l ; work         ;
+;                |dffpipe_av8:dffpipe8|     ; 0 (0)               ; 12 (12)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_p9l:ws_dgrp|dffpipe_av8:dffpipe8      ; dffpipe_av8        ; work         ;
+;             |altsyncram_fb41:fifo_ram|    ; 0 (0)               ; 0 (0)                     ; 1280        ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|altsyncram_fb41:fifo_ram                             ; altsyncram_fb41    ; work         ;
+;             |cmpr_566:rdempty_eq_comp|    ; 4 (4)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|cmpr_566:rdempty_eq_comp                             ; cmpr_566           ; work         ;
+;             |cmpr_566:wrfull_eq_comp|     ; 3 (3)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|cmpr_566:wrfull_eq_comp                              ; cmpr_566           ; work         ;
+;    |phone_task:inst14|                    ; 70 (70)             ; 51 (51)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|phone_task:inst14                                                                                                  ; phone_task         ; work         ;
+;    |phone_task:inst22|                    ; 15 (15)             ; 20 (20)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|phone_task:inst22                                                                                                  ; phone_task         ; work         ;
+;    |phone_task:inst26|                    ; 19 (19)             ; 20 (20)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|phone_task:inst26                                                                                                  ; phone_task         ; work         ;
+;    |phone_task:inst5|                     ; 15 (15)             ; 20 (20)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|phone_task:inst5                                                                                                   ; phone_task         ; work         ;
+;    |piso:inst18|                          ; 63 (63)             ; 59 (59)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|piso:inst18                                                                                                        ; piso               ; work         ;
+;    |receiver:inst|                        ; 144 (144)           ; 166 (166)                 ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|receiver:inst                                                                                                      ; receiver           ; work         ;
+;    |reset:inst13|                         ; 81 (81)             ; 37 (37)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|reset:inst13                                                                                                       ; reset              ; work         ;
+;    |sipo:inst8|                           ; 56 (56)             ; 53 (53)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|sipo:inst8                                                                                                         ; sipo               ; work         ;
+;    |spi_fifo:inst15|                      ; 34 (0)              ; 60 (0)                    ; 1280        ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|spi_fifo:inst15                                                                                                    ; spi_fifo           ; work         ;
+;       |dcfifo:dcfifo_component|           ; 34 (0)              ; 60 (0)                    ; 1280        ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|spi_fifo:inst15|dcfifo:dcfifo_component                                                                            ; dcfifo             ; work         ;
+;          |dcfifo_uif1:auto_generated|     ; 34 (6)              ; 60 (18)                   ; 1280        ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated                                                 ; dcfifo_uif1        ; work         ;
+;             |a_graycounter_d5c:wrptr_g1p| ; 11 (11)             ; 9 (9)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|a_graycounter_d5c:wrptr_g1p                     ; a_graycounter_d5c  ; work         ;
+;             |a_graycounter_hn6:rdptr_g1p| ; 11 (11)             ; 9 (9)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|a_graycounter_hn6:rdptr_g1p                     ; a_graycounter_hn6  ; work         ;
+;             |alt_synch_pipe_g9l:rs_dgwp|  ; 0 (0)               ; 12 (0)                    ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_g9l:rs_dgwp                      ; alt_synch_pipe_g9l ; work         ;
+;                |dffpipe_1v8:dffpipe5|     ; 0 (0)               ; 12 (12)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_g9l:rs_dgwp|dffpipe_1v8:dffpipe5 ; dffpipe_1v8        ; work         ;
+;             |alt_synch_pipe_h9l:ws_dgrp|  ; 0 (0)               ; 12 (0)                    ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_h9l:ws_dgrp                      ; alt_synch_pipe_h9l ; work         ;
+;                |dffpipe_2v8:dffpipe8|     ; 0 (0)               ; 12 (12)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_h9l:ws_dgrp|dffpipe_2v8:dffpipe8 ; dffpipe_2v8        ; work         ;
+;             |altsyncram_fb41:fifo_ram|    ; 0 (0)               ; 0 (0)                     ; 1280        ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|altsyncram_fb41:fifo_ram                        ; altsyncram_fb41    ; work         ;
+;             |cmpr_566:rdempty_eq_comp|    ; 3 (3)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|cmpr_566:rdempty_eq_comp                        ; cmpr_566           ; work         ;
+;             |cmpr_566:wrfull_eq_comp|     ; 3 (3)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|cmpr_566:wrfull_eq_comp                         ; cmpr_566           ; work         ;
+;    |transmitter:inst12|                   ; 321 (321)           ; 142 (142)                 ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |hw|transmitter:inst12                                                                                                 ; transmitter        ; work         ;
++-------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------------------------------------------------------------------------------------+--------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis RAM Summary                                                                                                                                                                           ;
++--------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------+
+; Name                                                                                                   ; Type ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size ; MIF  ;
++--------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------+
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|altsyncram_fb41:fifo_ram|ALTSYNCRAM      ; AUTO ; Simple Dual Port ; 32           ; 40           ; 32           ; 40           ; 1280 ; None ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|altsyncram_fb41:fifo_ram|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 32           ; 40           ; 32           ; 40           ; 1280 ; None ;
++--------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis IP Cores Summary                                                             ;
++--------+--------------+---------+--------------+--------------+-----------------+-----------------+
+; Vendor ; IP Core Name ; Version ; Release Date ; License Type ; Entity Instance ; IP Include File ;
++--------+--------------+---------+--------------+--------------+-----------------+-----------------+
+; Altera ; ALTPLL       ; 20.1    ; N/A          ; N/A          ; |hw|PLL:inst1   ; PLL.v           ;
++--------+--------------+---------+--------------+--------------+-----------------+-----------------+
+
+
+Encoding Type:  One-Hot
++-------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |hw|phone_task:inst14|fs_state                                                                                ;
++----------------------+--------------------+----------------------+--------------------+-------------------+-------------------+
+; Name                 ; fs_state.FS_SET_RC ; fs_state.FS_CHECK_RC ; fs_state.FS_GET_RC ; fs_state.FS_DELAY ; fs_state.FS_RESET ;
++----------------------+--------------------+----------------------+--------------------+-------------------+-------------------+
+; fs_state.FS_RESET    ; 0                  ; 0                    ; 0                  ; 0                 ; 0                 ;
+; fs_state.FS_DELAY    ; 0                  ; 0                    ; 0                  ; 1                 ; 1                 ;
+; fs_state.FS_GET_RC   ; 0                  ; 0                    ; 1                  ; 0                 ; 1                 ;
+; fs_state.FS_CHECK_RC ; 0                  ; 1                    ; 0                  ; 0                 ; 1                 ;
+; fs_state.FS_SET_RC   ; 1                  ; 0                    ; 0                  ; 0                 ; 1                 ;
++----------------------+--------------------+----------------------+--------------------+-------------------+-------------------+
+
+
+Encoding Type:  One-Hot
++-------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |hw|phone_task:inst22|fs_state                                                                                ;
++----------------------+--------------------+----------------------+--------------------+-------------------+-------------------+
+; Name                 ; fs_state.FS_SET_RC ; fs_state.FS_CHECK_RC ; fs_state.FS_GET_RC ; fs_state.FS_DELAY ; fs_state.FS_RESET ;
++----------------------+--------------------+----------------------+--------------------+-------------------+-------------------+
+; fs_state.FS_RESET    ; 0                  ; 0                    ; 0                  ; 0                 ; 0                 ;
+; fs_state.FS_DELAY    ; 0                  ; 0                    ; 0                  ; 1                 ; 1                 ;
+; fs_state.FS_GET_RC   ; 0                  ; 0                    ; 1                  ; 0                 ; 1                 ;
+; fs_state.FS_CHECK_RC ; 0                  ; 1                    ; 0                  ; 0                 ; 1                 ;
+; fs_state.FS_SET_RC   ; 1                  ; 0                    ; 0                  ; 0                 ; 1                 ;
++----------------------+--------------------+----------------------+--------------------+-------------------+-------------------+
+
+
+Encoding Type:  One-Hot
++-------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |hw|phone_task:inst26|fs_state                                                                                ;
++----------------------+--------------------+----------------------+--------------------+-------------------+-------------------+
+; Name                 ; fs_state.FS_SET_RC ; fs_state.FS_CHECK_RC ; fs_state.FS_GET_RC ; fs_state.FS_DELAY ; fs_state.FS_RESET ;
++----------------------+--------------------+----------------------+--------------------+-------------------+-------------------+
+; fs_state.FS_RESET    ; 0                  ; 0                    ; 0                  ; 0                 ; 0                 ;
+; fs_state.FS_DELAY    ; 0                  ; 0                    ; 0                  ; 1                 ; 1                 ;
+; fs_state.FS_GET_RC   ; 0                  ; 0                    ; 1                  ; 0                 ; 1                 ;
+; fs_state.FS_CHECK_RC ; 0                  ; 1                    ; 0                  ; 0                 ; 1                 ;
+; fs_state.FS_SET_RC   ; 1                  ; 0                    ; 0                  ; 0                 ; 1                 ;
++----------------------+--------------------+----------------------+--------------------+-------------------+-------------------+
+
+
+Encoding Type:  One-Hot
++-------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |hw|phone_task:inst5|fs_state                                                                                 ;
++----------------------+--------------------+----------------------+--------------------+-------------------+-------------------+
+; Name                 ; fs_state.FS_SET_RC ; fs_state.FS_CHECK_RC ; fs_state.FS_GET_RC ; fs_state.FS_DELAY ; fs_state.FS_RESET ;
++----------------------+--------------------+----------------------+--------------------+-------------------+-------------------+
+; fs_state.FS_RESET    ; 0                  ; 0                    ; 0                  ; 0                 ; 0                 ;
+; fs_state.FS_DELAY    ; 0                  ; 0                    ; 0                  ; 1                 ; 1                 ;
+; fs_state.FS_GET_RC   ; 0                  ; 0                    ; 1                  ; 0                 ; 1                 ;
+; fs_state.FS_CHECK_RC ; 0                  ; 1                    ; 0                  ; 0                 ; 1                 ;
+; fs_state.FS_SET_RC   ; 1                  ; 0                    ; 0                  ; 0                 ; 1                 ;
++----------------------+--------------------+----------------------+--------------------+-------------------+-------------------+
+
+
+Encoding Type:  One-Hot
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |hw|receiver:inst|rx_state                                                                                              ;
++------------------------+---------------------+--------------------+----------------------+------------------------+---------------------+
+; Name                   ; rx_state.FS_CAL_CRC ; rx_state.FS_RX_CRC ; rx_state.FS_RX_FRAME ; rx_state.FS_CHECK_HEAD ; rx_state.FS_WR_FIFO ;
++------------------------+---------------------+--------------------+----------------------+------------------------+---------------------+
+; rx_state.FS_CHECK_HEAD ; 0                   ; 0                  ; 0                    ; 0                      ; 0                   ;
+; rx_state.FS_RX_FRAME   ; 0                   ; 0                  ; 1                    ; 1                      ; 0                   ;
+; rx_state.FS_RX_CRC     ; 0                   ; 1                  ; 0                    ; 1                      ; 0                   ;
+; rx_state.FS_CAL_CRC    ; 1                   ; 0                  ; 0                    ; 1                      ; 0                   ;
+; rx_state.FS_WR_FIFO    ; 0                   ; 0                  ; 0                    ; 1                      ; 1                   ;
++------------------------+---------------------+--------------------+----------------------+------------------------+---------------------+
+
+
+Encoding Type:  One-Hot
++-----------------------------------------------------------------------------------------+
+; State Machine - |hw|reset:inst13|state                                                  ;
++-----------------------+----------------------+------------------+-----------------------+
+; Name                  ; state.FS_RESET_START ; state.FS_RST_END ; state.FS_KEEP_LOW_RST ;
++-----------------------+----------------------+------------------+-----------------------+
+; state.FS_RESET_START  ; 0                    ; 0                ; 0                     ;
+; state.FS_KEEP_LOW_RST ; 1                    ; 0                ; 1                     ;
+; state.FS_RST_END      ; 1                    ; 1                ; 0                     ;
++-----------------------+----------------------+------------------+-----------------------+
+
+
+Encoding Type:  One-Hot
++------------------------------------------------------------------------------+
+; State Machine - |hw|transmitter:inst12|tx_state                              ;
++-------------------+-------------------+------------------+-------------------+
+; Name              ; tx_state.REQ_DATA ; tx_state.TX_DATA ; tx_state.GET_DATA ;
++-------------------+-------------------+------------------+-------------------+
+; tx_state.REQ_DATA ; 0                 ; 0                ; 0                 ;
+; tx_state.GET_DATA ; 1                 ; 0                ; 1                 ;
+; tx_state.TX_DATA  ; 1                 ; 1                ; 0                 ;
++-------------------+-------------------+------------------+-------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Registers Protected by Synthesis                                                                                                                                                                                                              ;
++-------------------------------------------------------------------------------------------------------------------------------+------------------------------------------------------------------+--------------------------------------------+
+; Register Name                                                                                                                 ; Protected by Synthesis Attribute or Preserve Register Assignment ; Not to be Touched by Netlist Optimizations ;
++-------------------------------------------------------------------------------------------------------------------------------+------------------------------------------------------------------+--------------------------------------------+
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_g9l:rs_dgwp|dffpipe_1v8:dffpipe5|dffe7a[4]  ; yes                                                              ; yes                                        ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_g9l:rs_dgwp|dffpipe_1v8:dffpipe5|dffe7a[5]  ; yes                                                              ; yes                                        ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_g9l:rs_dgwp|dffpipe_1v8:dffpipe5|dffe7a[2]  ; yes                                                              ; yes                                        ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_g9l:rs_dgwp|dffpipe_1v8:dffpipe5|dffe7a[3]  ; yes                                                              ; yes                                        ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_g9l:rs_dgwp|dffpipe_1v8:dffpipe5|dffe7a[0]  ; yes                                                              ; yes                                        ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_g9l:rs_dgwp|dffpipe_1v8:dffpipe5|dffe7a[1]  ; yes                                                              ; yes                                        ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_h9l:ws_dgrp|dffpipe_2v8:dffpipe8|dffe10a[4] ; yes                                                              ; yes                                        ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_h9l:ws_dgrp|dffpipe_2v8:dffpipe8|dffe10a[5] ; yes                                                              ; yes                                        ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_h9l:ws_dgrp|dffpipe_2v8:dffpipe8|dffe10a[2] ; yes                                                              ; yes                                        ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_h9l:ws_dgrp|dffpipe_2v8:dffpipe8|dffe10a[3] ; yes                                                              ; yes                                        ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_h9l:ws_dgrp|dffpipe_2v8:dffpipe8|dffe10a[0] ; yes                                                              ; yes                                        ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_h9l:ws_dgrp|dffpipe_2v8:dffpipe8|dffe10a[1] ; yes                                                              ; yes                                        ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_g9l:rs_dgwp|dffpipe_1v8:dffpipe5|dffe6a[4]  ; yes                                                              ; yes                                        ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_g9l:rs_dgwp|dffpipe_1v8:dffpipe5|dffe6a[5]  ; yes                                                              ; yes                                        ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_g9l:rs_dgwp|dffpipe_1v8:dffpipe5|dffe6a[2]  ; yes                                                              ; yes                                        ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_g9l:rs_dgwp|dffpipe_1v8:dffpipe5|dffe6a[3]  ; yes                                                              ; yes                                        ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_g9l:rs_dgwp|dffpipe_1v8:dffpipe5|dffe6a[0]  ; yes                                                              ; yes                                        ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_g9l:rs_dgwp|dffpipe_1v8:dffpipe5|dffe6a[1]  ; yes                                                              ; yes                                        ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_h9l:ws_dgrp|dffpipe_2v8:dffpipe8|dffe9a[4]  ; yes                                                              ; yes                                        ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_h9l:ws_dgrp|dffpipe_2v8:dffpipe8|dffe9a[5]  ; yes                                                              ; yes                                        ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_h9l:ws_dgrp|dffpipe_2v8:dffpipe8|dffe9a[2]  ; yes                                                              ; yes                                        ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_h9l:ws_dgrp|dffpipe_2v8:dffpipe8|dffe9a[3]  ; yes                                                              ; yes                                        ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_h9l:ws_dgrp|dffpipe_2v8:dffpipe8|dffe9a[0]  ; yes                                                              ; yes                                        ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_h9l:ws_dgrp|dffpipe_2v8:dffpipe8|dffe9a[1]  ; yes                                                              ; yes                                        ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_p9l:ws_dgrp|dffpipe_av8:dffpipe8|dffe10a[4]      ; yes                                                              ; yes                                        ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_p9l:ws_dgrp|dffpipe_av8:dffpipe8|dffe10a[5]      ; yes                                                              ; yes                                        ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_p9l:ws_dgrp|dffpipe_av8:dffpipe8|dffe10a[2]      ; yes                                                              ; yes                                        ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_p9l:ws_dgrp|dffpipe_av8:dffpipe8|dffe10a[3]      ; yes                                                              ; yes                                        ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_p9l:ws_dgrp|dffpipe_av8:dffpipe8|dffe10a[0]      ; yes                                                              ; yes                                        ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_p9l:ws_dgrp|dffpipe_av8:dffpipe8|dffe10a[1]      ; yes                                                              ; yes                                        ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_o9l:rs_dgwp|dffpipe_9v8:dffpipe5|dffe7a[4]       ; yes                                                              ; yes                                        ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_o9l:rs_dgwp|dffpipe_9v8:dffpipe5|dffe7a[5]       ; yes                                                              ; yes                                        ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_o9l:rs_dgwp|dffpipe_9v8:dffpipe5|dffe7a[2]       ; yes                                                              ; yes                                        ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_o9l:rs_dgwp|dffpipe_9v8:dffpipe5|dffe7a[3]       ; yes                                                              ; yes                                        ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_o9l:rs_dgwp|dffpipe_9v8:dffpipe5|dffe7a[0]       ; yes                                                              ; yes                                        ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_o9l:rs_dgwp|dffpipe_9v8:dffpipe5|dffe7a[1]       ; yes                                                              ; yes                                        ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_p9l:ws_dgrp|dffpipe_av8:dffpipe8|dffe9a[4]       ; yes                                                              ; yes                                        ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_p9l:ws_dgrp|dffpipe_av8:dffpipe8|dffe9a[5]       ; yes                                                              ; yes                                        ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_p9l:ws_dgrp|dffpipe_av8:dffpipe8|dffe9a[2]       ; yes                                                              ; yes                                        ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_p9l:ws_dgrp|dffpipe_av8:dffpipe8|dffe9a[3]       ; yes                                                              ; yes                                        ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_p9l:ws_dgrp|dffpipe_av8:dffpipe8|dffe9a[0]       ; yes                                                              ; yes                                        ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_p9l:ws_dgrp|dffpipe_av8:dffpipe8|dffe9a[1]       ; yes                                                              ; yes                                        ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_o9l:rs_dgwp|dffpipe_9v8:dffpipe5|dffe6a[4]       ; yes                                                              ; yes                                        ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_o9l:rs_dgwp|dffpipe_9v8:dffpipe5|dffe6a[5]       ; yes                                                              ; yes                                        ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_o9l:rs_dgwp|dffpipe_9v8:dffpipe5|dffe6a[2]       ; yes                                                              ; yes                                        ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_o9l:rs_dgwp|dffpipe_9v8:dffpipe5|dffe6a[3]       ; yes                                                              ; yes                                        ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_o9l:rs_dgwp|dffpipe_9v8:dffpipe5|dffe6a[0]       ; yes                                                              ; yes                                        ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_o9l:rs_dgwp|dffpipe_9v8:dffpipe5|dffe6a[1]       ; yes                                                              ; yes                                        ;
+; Total number of protected registers is 48                                                                                     ;                                                                  ;                                            ;
++-------------------------------------------------------------------------------------------------------------------------------+------------------------------------------------------------------+--------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                           ;
++-----------------------------------------+----------------------------------------------------+
+; Register name                           ; Reason for Removal                                 ;
++-----------------------------------------+----------------------------------------------------+
+; piso:inst18|fsr[1..3]                   ; Merged with piso:inst18|fsr[0]                     ;
+; phone_task:inst22|switch                ; Merged with phone_task:inst14|switch               ;
+; phone_task:inst26|switch                ; Merged with phone_task:inst14|switch               ;
+; phone_task:inst5|switch                 ; Merged with phone_task:inst14|switch               ;
+; phone_task:inst22|cnt_led[7]            ; Merged with phone_task:inst14|cnt_led[7]           ;
+; phone_task:inst26|cnt_led[7]            ; Merged with phone_task:inst14|cnt_led[7]           ;
+; phone_task:inst5|cnt_led[7]             ; Merged with phone_task:inst14|cnt_led[7]           ;
+; phone_task:inst22|cnt_led[6]            ; Merged with phone_task:inst14|cnt_led[6]           ;
+; phone_task:inst26|cnt_led[6]            ; Merged with phone_task:inst14|cnt_led[6]           ;
+; phone_task:inst5|cnt_led[6]             ; Merged with phone_task:inst14|cnt_led[6]           ;
+; phone_task:inst22|cnt_led[5]            ; Merged with phone_task:inst14|cnt_led[5]           ;
+; phone_task:inst26|cnt_led[5]            ; Merged with phone_task:inst14|cnt_led[5]           ;
+; phone_task:inst5|cnt_led[5]             ; Merged with phone_task:inst14|cnt_led[5]           ;
+; phone_task:inst22|cnt_led[2]            ; Merged with phone_task:inst14|cnt_led[2]           ;
+; phone_task:inst26|cnt_led[2]            ; Merged with phone_task:inst14|cnt_led[2]           ;
+; phone_task:inst5|cnt_led[2]             ; Merged with phone_task:inst14|cnt_led[2]           ;
+; phone_task:inst22|cnt_led[1]            ; Merged with phone_task:inst14|cnt_led[1]           ;
+; phone_task:inst26|cnt_led[1]            ; Merged with phone_task:inst14|cnt_led[1]           ;
+; phone_task:inst5|cnt_led[1]             ; Merged with phone_task:inst14|cnt_led[1]           ;
+; phone_task:inst22|cnt_led[8]            ; Merged with phone_task:inst14|cnt_led[8]           ;
+; phone_task:inst26|cnt_led[8]            ; Merged with phone_task:inst14|cnt_led[8]           ;
+; phone_task:inst5|cnt_led[8]             ; Merged with phone_task:inst14|cnt_led[8]           ;
+; phone_task:inst22|cnt_led[4]            ; Merged with phone_task:inst14|cnt_led[4]           ;
+; phone_task:inst26|cnt_led[4]            ; Merged with phone_task:inst14|cnt_led[4]           ;
+; phone_task:inst5|cnt_led[4]             ; Merged with phone_task:inst14|cnt_led[4]           ;
+; phone_task:inst22|cnt_led[3]            ; Merged with phone_task:inst14|cnt_led[3]           ;
+; phone_task:inst26|cnt_led[3]            ; Merged with phone_task:inst14|cnt_led[3]           ;
+; phone_task:inst5|cnt_led[3]             ; Merged with phone_task:inst14|cnt_led[3]           ;
+; phone_task:inst22|cnt_led[0]            ; Merged with phone_task:inst14|cnt_led[0]           ;
+; phone_task:inst26|cnt_led[0]            ; Merged with phone_task:inst14|cnt_led[0]           ;
+; phone_task:inst5|cnt_led[0]             ; Merged with phone_task:inst14|cnt_led[0]           ;
+; phone_task:inst14|fs_state~9            ; Lost fanout                                        ;
+; phone_task:inst14|fs_state~10           ; Lost fanout                                        ;
+; phone_task:inst14|fs_state~11           ; Lost fanout                                        ;
+; phone_task:inst22|fs_state~9            ; Lost fanout                                        ;
+; phone_task:inst22|fs_state~10           ; Lost fanout                                        ;
+; phone_task:inst22|fs_state~11           ; Lost fanout                                        ;
+; phone_task:inst26|fs_state~9            ; Lost fanout                                        ;
+; phone_task:inst26|fs_state~10           ; Lost fanout                                        ;
+; phone_task:inst26|fs_state~11           ; Lost fanout                                        ;
+; phone_task:inst5|fs_state~9             ; Lost fanout                                        ;
+; phone_task:inst5|fs_state~10            ; Lost fanout                                        ;
+; phone_task:inst5|fs_state~11            ; Lost fanout                                        ;
+; receiver:inst|rx_state~9                ; Lost fanout                                        ;
+; receiver:inst|rx_state~10               ; Lost fanout                                        ;
+; phone_task:inst22|fs_state.FS_SET_RC    ; Merged with phone_task:inst14|fs_state.FS_SET_RC   ;
+; phone_task:inst26|fs_state.FS_SET_RC    ; Merged with phone_task:inst14|fs_state.FS_SET_RC   ;
+; phone_task:inst5|fs_state.FS_SET_RC     ; Merged with phone_task:inst14|fs_state.FS_SET_RC   ;
+; phone_task:inst22|fs_state.FS_RESET     ; Merged with phone_task:inst14|fs_state.FS_RESET    ;
+; phone_task:inst26|fs_state.FS_RESET     ; Merged with phone_task:inst14|fs_state.FS_RESET    ;
+; phone_task:inst5|fs_state.FS_RESET      ; Merged with phone_task:inst14|fs_state.FS_RESET    ;
+; phone_task:inst22|fs_state.FS_GET_RC    ; Merged with phone_task:inst14|fs_state.FS_GET_RC   ;
+; phone_task:inst26|fs_state.FS_GET_RC    ; Merged with phone_task:inst14|fs_state.FS_GET_RC   ;
+; phone_task:inst5|fs_state.FS_GET_RC     ; Merged with phone_task:inst14|fs_state.FS_GET_RC   ;
+; phone_task:inst22|cnt[15]               ; Merged with phone_task:inst14|cnt[15]              ;
+; phone_task:inst26|cnt[15]               ; Merged with phone_task:inst14|cnt[15]              ;
+; phone_task:inst5|cnt[15]                ; Merged with phone_task:inst14|cnt[15]              ;
+; phone_task:inst22|cnt[14]               ; Merged with phone_task:inst14|cnt[14]              ;
+; phone_task:inst26|cnt[14]               ; Merged with phone_task:inst14|cnt[14]              ;
+; phone_task:inst5|cnt[14]                ; Merged with phone_task:inst14|cnt[14]              ;
+; phone_task:inst22|cnt[13]               ; Merged with phone_task:inst14|cnt[13]              ;
+; phone_task:inst26|cnt[13]               ; Merged with phone_task:inst14|cnt[13]              ;
+; phone_task:inst5|cnt[13]                ; Merged with phone_task:inst14|cnt[13]              ;
+; phone_task:inst22|cnt[12]               ; Merged with phone_task:inst14|cnt[12]              ;
+; phone_task:inst26|cnt[12]               ; Merged with phone_task:inst14|cnt[12]              ;
+; phone_task:inst5|cnt[12]                ; Merged with phone_task:inst14|cnt[12]              ;
+; phone_task:inst22|cnt[11]               ; Merged with phone_task:inst14|cnt[11]              ;
+; phone_task:inst26|cnt[11]               ; Merged with phone_task:inst14|cnt[11]              ;
+; phone_task:inst5|cnt[11]                ; Merged with phone_task:inst14|cnt[11]              ;
+; phone_task:inst22|cnt[10]               ; Merged with phone_task:inst14|cnt[10]              ;
+; phone_task:inst26|cnt[10]               ; Merged with phone_task:inst14|cnt[10]              ;
+; phone_task:inst5|cnt[10]                ; Merged with phone_task:inst14|cnt[10]              ;
+; phone_task:inst22|cnt[9]                ; Merged with phone_task:inst14|cnt[9]               ;
+; phone_task:inst26|cnt[9]                ; Merged with phone_task:inst14|cnt[9]               ;
+; phone_task:inst5|cnt[9]                 ; Merged with phone_task:inst14|cnt[9]               ;
+; phone_task:inst22|cnt[8]                ; Merged with phone_task:inst14|cnt[8]               ;
+; phone_task:inst26|cnt[8]                ; Merged with phone_task:inst14|cnt[8]               ;
+; phone_task:inst5|cnt[8]                 ; Merged with phone_task:inst14|cnt[8]               ;
+; phone_task:inst22|cnt[7]                ; Merged with phone_task:inst14|cnt[7]               ;
+; phone_task:inst26|cnt[7]                ; Merged with phone_task:inst14|cnt[7]               ;
+; phone_task:inst5|cnt[7]                 ; Merged with phone_task:inst14|cnt[7]               ;
+; phone_task:inst22|cnt[6]                ; Merged with phone_task:inst14|cnt[6]               ;
+; phone_task:inst26|cnt[6]                ; Merged with phone_task:inst14|cnt[6]               ;
+; phone_task:inst5|cnt[6]                 ; Merged with phone_task:inst14|cnt[6]               ;
+; phone_task:inst22|cnt[5]                ; Merged with phone_task:inst14|cnt[5]               ;
+; phone_task:inst26|cnt[5]                ; Merged with phone_task:inst14|cnt[5]               ;
+; phone_task:inst5|cnt[5]                 ; Merged with phone_task:inst14|cnt[5]               ;
+; phone_task:inst22|cnt[4]                ; Merged with phone_task:inst14|cnt[4]               ;
+; phone_task:inst26|cnt[4]                ; Merged with phone_task:inst14|cnt[4]               ;
+; phone_task:inst5|cnt[4]                 ; Merged with phone_task:inst14|cnt[4]               ;
+; phone_task:inst22|fs_state.FS_CHECK_RC  ; Merged with phone_task:inst14|fs_state.FS_CHECK_RC ;
+; phone_task:inst26|fs_state.FS_CHECK_RC  ; Merged with phone_task:inst14|fs_state.FS_CHECK_RC ;
+; phone_task:inst5|fs_state.FS_CHECK_RC   ; Merged with phone_task:inst14|fs_state.FS_CHECK_RC ;
+; phone_task:inst22|fs_state.FS_DELAY     ; Merged with phone_task:inst14|fs_state.FS_DELAY    ;
+; phone_task:inst26|fs_state.FS_DELAY     ; Merged with phone_task:inst14|fs_state.FS_DELAY    ;
+; phone_task:inst5|fs_state.FS_DELAY      ; Merged with phone_task:inst14|fs_state.FS_DELAY    ;
+; phone_task:inst22|cnt[3]                ; Merged with phone_task:inst14|cnt[3]               ;
+; phone_task:inst26|cnt[3]                ; Merged with phone_task:inst14|cnt[3]               ;
+; phone_task:inst5|cnt[3]                 ; Merged with phone_task:inst14|cnt[3]               ;
+; phone_task:inst22|cnt[2]                ; Merged with phone_task:inst14|cnt[2]               ;
+; phone_task:inst26|cnt[2]                ; Merged with phone_task:inst14|cnt[2]               ;
+; phone_task:inst5|cnt[2]                 ; Merged with phone_task:inst14|cnt[2]               ;
+; phone_task:inst22|cnt[1]                ; Merged with phone_task:inst14|cnt[1]               ;
+; phone_task:inst26|cnt[1]                ; Merged with phone_task:inst14|cnt[1]               ;
+; phone_task:inst5|cnt[1]                 ; Merged with phone_task:inst14|cnt[1]               ;
+; phone_task:inst22|cnt[0]                ; Merged with phone_task:inst14|cnt[0]               ;
+; phone_task:inst26|cnt[0]                ; Merged with phone_task:inst14|cnt[0]               ;
+; phone_task:inst5|cnt[0]                 ; Merged with phone_task:inst14|cnt[0]               ;
+; Total Number of Removed Registers = 110 ;                                                    ;
++-----------------------------------------+----------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 697   ;
+; Number of registers using Synchronous Clear  ; 14    ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 112   ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 390   ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++---------------------------------------------------------------------------------------------------------------------+
+; Inverted Register Statistics                                                                                        ;
++-----------------------------------------------------------------------------------------------------------+---------+
+; Inverted Register                                                                                         ; Fan out ;
++-----------------------------------------------------------------------------------------------------------+---------+
+; transmitter:inst12|head[38]                                                                               ; 1       ;
+; piso:inst18|shk4[1]                                                                                       ; 1       ;
+; piso:inst18|shk4[0]                                                                                       ; 1       ;
+; piso:inst18|shk3[1]                                                                                       ; 1       ;
+; piso:inst18|shk3[0]                                                                                       ; 1       ;
+; piso:inst18|shk2[1]                                                                                       ; 1       ;
+; piso:inst18|shk2[0]                                                                                       ; 1       ;
+; piso:inst18|shk1[1]                                                                                       ; 1       ;
+; piso:inst18|shk1[0]                                                                                       ; 1       ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|a_graycounter_hn6:rdptr_g1p|counter5a0 ; 7       ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|a_graycounter_d5c:wrptr_g1p|counter8a0 ; 6       ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|a_graycounter_hn6:rdptr_g1p|parity6    ; 4       ;
+; transmitter:inst12|head[36]                                                                               ; 1       ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|a_graycounter_hn6:rdptr_g1p|counter5a0      ; 7       ;
+; spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|a_graycounter_d5c:wrptr_g1p|parity9    ; 4       ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|a_graycounter_d5c:wrptr_g1p|counter8a0      ; 6       ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|a_graycounter_hn6:rdptr_g1p|parity6         ; 4       ;
+; transmitter:inst12|head[34]                                                                               ; 1       ;
+; fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|a_graycounter_d5c:wrptr_g1p|parity9         ; 4       ;
+; transmitter:inst12|head[32]                                                                               ; 1       ;
+; transmitter:inst12|head[30]                                                                               ; 1       ;
+; transmitter:inst12|head[29]                                                                               ; 1       ;
+; transmitter:inst12|head[28]                                                                               ; 1       ;
+; transmitter:inst12|head[27]                                                                               ; 1       ;
+; transmitter:inst12|head[26]                                                                               ; 1       ;
+; transmitter:inst12|head[23]                                                                               ; 1       ;
+; transmitter:inst12|head[22]                                                                               ; 1       ;
+; transmitter:inst12|head[20]                                                                               ; 1       ;
+; transmitter:inst12|head[17]                                                                               ; 1       ;
+; transmitter:inst12|head[12]                                                                               ; 1       ;
+; transmitter:inst12|head[10]                                                                               ; 1       ;
+; transmitter:inst12|head[8]                                                                                ; 1       ;
+; transmitter:inst12|head[7]                                                                                ; 1       ;
+; transmitter:inst12|head[6]                                                                                ; 1       ;
+; transmitter:inst12|head[4]                                                                                ; 1       ;
+; transmitter:inst12|head[3]                                                                                ; 1       ;
+; Total number of inverted registers = 36                                                                   ;         ;
++-----------------------------------------------------------------------------------------------------------+---------+
+
+
++-----------------------------------------------------------------------------+
+; Physical Synthesis Netlist Optimizations                                    ;
++------------------------------------+------------------+---------------------+
+; Node                               ; Action           ; Reason              ;
++------------------------------------+------------------+---------------------+
+; phone_task:inst14|Add0~1           ; Modified         ; Timing optimization ;
+; phone_task:inst14|Selector19~0     ; Modified         ; Timing optimization ;
+; receiver:inst|Add0~1               ; Modified         ; Timing optimization ;
+; receiver:inst|Equal0~1_OTERM13     ; Retimed Register ; Timing optimization ;
+; receiver:inst|Equal0~2_OTERM11     ; Retimed Register ; Timing optimization ;
+; receiver:inst|Equal0~3_OTERM9      ; Retimed Register ; Timing optimization ;
+; receiver:inst|Equal0~5_OTERM15     ; Retimed Register ; Timing optimization ;
+; receiver:inst|Selector5~2_OTERM87  ; Retimed Register ; Timing optimization ;
+; receiver:inst|Selector6~0_OTERM85  ; Retimed Register ; Timing optimization ;
+; receiver:inst|Selector10~0_OTERM83 ; Retimed Register ; Timing optimization ;
+; receiver:inst|Selector11~0_OTERM81 ; Retimed Register ; Timing optimization ;
+; receiver:inst|Selector12~0         ; Modified         ; Timing optimization ;
+; receiver:inst|Selector12~0_OTERM79 ; Retimed Register ; Timing optimization ;
+; receiver:inst|cnt[0]               ; Deleted          ; Timing optimization ;
+; receiver:inst|cnt[1]               ; Deleted          ; Timing optimization ;
+; receiver:inst|cnt[2]               ; Deleted          ; Timing optimization ;
+; receiver:inst|cnt[4]               ; Deleted          ; Timing optimization ;
+; receiver:inst|cnt[4]_OTERM17       ; Retimed Register ; Timing optimization ;
+; receiver:inst|cnt[4]_OTERM19       ; Retimed Register ; Timing optimization ;
+; receiver:inst|cnt[5]               ; Deleted          ; Timing optimization ;
+; receiver:inst|cnt[5]_OTERM1        ; Retimed Register ; Timing optimization ;
+; receiver:inst|cnt[5]_OTERM3        ; Retimed Register ; Timing optimization ;
+; receiver:inst|cnt[5]_OTERM5        ; Retimed Register ; Timing optimization ;
+; receiver:inst|cnt[5]_OTERM7        ; Retimed Register ; Timing optimization ;
+; receiver:inst|cnt[6]               ; Deleted          ; Timing optimization ;
+; receiver:inst|cnt[7]               ; Deleted          ; Timing optimization ;
+; reset:inst13|Add0~1                ; Modified         ; Timing optimization ;
+; reset:inst13|Selector35~0          ; Modified         ; Timing optimization ;
+; sipo:inst8|Add0~0                  ; Modified         ; Timing optimization ;
+; sipo:inst8|Equal0~0                ; Modified         ; Timing optimization ;
+; transmitter:inst12|Add0~1          ; Modified         ; Timing optimization ;
+; transmitter:inst12|Selector61~0    ; Modified         ; Timing optimization ;
++------------------------------------+------------------+---------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (No Restructuring Performed)                                                                                 ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output          ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------+
+; 3:1                ; 16 bits   ; 32 LEs        ; 16 LEs               ; 16 LEs                 ; Yes        ; |hw|transmitter:inst12|crc_tmp[2]   ;
+; 3:1                ; 28 bits   ; 56 LEs        ; 28 LEs               ; 28 LEs                 ; Yes        ; |hw|piso:inst18|data3[6]            ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |hw|transmitter:inst12|crc[0]       ;
+; 3:1                ; 16 bits   ; 32 LEs        ; 16 LEs               ; 16 LEs                 ; Yes        ; |hw|transmitter:inst12|crc[22]      ;
+; 4:1                ; 40 bits   ; 80 LEs        ; 40 LEs               ; 40 LEs                 ; Yes        ; |hw|transmitter:inst12|fifodata[18] ;
+; 4:1                ; 16 bits   ; 32 LEs        ; 16 LEs               ; 16 LEs                 ; Yes        ; |hw|receiver:inst|crc_tmp[0]        ;
+; 6:1                ; 16 bits   ; 64 LEs        ; 16 LEs               ; 48 LEs                 ; Yes        ; |hw|phone_task:inst14|cnt[9]        ;
+; 6:1                ; 16 bits   ; 64 LEs        ; 16 LEs               ; 48 LEs                 ; Yes        ; |hw|phone_task:inst22|cnt[9]        ;
+; 6:1                ; 16 bits   ; 64 LEs        ; 16 LEs               ; 48 LEs                 ; Yes        ; |hw|phone_task:inst26|cnt[5]        ;
+; 6:1                ; 16 bits   ; 64 LEs        ; 16 LEs               ; 48 LEs                 ; Yes        ; |hw|phone_task:inst5|cnt[9]         ;
+; 7:1                ; 8 bits    ; 32 LEs        ; 8 LEs                ; 24 LEs                 ; Yes        ; |hw|receiver:inst|cnt[3]            ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; Yes        ; |hw|piso:inst18|shk4[0]             ;
+; 7:1                ; 3 bits    ; 12 LEs        ; 9 LEs                ; 3 LEs                  ; No         ; |hw|receiver:inst|Selector3         ;
+; 8:1                ; 2 bits    ; 10 LEs        ; 4 LEs                ; 6 LEs                  ; No         ; |hw|receiver:inst|Selector4         ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-------------------------------------+
+
+
++----------------------------------------------------------------+
+; Source assignments for spi_fifo:inst15|dcfifo:dcfifo_component ;
++---------------------------------+-------+------+---------------+
+; Assignment                      ; Value ; From ; To            ;
++---------------------------------+-------+------+---------------+
+; AUTO_SHIFT_REGISTER_RECOGNITION ; OFF   ; -    ; -             ;
++---------------------------------+-------+------+---------------+
+
+
++-------------------------------------------------------------------------------------------+
+; Source assignments for spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated ;
++---------------------------------------+-------+------+------------------------------------+
+; Assignment                            ; Value ; From ; To                                 ;
++---------------------------------------+-------+------+------------------------------------+
+; AUTO_SHIFT_REGISTER_RECOGNITION       ; OFF   ; -    ; -                                  ;
+; REMOVE_DUPLICATE_REGISTERS            ; OFF   ; -    ; -                                  ;
+; SYNCHRONIZER_IDENTIFICATION           ; OFF   ; -    ; -                                  ;
+; SYNCHRONIZATION_REGISTER_CHAIN_LENGTH ; 2     ; -    ; -                                  ;
+; POWER_UP_LEVEL                        ; LOW   ; -    ; wrptr_g                            ;
++---------------------------------------+-------+------+------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------+
+; Source assignments for spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|a_graycounter_hn6:rdptr_g1p ;
++----------------+-------+------+---------------------------------------------------------------------------------------+
+; Assignment     ; Value ; From ; To                                                                                    ;
++----------------+-------+------+---------------------------------------------------------------------------------------+
+; POWER_UP_LEVEL ; HIGH  ; -    ; counter5a0                                                                            ;
+; POWER_UP_LEVEL ; HIGH  ; -    ; parity6                                                                               ;
++----------------+-------+------+---------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------+
+; Source assignments for spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|a_graycounter_d5c:wrptr_g1p ;
++----------------+-------+------+---------------------------------------------------------------------------------------+
+; Assignment     ; Value ; From ; To                                                                                    ;
++----------------+-------+------+---------------------------------------------------------------------------------------+
+; POWER_UP_LEVEL ; HIGH  ; -    ; counter8a0                                                                            ;
+; POWER_UP_LEVEL ; HIGH  ; -    ; parity9                                                                               ;
++----------------+-------+------+---------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Source assignments for spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|altsyncram_fb41:fifo_ram ;
++---------------------------------+--------------------+------+------------------------------------------------------+
+; Assignment                      ; Value              ; From ; To                                                   ;
++---------------------------------+--------------------+------+------------------------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                                    ;
++---------------------------------+--------------------+------+------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Source assignments for spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_g9l:rs_dgwp ;
++-----------------------------+------------------------+------+--------------------------------------------------------+
+; Assignment                  ; Value                  ; From ; To                                                     ;
++-----------------------------+------------------------+------+--------------------------------------------------------+
+; X_ON_VIOLATION_OPTION       ; OFF                    ; -    ; -                                                      ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; -                                                      ;
+; PRESERVE_REGISTER           ; ON                     ; -    ; -                                                      ;
+; DONT_MERGE_REGISTER         ; ON                     ; -    ; -                                                      ;
+; ADV_NETLIST_OPT_ALLOWED     ; NEVER_ALLOW            ; -    ; -                                                      ;
++-----------------------------+------------------------+------+--------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------+
+; Source assignments for spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_g9l:rs_dgwp|dffpipe_1v8:dffpipe5 ;
++---------------------------------+-------+------+------------------------------------------------------------------------------------------+
+; Assignment                      ; Value ; From ; To                                                                                       ;
++---------------------------------+-------+------+------------------------------------------------------------------------------------------+
+; AUTO_SHIFT_REGISTER_RECOGNITION ; OFF   ; -    ; -                                                                                        ;
++---------------------------------+-------+------+------------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Source assignments for spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_h9l:ws_dgrp ;
++-----------------------------+------------------------+------+--------------------------------------------------------+
+; Assignment                  ; Value                  ; From ; To                                                     ;
++-----------------------------+------------------------+------+--------------------------------------------------------+
+; X_ON_VIOLATION_OPTION       ; OFF                    ; -    ; -                                                      ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; -                                                      ;
+; PRESERVE_REGISTER           ; ON                     ; -    ; -                                                      ;
+; DONT_MERGE_REGISTER         ; ON                     ; -    ; -                                                      ;
+; ADV_NETLIST_OPT_ALLOWED     ; NEVER_ALLOW            ; -    ; -                                                      ;
++-----------------------------+------------------------+------+--------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------+
+; Source assignments for spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_h9l:ws_dgrp|dffpipe_2v8:dffpipe8 ;
++---------------------------------+-------+------+------------------------------------------------------------------------------------------+
+; Assignment                      ; Value ; From ; To                                                                                       ;
++---------------------------------+-------+------+------------------------------------------------------------------------------------------+
+; AUTO_SHIFT_REGISTER_RECOGNITION ; OFF   ; -    ; -                                                                                        ;
++---------------------------------+-------+------+------------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------+
+; Source assignments for fifo:inst3|dcfifo:dcfifo_component ;
++---------------------------------+-------+------+----------+
+; Assignment                      ; Value ; From ; To       ;
++---------------------------------+-------+------+----------+
+; AUTO_SHIFT_REGISTER_RECOGNITION ; OFF   ; -    ; -        ;
++---------------------------------+-------+------+----------+
+
+
++--------------------------------------------------------------------------------------+
+; Source assignments for fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated ;
++---------------------------------------+-------+------+-------------------------------+
+; Assignment                            ; Value ; From ; To                            ;
++---------------------------------------+-------+------+-------------------------------+
+; AUTO_SHIFT_REGISTER_RECOGNITION       ; OFF   ; -    ; -                             ;
+; REMOVE_DUPLICATE_REGISTERS            ; OFF   ; -    ; -                             ;
+; SYNCHRONIZER_IDENTIFICATION           ; OFF   ; -    ; -                             ;
+; SYNCHRONIZATION_REGISTER_CHAIN_LENGTH ; 2     ; -    ; -                             ;
+; POWER_UP_LEVEL                        ; LOW   ; -    ; wrptr_g                       ;
++---------------------------------------+-------+------+-------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Source assignments for fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|a_graycounter_hn6:rdptr_g1p ;
++----------------+-------+------+----------------------------------------------------------------------------------+
+; Assignment     ; Value ; From ; To                                                                               ;
++----------------+-------+------+----------------------------------------------------------------------------------+
+; POWER_UP_LEVEL ; HIGH  ; -    ; counter5a0                                                                       ;
+; POWER_UP_LEVEL ; HIGH  ; -    ; parity6                                                                          ;
++----------------+-------+------+----------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Source assignments for fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|a_graycounter_d5c:wrptr_g1p ;
++----------------+-------+------+----------------------------------------------------------------------------------+
+; Assignment     ; Value ; From ; To                                                                               ;
++----------------+-------+------+----------------------------------------------------------------------------------+
+; POWER_UP_LEVEL ; HIGH  ; -    ; counter8a0                                                                       ;
+; POWER_UP_LEVEL ; HIGH  ; -    ; parity9                                                                          ;
++----------------+-------+------+----------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------+
+; Source assignments for fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|altsyncram_fb41:fifo_ram ;
++---------------------------------+--------------------+------+-------------------------------------------------+
+; Assignment                      ; Value              ; From ; To                                              ;
++---------------------------------+--------------------+------+-------------------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                               ;
++---------------------------------+--------------------+------+-------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Source assignments for fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_o9l:rs_dgwp ;
++-----------------------------+------------------------+------+---------------------------------------------------+
+; Assignment                  ; Value                  ; From ; To                                                ;
++-----------------------------+------------------------+------+---------------------------------------------------+
+; X_ON_VIOLATION_OPTION       ; OFF                    ; -    ; -                                                 ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; -                                                 ;
+; PRESERVE_REGISTER           ; ON                     ; -    ; -                                                 ;
+; DONT_MERGE_REGISTER         ; ON                     ; -    ; -                                                 ;
+; ADV_NETLIST_OPT_ALLOWED     ; NEVER_ALLOW            ; -    ; -                                                 ;
++-----------------------------+------------------------+------+---------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------+
+; Source assignments for fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_o9l:rs_dgwp|dffpipe_9v8:dffpipe5 ;
++---------------------------------+-------+------+-------------------------------------------------------------------------------------+
+; Assignment                      ; Value ; From ; To                                                                                  ;
++---------------------------------+-------+------+-------------------------------------------------------------------------------------+
+; AUTO_SHIFT_REGISTER_RECOGNITION ; OFF   ; -    ; -                                                                                   ;
++---------------------------------+-------+------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Source assignments for fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_p9l:ws_dgrp ;
++-----------------------------+------------------------+------+---------------------------------------------------+
+; Assignment                  ; Value                  ; From ; To                                                ;
++-----------------------------+------------------------+------+---------------------------------------------------+
+; X_ON_VIOLATION_OPTION       ; OFF                    ; -    ; -                                                 ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; -                                                 ;
+; PRESERVE_REGISTER           ; ON                     ; -    ; -                                                 ;
+; DONT_MERGE_REGISTER         ; ON                     ; -    ; -                                                 ;
+; ADV_NETLIST_OPT_ALLOWED     ; NEVER_ALLOW            ; -    ; -                                                 ;
++-----------------------------+------------------------+------+---------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------+
+; Source assignments for fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_p9l:ws_dgrp|dffpipe_av8:dffpipe8 ;
++---------------------------------+-------+------+-------------------------------------------------------------------------------------+
+; Assignment                      ; Value ; From ; To                                                                                  ;
++---------------------------------+-------+------+-------------------------------------------------------------------------------------+
+; AUTO_SHIFT_REGISTER_RECOGNITION ; OFF   ; -    ; -                                                                                   ;
++---------------------------------+-------+------+-------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: PLL:inst1|altpll:altpll_component ;
++-------------------------------+-----------------------+------------------------+
+; Parameter Name                ; Value                 ; Type                   ;
++-------------------------------+-----------------------+------------------------+
+; OPERATION_MODE                ; NORMAL                ; Untyped                ;
+; PLL_TYPE                      ; AUTO                  ; Untyped                ;
+; LPM_HINT                      ; CBX_MODULE_PREFIX=PLL ; Untyped                ;
+; QUALIFY_CONF_DONE             ; OFF                   ; Untyped                ;
+; COMPENSATE_CLOCK              ; CLK0                  ; Untyped                ;
+; SCAN_CHAIN                    ; LONG                  ; Untyped                ;
+; PRIMARY_CLOCK                 ; INCLK0                ; Untyped                ;
+; INCLK0_INPUT_FREQUENCY        ; 20000                 ; Signed Integer         ;
+; INCLK1_INPUT_FREQUENCY        ; 0                     ; Untyped                ;
+; GATE_LOCK_SIGNAL              ; NO                    ; Untyped                ;
+; GATE_LOCK_COUNTER             ; 0                     ; Untyped                ;
+; LOCK_HIGH                     ; 1                     ; Untyped                ;
+; LOCK_LOW                      ; 1                     ; Untyped                ;
+; VALID_LOCK_MULTIPLIER         ; 1                     ; Untyped                ;
+; INVALID_LOCK_MULTIPLIER       ; 5                     ; Untyped                ;
+; SWITCH_OVER_ON_LOSSCLK        ; OFF                   ; Untyped                ;
+; SWITCH_OVER_ON_GATED_LOCK     ; OFF                   ; Untyped                ;
+; ENABLE_SWITCH_OVER_COUNTER    ; OFF                   ; Untyped                ;
+; SKIP_VCO                      ; OFF                   ; Untyped                ;
+; SWITCH_OVER_COUNTER           ; 0                     ; Untyped                ;
+; SWITCH_OVER_TYPE              ; AUTO                  ; Untyped                ;
+; FEEDBACK_SOURCE               ; EXTCLK0               ; Untyped                ;
+; BANDWIDTH                     ; 0                     ; Untyped                ;
+; BANDWIDTH_TYPE                ; AUTO                  ; Untyped                ;
+; SPREAD_FREQUENCY              ; 0                     ; Untyped                ;
+; DOWN_SPREAD                   ; 0                     ; Untyped                ;
+; SELF_RESET_ON_GATED_LOSS_LOCK ; OFF                   ; Untyped                ;
+; SELF_RESET_ON_LOSS_LOCK       ; OFF                   ; Untyped                ;
+; CLK9_MULTIPLY_BY              ; 0                     ; Untyped                ;
+; CLK8_MULTIPLY_BY              ; 0                     ; Untyped                ;
+; CLK7_MULTIPLY_BY              ; 0                     ; Untyped                ;
+; CLK6_MULTIPLY_BY              ; 0                     ; Untyped                ;
+; CLK5_MULTIPLY_BY              ; 1                     ; Untyped                ;
+; CLK4_MULTIPLY_BY              ; 1                     ; Untyped                ;
+; CLK3_MULTIPLY_BY              ; 1                     ; Untyped                ;
+; CLK2_MULTIPLY_BY              ; 1                     ; Untyped                ;
+; CLK1_MULTIPLY_BY              ; 1                     ; Untyped                ;
+; CLK0_MULTIPLY_BY              ; 128                   ; Signed Integer         ;
+; CLK9_DIVIDE_BY                ; 0                     ; Untyped                ;
+; CLK8_DIVIDE_BY                ; 0                     ; Untyped                ;
+; CLK7_DIVIDE_BY                ; 0                     ; Untyped                ;
+; CLK6_DIVIDE_BY                ; 0                     ; Untyped                ;
+; CLK5_DIVIDE_BY                ; 1                     ; Untyped                ;
+; CLK4_DIVIDE_BY                ; 1                     ; Untyped                ;
+; CLK3_DIVIDE_BY                ; 1                     ; Untyped                ;
+; CLK2_DIVIDE_BY                ; 1                     ; Untyped                ;
+; CLK1_DIVIDE_BY                ; 1                     ; Untyped                ;
+; CLK0_DIVIDE_BY                ; 3125                  ; Signed Integer         ;
+; CLK9_PHASE_SHIFT              ; 0                     ; Untyped                ;
+; CLK8_PHASE_SHIFT              ; 0                     ; Untyped                ;
+; CLK7_PHASE_SHIFT              ; 0                     ; Untyped                ;
+; CLK6_PHASE_SHIFT              ; 0                     ; Untyped                ;
+; CLK5_PHASE_SHIFT              ; 0                     ; Untyped                ;
+; CLK4_PHASE_SHIFT              ; 0                     ; Untyped                ;
+; CLK3_PHASE_SHIFT              ; 0                     ; Untyped                ;
+; CLK2_PHASE_SHIFT              ; 0                     ; Untyped                ;
+; CLK1_PHASE_SHIFT              ; 0                     ; Untyped                ;
+; CLK0_PHASE_SHIFT              ; 0                     ; Untyped                ;
+; CLK5_TIME_DELAY               ; 0                     ; Untyped                ;
+; CLK4_TIME_DELAY               ; 0                     ; Untyped                ;
+; CLK3_TIME_DELAY               ; 0                     ; Untyped                ;
+; CLK2_TIME_DELAY               ; 0                     ; Untyped                ;
+; CLK1_TIME_DELAY               ; 0                     ; Untyped                ;
+; CLK0_TIME_DELAY               ; 0                     ; Untyped                ;
+; CLK9_DUTY_CYCLE               ; 50                    ; Untyped                ;
+; CLK8_DUTY_CYCLE               ; 50                    ; Untyped                ;
+; CLK7_DUTY_CYCLE               ; 50                    ; Untyped                ;
+; CLK6_DUTY_CYCLE               ; 50                    ; Untyped                ;
+; CLK5_DUTY_CYCLE               ; 50                    ; Untyped                ;
+; CLK4_DUTY_CYCLE               ; 50                    ; Untyped                ;
+; CLK3_DUTY_CYCLE               ; 50                    ; Untyped                ;
+; CLK2_DUTY_CYCLE               ; 50                    ; Untyped                ;
+; CLK1_DUTY_CYCLE               ; 50                    ; Untyped                ;
+; CLK0_DUTY_CYCLE               ; 50                    ; Signed Integer         ;
+; CLK9_USE_EVEN_COUNTER_MODE    ; OFF                   ; Untyped                ;
+; CLK8_USE_EVEN_COUNTER_MODE    ; OFF                   ; Untyped                ;
+; CLK7_USE_EVEN_COUNTER_MODE    ; OFF                   ; Untyped                ;
+; CLK6_USE_EVEN_COUNTER_MODE    ; OFF                   ; Untyped                ;
+; CLK5_USE_EVEN_COUNTER_MODE    ; OFF                   ; Untyped                ;
+; CLK4_USE_EVEN_COUNTER_MODE    ; OFF                   ; Untyped                ;
+; CLK3_USE_EVEN_COUNTER_MODE    ; OFF                   ; Untyped                ;
+; CLK2_USE_EVEN_COUNTER_MODE    ; OFF                   ; Untyped                ;
+; CLK1_USE_EVEN_COUNTER_MODE    ; OFF                   ; Untyped                ;
+; CLK0_USE_EVEN_COUNTER_MODE    ; OFF                   ; Untyped                ;
+; CLK9_USE_EVEN_COUNTER_VALUE   ; OFF                   ; Untyped                ;
+; CLK8_USE_EVEN_COUNTER_VALUE   ; OFF                   ; Untyped                ;
+; CLK7_USE_EVEN_COUNTER_VALUE   ; OFF                   ; Untyped                ;
+; CLK6_USE_EVEN_COUNTER_VALUE   ; OFF                   ; Untyped                ;
+; CLK5_USE_EVEN_COUNTER_VALUE   ; OFF                   ; Untyped                ;
+; CLK4_USE_EVEN_COUNTER_VALUE   ; OFF                   ; Untyped                ;
+; CLK3_USE_EVEN_COUNTER_VALUE   ; OFF                   ; Untyped                ;
+; CLK2_USE_EVEN_COUNTER_VALUE   ; OFF                   ; Untyped                ;
+; CLK1_USE_EVEN_COUNTER_VALUE   ; OFF                   ; Untyped                ;
+; CLK0_USE_EVEN_COUNTER_VALUE   ; OFF                   ; Untyped                ;
+; LOCK_WINDOW_UI                ;  0.05                 ; Untyped                ;
+; LOCK_WINDOW_UI_BITS           ; UNUSED                ; Untyped                ;
+; VCO_RANGE_DETECTOR_LOW_BITS   ; UNUSED                ; Untyped                ;
+; VCO_RANGE_DETECTOR_HIGH_BITS  ; UNUSED                ; Untyped                ;
+; DPA_MULTIPLY_BY               ; 0                     ; Untyped                ;
+; DPA_DIVIDE_BY                 ; 1                     ; Untyped                ;
+; DPA_DIVIDER                   ; 0                     ; Untyped                ;
+; EXTCLK3_MULTIPLY_BY           ; 1                     ; Untyped                ;
+; EXTCLK2_MULTIPLY_BY           ; 1                     ; Untyped                ;
+; EXTCLK1_MULTIPLY_BY           ; 1                     ; Untyped                ;
+; EXTCLK0_MULTIPLY_BY           ; 1                     ; Untyped                ;
+; EXTCLK3_DIVIDE_BY             ; 1                     ; Untyped                ;
+; EXTCLK2_DIVIDE_BY             ; 1                     ; Untyped                ;
+; EXTCLK1_DIVIDE_BY             ; 1                     ; Untyped                ;
+; EXTCLK0_DIVIDE_BY             ; 1                     ; Untyped                ;
+; EXTCLK3_PHASE_SHIFT           ; 0                     ; Untyped                ;
+; EXTCLK2_PHASE_SHIFT           ; 0                     ; Untyped                ;
+; EXTCLK1_PHASE_SHIFT           ; 0                     ; Untyped                ;
+; EXTCLK0_PHASE_SHIFT           ; 0                     ; Untyped                ;
+; EXTCLK3_TIME_DELAY            ; 0                     ; Untyped                ;
+; EXTCLK2_TIME_DELAY            ; 0                     ; Untyped                ;
+; EXTCLK1_TIME_DELAY            ; 0                     ; Untyped                ;
+; EXTCLK0_TIME_DELAY            ; 0                     ; Untyped                ;
+; EXTCLK3_DUTY_CYCLE            ; 50                    ; Untyped                ;
+; EXTCLK2_DUTY_CYCLE            ; 50                    ; Untyped                ;
+; EXTCLK1_DUTY_CYCLE            ; 50                    ; Untyped                ;
+; EXTCLK0_DUTY_CYCLE            ; 50                    ; Untyped                ;
+; VCO_MULTIPLY_BY               ; 0                     ; Untyped                ;
+; VCO_DIVIDE_BY                 ; 0                     ; Untyped                ;
+; SCLKOUT0_PHASE_SHIFT          ; 0                     ; Untyped                ;
+; SCLKOUT1_PHASE_SHIFT          ; 0                     ; Untyped                ;
+; VCO_MIN                       ; 0                     ; Untyped                ;
+; VCO_MAX                       ; 0                     ; Untyped                ;
+; VCO_CENTER                    ; 0                     ; Untyped                ;
+; PFD_MIN                       ; 0                     ; Untyped                ;
+; PFD_MAX                       ; 0                     ; Untyped                ;
+; M_INITIAL                     ; 0                     ; Untyped                ;
+; M                             ; 0                     ; Untyped                ;
+; N                             ; 1                     ; Untyped                ;
+; M2                            ; 1                     ; Untyped                ;
+; N2                            ; 1                     ; Untyped                ;
+; SS                            ; 1                     ; Untyped                ;
+; C0_HIGH                       ; 0                     ; Untyped                ;
+; C1_HIGH                       ; 0                     ; Untyped                ;
+; C2_HIGH                       ; 0                     ; Untyped                ;
+; C3_HIGH                       ; 0                     ; Untyped                ;
+; C4_HIGH                       ; 0                     ; Untyped                ;
+; C5_HIGH                       ; 0                     ; Untyped                ;
+; C6_HIGH                       ; 0                     ; Untyped                ;
+; C7_HIGH                       ; 0                     ; Untyped                ;
+; C8_HIGH                       ; 0                     ; Untyped                ;
+; C9_HIGH                       ; 0                     ; Untyped                ;
+; C0_LOW                        ; 0                     ; Untyped                ;
+; C1_LOW                        ; 0                     ; Untyped                ;
+; C2_LOW                        ; 0                     ; Untyped                ;
+; C3_LOW                        ; 0                     ; Untyped                ;
+; C4_LOW                        ; 0                     ; Untyped                ;
+; C5_LOW                        ; 0                     ; Untyped                ;
+; C6_LOW                        ; 0                     ; Untyped                ;
+; C7_LOW                        ; 0                     ; Untyped                ;
+; C8_LOW                        ; 0                     ; Untyped                ;
+; C9_LOW                        ; 0                     ; Untyped                ;
+; C0_INITIAL                    ; 0                     ; Untyped                ;
+; C1_INITIAL                    ; 0                     ; Untyped                ;
+; C2_INITIAL                    ; 0                     ; Untyped                ;
+; C3_INITIAL                    ; 0                     ; Untyped                ;
+; C4_INITIAL                    ; 0                     ; Untyped                ;
+; C5_INITIAL                    ; 0                     ; Untyped                ;
+; C6_INITIAL                    ; 0                     ; Untyped                ;
+; C7_INITIAL                    ; 0                     ; Untyped                ;
+; C8_INITIAL                    ; 0                     ; Untyped                ;
+; C9_INITIAL                    ; 0                     ; Untyped                ;
+; C0_MODE                       ; BYPASS                ; Untyped                ;
+; C1_MODE                       ; BYPASS                ; Untyped                ;
+; C2_MODE                       ; BYPASS                ; Untyped                ;
+; C3_MODE                       ; BYPASS                ; Untyped                ;
+; C4_MODE                       ; BYPASS                ; Untyped                ;
+; C5_MODE                       ; BYPASS                ; Untyped                ;
+; C6_MODE                       ; BYPASS                ; Untyped                ;
+; C7_MODE                       ; BYPASS                ; Untyped                ;
+; C8_MODE                       ; BYPASS                ; Untyped                ;
+; C9_MODE                       ; BYPASS                ; Untyped                ;
+; C0_PH                         ; 0                     ; Untyped                ;
+; C1_PH                         ; 0                     ; Untyped                ;
+; C2_PH                         ; 0                     ; Untyped                ;
+; C3_PH                         ; 0                     ; Untyped                ;
+; C4_PH                         ; 0                     ; Untyped                ;
+; C5_PH                         ; 0                     ; Untyped                ;
+; C6_PH                         ; 0                     ; Untyped                ;
+; C7_PH                         ; 0                     ; Untyped                ;
+; C8_PH                         ; 0                     ; Untyped                ;
+; C9_PH                         ; 0                     ; Untyped                ;
+; L0_HIGH                       ; 1                     ; Untyped                ;
+; L1_HIGH                       ; 1                     ; Untyped                ;
+; G0_HIGH                       ; 1                     ; Untyped                ;
+; G1_HIGH                       ; 1                     ; Untyped                ;
+; G2_HIGH                       ; 1                     ; Untyped                ;
+; G3_HIGH                       ; 1                     ; Untyped                ;
+; E0_HIGH                       ; 1                     ; Untyped                ;
+; E1_HIGH                       ; 1                     ; Untyped                ;
+; E2_HIGH                       ; 1                     ; Untyped                ;
+; E3_HIGH                       ; 1                     ; Untyped                ;
+; L0_LOW                        ; 1                     ; Untyped                ;
+; L1_LOW                        ; 1                     ; Untyped                ;
+; G0_LOW                        ; 1                     ; Untyped                ;
+; G1_LOW                        ; 1                     ; Untyped                ;
+; G2_LOW                        ; 1                     ; Untyped                ;
+; G3_LOW                        ; 1                     ; Untyped                ;
+; E0_LOW                        ; 1                     ; Untyped                ;
+; E1_LOW                        ; 1                     ; Untyped                ;
+; E2_LOW                        ; 1                     ; Untyped                ;
+; E3_LOW                        ; 1                     ; Untyped                ;
+; L0_INITIAL                    ; 1                     ; Untyped                ;
+; L1_INITIAL                    ; 1                     ; Untyped                ;
+; G0_INITIAL                    ; 1                     ; Untyped                ;
+; G1_INITIAL                    ; 1                     ; Untyped                ;
+; G2_INITIAL                    ; 1                     ; Untyped                ;
+; G3_INITIAL                    ; 1                     ; Untyped                ;
+; E0_INITIAL                    ; 1                     ; Untyped                ;
+; E1_INITIAL                    ; 1                     ; Untyped                ;
+; E2_INITIAL                    ; 1                     ; Untyped                ;
+; E3_INITIAL                    ; 1                     ; Untyped                ;
+; L0_MODE                       ; BYPASS                ; Untyped                ;
+; L1_MODE                       ; BYPASS                ; Untyped                ;
+; G0_MODE                       ; BYPASS                ; Untyped                ;
+; G1_MODE                       ; BYPASS                ; Untyped                ;
+; G2_MODE                       ; BYPASS                ; Untyped                ;
+; G3_MODE                       ; BYPASS                ; Untyped                ;
+; E0_MODE                       ; BYPASS                ; Untyped                ;
+; E1_MODE                       ; BYPASS                ; Untyped                ;
+; E2_MODE                       ; BYPASS                ; Untyped                ;
+; E3_MODE                       ; BYPASS                ; Untyped                ;
+; L0_PH                         ; 0                     ; Untyped                ;
+; L1_PH                         ; 0                     ; Untyped                ;
+; G0_PH                         ; 0                     ; Untyped                ;
+; G1_PH                         ; 0                     ; Untyped                ;
+; G2_PH                         ; 0                     ; Untyped                ;
+; G3_PH                         ; 0                     ; Untyped                ;
+; E0_PH                         ; 0                     ; Untyped                ;
+; E1_PH                         ; 0                     ; Untyped                ;
+; E2_PH                         ; 0                     ; Untyped                ;
+; E3_PH                         ; 0                     ; Untyped                ;
+; M_PH                          ; 0                     ; Untyped                ;
+; C1_USE_CASC_IN                ; OFF                   ; Untyped                ;
+; C2_USE_CASC_IN                ; OFF                   ; Untyped                ;
+; C3_USE_CASC_IN                ; OFF                   ; Untyped                ;
+; C4_USE_CASC_IN                ; OFF                   ; Untyped                ;
+; C5_USE_CASC_IN                ; OFF                   ; Untyped                ;
+; C6_USE_CASC_IN                ; OFF                   ; Untyped                ;
+; C7_USE_CASC_IN                ; OFF                   ; Untyped                ;
+; C8_USE_CASC_IN                ; OFF                   ; Untyped                ;
+; C9_USE_CASC_IN                ; OFF                   ; Untyped                ;
+; CLK0_COUNTER                  ; G0                    ; Untyped                ;
+; CLK1_COUNTER                  ; G0                    ; Untyped                ;
+; CLK2_COUNTER                  ; G0                    ; Untyped                ;
+; CLK3_COUNTER                  ; G0                    ; Untyped                ;
+; CLK4_COUNTER                  ; G0                    ; Untyped                ;
+; CLK5_COUNTER                  ; G0                    ; Untyped                ;
+; CLK6_COUNTER                  ; E0                    ; Untyped                ;
+; CLK7_COUNTER                  ; E1                    ; Untyped                ;
+; CLK8_COUNTER                  ; E2                    ; Untyped                ;
+; CLK9_COUNTER                  ; E3                    ; Untyped                ;
+; L0_TIME_DELAY                 ; 0                     ; Untyped                ;
+; L1_TIME_DELAY                 ; 0                     ; Untyped                ;
+; G0_TIME_DELAY                 ; 0                     ; Untyped                ;
+; G1_TIME_DELAY                 ; 0                     ; Untyped                ;
+; G2_TIME_DELAY                 ; 0                     ; Untyped                ;
+; G3_TIME_DELAY                 ; 0                     ; Untyped                ;
+; E0_TIME_DELAY                 ; 0                     ; Untyped                ;
+; E1_TIME_DELAY                 ; 0                     ; Untyped                ;
+; E2_TIME_DELAY                 ; 0                     ; Untyped                ;
+; E3_TIME_DELAY                 ; 0                     ; Untyped                ;
+; M_TIME_DELAY                  ; 0                     ; Untyped                ;
+; N_TIME_DELAY                  ; 0                     ; Untyped                ;
+; EXTCLK3_COUNTER               ; E3                    ; Untyped                ;
+; EXTCLK2_COUNTER               ; E2                    ; Untyped                ;
+; EXTCLK1_COUNTER               ; E1                    ; Untyped                ;
+; EXTCLK0_COUNTER               ; E0                    ; Untyped                ;
+; ENABLE0_COUNTER               ; L0                    ; Untyped                ;
+; ENABLE1_COUNTER               ; L0                    ; Untyped                ;
+; CHARGE_PUMP_CURRENT           ; 2                     ; Untyped                ;
+; LOOP_FILTER_R                 ;  1.000000             ; Untyped                ;
+; LOOP_FILTER_C                 ; 5                     ; Untyped                ;
+; CHARGE_PUMP_CURRENT_BITS      ; 9999                  ; Untyped                ;
+; LOOP_FILTER_R_BITS            ; 9999                  ; Untyped                ;
+; LOOP_FILTER_C_BITS            ; 9999                  ; Untyped                ;
+; VCO_POST_SCALE                ; 0                     ; Untyped                ;
+; CLK2_OUTPUT_FREQUENCY         ; 0                     ; Untyped                ;
+; CLK1_OUTPUT_FREQUENCY         ; 0                     ; Untyped                ;
+; CLK0_OUTPUT_FREQUENCY         ; 0                     ; Untyped                ;
+; INTENDED_DEVICE_FAMILY        ; Cyclone 10 LP         ; Untyped                ;
+; PORT_CLKENA0                  ; PORT_UNUSED           ; Untyped                ;
+; PORT_CLKENA1                  ; PORT_UNUSED           ; Untyped                ;
+; PORT_CLKENA2                  ; PORT_UNUSED           ; Untyped                ;
+; PORT_CLKENA3                  ; PORT_UNUSED           ; Untyped                ;
+; PORT_CLKENA4                  ; PORT_UNUSED           ; Untyped                ;
+; PORT_CLKENA5                  ; PORT_UNUSED           ; Untyped                ;
+; PORT_EXTCLKENA0               ; PORT_CONNECTIVITY     ; Untyped                ;
+; PORT_EXTCLKENA1               ; PORT_CONNECTIVITY     ; Untyped                ;
+; PORT_EXTCLKENA2               ; PORT_CONNECTIVITY     ; Untyped                ;
+; PORT_EXTCLKENA3               ; PORT_CONNECTIVITY     ; Untyped                ;
+; PORT_EXTCLK0                  ; PORT_UNUSED           ; Untyped                ;
+; PORT_EXTCLK1                  ; PORT_UNUSED           ; Untyped                ;
+; PORT_EXTCLK2                  ; PORT_UNUSED           ; Untyped                ;
+; PORT_EXTCLK3                  ; PORT_UNUSED           ; Untyped                ;
+; PORT_CLKBAD0                  ; PORT_UNUSED           ; Untyped                ;
+; PORT_CLKBAD1                  ; PORT_UNUSED           ; Untyped                ;
+; PORT_CLK0                     ; PORT_USED             ; Untyped                ;
+; PORT_CLK1                     ; PORT_UNUSED           ; Untyped                ;
+; PORT_CLK2                     ; PORT_UNUSED           ; Untyped                ;
+; PORT_CLK3                     ; PORT_UNUSED           ; Untyped                ;
+; PORT_CLK4                     ; PORT_UNUSED           ; Untyped                ;
+; PORT_CLK5                     ; PORT_UNUSED           ; Untyped                ;
+; PORT_CLK6                     ; PORT_UNUSED           ; Untyped                ;
+; PORT_CLK7                     ; PORT_UNUSED           ; Untyped                ;
+; PORT_CLK8                     ; PORT_UNUSED           ; Untyped                ;
+; PORT_CLK9                     ; PORT_UNUSED           ; Untyped                ;
+; PORT_SCANDATA                 ; PORT_UNUSED           ; Untyped                ;
+; PORT_SCANDATAOUT              ; PORT_UNUSED           ; Untyped                ;
+; PORT_SCANDONE                 ; PORT_UNUSED           ; Untyped                ;
+; PORT_SCLKOUT1                 ; PORT_CONNECTIVITY     ; Untyped                ;
+; PORT_SCLKOUT0                 ; PORT_CONNECTIVITY     ; Untyped                ;
+; PORT_ACTIVECLOCK              ; PORT_UNUSED           ; Untyped                ;
+; PORT_CLKLOSS                  ; PORT_UNUSED           ; Untyped                ;
+; PORT_INCLK1                   ; PORT_UNUSED           ; Untyped                ;
+; PORT_INCLK0                   ; PORT_USED             ; Untyped                ;
+; PORT_FBIN                     ; PORT_UNUSED           ; Untyped                ;
+; PORT_PLLENA                   ; PORT_UNUSED           ; Untyped                ;
+; PORT_CLKSWITCH                ; PORT_UNUSED           ; Untyped                ;
+; PORT_ARESET                   ; PORT_UNUSED           ; Untyped                ;
+; PORT_PFDENA                   ; PORT_UNUSED           ; Untyped                ;
+; PORT_SCANCLK                  ; PORT_UNUSED           ; Untyped                ;
+; PORT_SCANACLR                 ; PORT_UNUSED           ; Untyped                ;
+; PORT_SCANREAD                 ; PORT_UNUSED           ; Untyped                ;
+; PORT_SCANWRITE                ; PORT_UNUSED           ; Untyped                ;
+; PORT_ENABLE0                  ; PORT_CONNECTIVITY     ; Untyped                ;
+; PORT_ENABLE1                  ; PORT_CONNECTIVITY     ; Untyped                ;
+; PORT_LOCKED                   ; PORT_UNUSED           ; Untyped                ;
+; PORT_CONFIGUPDATE             ; PORT_UNUSED           ; Untyped                ;
+; PORT_FBOUT                    ; PORT_CONNECTIVITY     ; Untyped                ;
+; PORT_PHASEDONE                ; PORT_UNUSED           ; Untyped                ;
+; PORT_PHASESTEP                ; PORT_UNUSED           ; Untyped                ;
+; PORT_PHASEUPDOWN              ; PORT_UNUSED           ; Untyped                ;
+; PORT_SCANCLKENA               ; PORT_UNUSED           ; Untyped                ;
+; PORT_PHASECOUNTERSELECT       ; PORT_UNUSED           ; Untyped                ;
+; PORT_VCOOVERRANGE             ; PORT_CONNECTIVITY     ; Untyped                ;
+; PORT_VCOUNDERRANGE            ; PORT_CONNECTIVITY     ; Untyped                ;
+; M_TEST_SOURCE                 ; 5                     ; Untyped                ;
+; C0_TEST_SOURCE                ; 5                     ; Untyped                ;
+; C1_TEST_SOURCE                ; 5                     ; Untyped                ;
+; C2_TEST_SOURCE                ; 5                     ; Untyped                ;
+; C3_TEST_SOURCE                ; 5                     ; Untyped                ;
+; C4_TEST_SOURCE                ; 5                     ; Untyped                ;
+; C5_TEST_SOURCE                ; 5                     ; Untyped                ;
+; C6_TEST_SOURCE                ; 5                     ; Untyped                ;
+; C7_TEST_SOURCE                ; 5                     ; Untyped                ;
+; C8_TEST_SOURCE                ; 5                     ; Untyped                ;
+; C9_TEST_SOURCE                ; 5                     ; Untyped                ;
+; CBXI_PARAMETER                ; PLL_altpll1           ; Untyped                ;
+; VCO_FREQUENCY_CONTROL         ; AUTO                  ; Untyped                ;
+; VCO_PHASE_SHIFT_STEP          ; 0                     ; Untyped                ;
+; WIDTH_CLOCK                   ; 5                     ; Signed Integer         ;
+; WIDTH_PHASECOUNTERSELECT      ; 4                     ; Untyped                ;
+; USING_FBMIMICBIDIR_PORT       ; OFF                   ; Untyped                ;
+; DEVICE_FAMILY                 ; Cyclone 10 LP         ; Untyped                ;
+; SCAN_CHAIN_MIF_FILE           ; UNUSED                ; Untyped                ;
+; SIM_GATE_LOCK_DEVICE_BEHAVIOR ; OFF                   ; Untyped                ;
+; AUTO_CARRY_CHAINS             ; ON                    ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS          ; OFF                   ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS           ; ON                    ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS        ; OFF                   ; IGNORE_CASCADE         ;
++-------------------------------+-----------------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: reset:inst13 ;
++-----------------+-------+---------------------------------+
+; Parameter Name  ; Value ; Type                            ;
++-----------------+-------+---------------------------------+
+; FS_RESET_START  ; 00    ; Unsigned Binary                 ;
+; FS_KEEP_LOW_RST ; 01    ; Unsigned Binary                 ;
+; FS_RST_END      ; 10    ; Unsigned Binary                 ;
++-----------------+-------+---------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: spi_fifo:inst15|dcfifo:dcfifo_component ;
++-------------------------+---------------+--------------------------------------------+
+; Parameter Name          ; Value         ; Type                                       ;
++-------------------------+---------------+--------------------------------------------+
+; WIDTH_BYTEENA           ; 1             ; Untyped                                    ;
+; AUTO_CARRY_CHAINS       ; ON            ; AUTO_CARRY                                 ;
+; IGNORE_CARRY_BUFFERS    ; OFF           ; IGNORE_CARRY                               ;
+; AUTO_CASCADE_CHAINS     ; ON            ; AUTO_CASCADE                               ;
+; IGNORE_CASCADE_BUFFERS  ; OFF           ; IGNORE_CASCADE                             ;
+; LPM_WIDTH               ; 40            ; Signed Integer                             ;
+; LPM_NUMWORDS            ; 32            ; Signed Integer                             ;
+; LPM_WIDTHU              ; 5             ; Signed Integer                             ;
+; LPM_SHOWAHEAD           ; OFF           ; Untyped                                    ;
+; UNDERFLOW_CHECKING      ; ON            ; Untyped                                    ;
+; OVERFLOW_CHECKING       ; ON            ; Untyped                                    ;
+; USE_EAB                 ; ON            ; Untyped                                    ;
+; ADD_RAM_OUTPUT_REGISTER ; OFF           ; Untyped                                    ;
+; ENABLE_ECC              ; FALSE         ; Untyped                                    ;
+; DELAY_RDUSEDW           ; 1             ; Untyped                                    ;
+; DELAY_WRUSEDW           ; 1             ; Untyped                                    ;
+; RDSYNC_DELAYPIPE        ; 4             ; Signed Integer                             ;
+; WRSYNC_DELAYPIPE        ; 4             ; Signed Integer                             ;
+; CLOCKS_ARE_SYNCHRONIZED ; FALSE         ; Untyped                                    ;
+; MAXIMIZE_SPEED          ; 5             ; Untyped                                    ;
+; DEVICE_FAMILY           ; Cyclone 10 LP ; Untyped                                    ;
+; ADD_USEDW_MSB_BIT       ; OFF           ; Untyped                                    ;
+; WRITE_ACLR_SYNCH        ; OFF           ; Untyped                                    ;
+; READ_ACLR_SYNCH         ; OFF           ; Untyped                                    ;
+; CBXI_PARAMETER          ; dcfifo_uif1   ; Untyped                                    ;
++-------------------------+---------------+--------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: fifo:inst3|dcfifo:dcfifo_component ;
++-------------------------+---------------+---------------------------------------+
+; Parameter Name          ; Value         ; Type                                  ;
++-------------------------+---------------+---------------------------------------+
+; WIDTH_BYTEENA           ; 1             ; Untyped                               ;
+; AUTO_CARRY_CHAINS       ; ON            ; AUTO_CARRY                            ;
+; IGNORE_CARRY_BUFFERS    ; OFF           ; IGNORE_CARRY                          ;
+; AUTO_CASCADE_CHAINS     ; ON            ; AUTO_CASCADE                          ;
+; IGNORE_CASCADE_BUFFERS  ; OFF           ; IGNORE_CASCADE                        ;
+; LPM_WIDTH               ; 40            ; Signed Integer                        ;
+; LPM_NUMWORDS            ; 32            ; Signed Integer                        ;
+; LPM_WIDTHU              ; 5             ; Signed Integer                        ;
+; LPM_SHOWAHEAD           ; OFF           ; Untyped                               ;
+; UNDERFLOW_CHECKING      ; ON            ; Untyped                               ;
+; OVERFLOW_CHECKING       ; ON            ; Untyped                               ;
+; USE_EAB                 ; ON            ; Untyped                               ;
+; ADD_RAM_OUTPUT_REGISTER ; OFF           ; Untyped                               ;
+; ENABLE_ECC              ; FALSE         ; Untyped                               ;
+; DELAY_RDUSEDW           ; 1             ; Untyped                               ;
+; DELAY_WRUSEDW           ; 1             ; Untyped                               ;
+; RDSYNC_DELAYPIPE        ; 4             ; Signed Integer                        ;
+; WRSYNC_DELAYPIPE        ; 4             ; Signed Integer                        ;
+; CLOCKS_ARE_SYNCHRONIZED ; FALSE         ; Untyped                               ;
+; MAXIMIZE_SPEED          ; 5             ; Untyped                               ;
+; DEVICE_FAMILY           ; Cyclone 10 LP ; Untyped                               ;
+; ADD_USEDW_MSB_BIT       ; OFF           ; Untyped                               ;
+; WRITE_ACLR_SYNCH        ; OFF           ; Untyped                               ;
+; READ_ACLR_SYNCH         ; OFF           ; Untyped                               ;
+; CBXI_PARAMETER          ; dcfifo_3te1   ; Untyped                               ;
++-------------------------+---------------+---------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------+
+; altpll Parameter Settings by Entity Instance                      ;
++-------------------------------+-----------------------------------+
+; Name                          ; Value                             ;
++-------------------------------+-----------------------------------+
+; Number of entity instances    ; 1                                 ;
+; Entity Instance               ; PLL:inst1|altpll:altpll_component ;
+;     -- OPERATION_MODE         ; NORMAL                            ;
+;     -- PLL_TYPE               ; AUTO                              ;
+;     -- PRIMARY_CLOCK          ; INCLK0                            ;
+;     -- INCLK0_INPUT_FREQUENCY ; 20000                             ;
+;     -- INCLK1_INPUT_FREQUENCY ; 0                                 ;
+;     -- VCO_MULTIPLY_BY        ; 0                                 ;
+;     -- VCO_DIVIDE_BY          ; 0                                 ;
++-------------------------------+-----------------------------------+
+
+
++----------------------------------------------------------------------+
+; dcfifo Parameter Settings by Entity Instance                         ;
++----------------------------+-----------------------------------------+
+; Name                       ; Value                                   ;
++----------------------------+-----------------------------------------+
+; Number of entity instances ; 2                                       ;
+; Entity Instance            ; spi_fifo:inst15|dcfifo:dcfifo_component ;
+;     -- FIFO Type           ; Dual Clock                              ;
+;     -- LPM_WIDTH           ; 40                                      ;
+;     -- LPM_NUMWORDS        ; 32                                      ;
+;     -- LPM_SHOWAHEAD       ; OFF                                     ;
+;     -- USE_EAB             ; ON                                      ;
+; Entity Instance            ; fifo:inst3|dcfifo:dcfifo_component      ;
+;     -- FIFO Type           ; Dual Clock                              ;
+;     -- LPM_WIDTH           ; 40                                      ;
+;     -- LPM_NUMWORDS        ; 32                                      ;
+;     -- LPM_SHOWAHEAD       ; OFF                                     ;
+;     -- USE_EAB             ; ON                                      ;
++----------------------------+-----------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; boundary_port         ; 50                          ;
+; cycloneiii_ff         ; 697                         ;
+;     CLR               ; 90                          ;
+;     CLR SCLR          ; 14                          ;
+;     ENA               ; 382                         ;
+;     ENA CLR           ; 8                           ;
+;     plain             ; 203                         ;
+; cycloneiii_io_obuf    ; 4                           ;
+; cycloneiii_lcell_comb ; 862                         ;
+;     arith             ; 96                          ;
+;         2 data inputs ; 94                          ;
+;         3 data inputs ; 2                           ;
+;     normal            ; 766                         ;
+;         0 data inputs ; 1                           ;
+;         1 data inputs ; 40                          ;
+;         2 data inputs ; 53                          ;
+;         3 data inputs ; 135                         ;
+;         4 data inputs ; 537                         ;
+; cycloneiii_pll        ; 1                           ;
+; cycloneiii_ram_block  ; 80                          ;
+;                       ;                             ;
+; Max LUT depth         ; 7.00                        ;
+; Average LUT depth     ; 3.12                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:03     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 20.1.0 Build 711 06/05/2020 SJ Standard Edition
+    Info: Processing started: Fri Jun 14 11:05:46 2024
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off hw -c hw
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 4 of the 4 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file phonectr_1.v
+    Info (12023): Found entity 1: phonectr_1 File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/phonectr_1.v Line: 20
+Info (12021): Found 1 design units, including 1 entities, in source file receiver.v
+    Info (12023): Found entity 1: receiver File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/receiver.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file spi_fifo.v
+    Info (12023): Found entity 1: spi_fifo File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/spi_fifo.v Line: 40
+Info (12021): Found 1 design units, including 1 entities, in source file reset.v
+    Info (12023): Found entity 1: reset File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/reset.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file div321.v
+    Info (12023): Found entity 1: div321 File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/div321.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file fifo.v
+    Info (12023): Found entity 1: fifo File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/fifo.v Line: 40
+Info (12021): Found 1 design units, including 1 entities, in source file sipo.v
+    Info (12023): Found entity 1: sipo File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/sipo.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file fxoled.v
+    Info (12023): Found entity 1: flashled File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/fxoled.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file checklinecutoff.v
+    Info (12023): Found entity 1: checklinecutoff File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/checklinecutoff.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file checklinestatus.v
+    Info (12023): Found entity 1: checklinestatus File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/checklinestatus.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file div32.v
+    Info (12023): Found entity 1: div32 File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/div32.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file piso.v
+    Info (12023): Found entity 1: piso File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/piso.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file ctr.v
+    Info (12023): Found entity 1: Ctr File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/Ctr.v Line: 19
+Info (12021): Found 1 design units, including 1 entities, in source file hw.bdf
+    Info (12023): Found entity 1: hw
+Info (12021): Found 1 design units, including 1 entities, in source file hookcheck.v
+    Info (12023): Found entity 1: hookcheck File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/hookcheck.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file clk1s.v
+    Info (12023): Found entity 1: clk1s File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/clk1s.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file ctrled.v
+    Info (12023): Found entity 1: ctrled File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/ctrled.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file ringctr.v
+    Info (12023): Found entity 1: ringctr File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/ringctr.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file phone_task.v
+    Info (12023): Found entity 1: phone_task File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/phone_task.v Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file d.v
+    Info (12023): Found entity 1: d File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/d.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file clk.v
+    Info (12023): Found entity 1: clk File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/clk.v Line: 19
+Info (12021): Found 1 design units, including 1 entities, in source file div10.v
+    Info (12023): Found entity 1: div10 File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/div10.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file conn_ctr.bdf
+    Info (12023): Found entity 1: conn_ctr
+Info (12021): Found 1 design units, including 1 entities, in source file changefxsline.bdf
+    Info (12023): Found entity 1: changefxsLine
+Info (12021): Found 1 design units, including 1 entities, in source file checkcutoff.bdf
+    Info (12023): Found entity 1: checkcutoff
+Info (12021): Found 1 design units, including 1 entities, in source file bpiso.bdf
+    Info (12023): Found entity 1: bpiso
+Info (12021): Found 1 design units, including 1 entities, in source file phonectr.bdf
+    Info (12023): Found entity 1: phonectr
+Info (12021): Found 1 design units, including 1 entities, in source file div256.v
+    Info (12023): Found entity 1: div256 File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/div256.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file pll20.v
+    Info (12023): Found entity 1: pll20 File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/pll20.v Line: 40
+Info (12021): Found 1 design units, including 1 entities, in source file pll.v
+    Info (12023): Found entity 1: PLL File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/PLL.v Line: 40
+Info (12021): Found 1 design units, including 1 entities, in source file channels.bdf
+    Info (12023): Found entity 1: channels
+Info (12021): Found 1 design units, including 1 entities, in source file transmitter.v
+    Info (12023): Found entity 1: transmitter File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/transmitter.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file fxs_ring.v
+    Info (12023): Found entity 1: fxs_ring File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/fxs_ring.v Line: 4
+Info (12127): Elaborating entity "hw" for the top level hierarchy
+Warning (275013): Port "clk" of type transmitter and instance "inst12" is missing source signal
+Info (12128): Elaborating entity "PLL" for hierarchy "PLL:inst1"
+Info (12128): Elaborating entity "altpll" for hierarchy "PLL:inst1|altpll:altpll_component" File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/PLL.v Line: 91
+Info (12130): Elaborated megafunction instantiation "PLL:inst1|altpll:altpll_component" File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/PLL.v Line: 91
+Info (12133): Instantiated megafunction "PLL:inst1|altpll:altpll_component" with the following parameter: File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/PLL.v Line: 91
+    Info (12134): Parameter "bandwidth_type" = "AUTO"
+    Info (12134): Parameter "clk0_divide_by" = "3125"
+    Info (12134): Parameter "clk0_duty_cycle" = "50"
+    Info (12134): Parameter "clk0_multiply_by" = "128"
+    Info (12134): Parameter "clk0_phase_shift" = "0"
+    Info (12134): Parameter "compensate_clock" = "CLK0"
+    Info (12134): Parameter "inclk0_input_frequency" = "20000"
+    Info (12134): Parameter "intended_device_family" = "Cyclone 10 LP"
+    Info (12134): Parameter "lpm_hint" = "CBX_MODULE_PREFIX=PLL"
+    Info (12134): Parameter "lpm_type" = "altpll"
+    Info (12134): Parameter "operation_mode" = "NORMAL"
+    Info (12134): Parameter "pll_type" = "AUTO"
+    Info (12134): Parameter "port_activeclock" = "PORT_UNUSED"
+    Info (12134): Parameter "port_areset" = "PORT_UNUSED"
+    Info (12134): Parameter "port_clkbad0" = "PORT_UNUSED"
+    Info (12134): Parameter "port_clkbad1" = "PORT_UNUSED"
+    Info (12134): Parameter "port_clkloss" = "PORT_UNUSED"
+    Info (12134): Parameter "port_clkswitch" = "PORT_UNUSED"
+    Info (12134): Parameter "port_configupdate" = "PORT_UNUSED"
+    Info (12134): Parameter "port_fbin" = "PORT_UNUSED"
+    Info (12134): Parameter "port_inclk0" = "PORT_USED"
+    Info (12134): Parameter "port_inclk1" = "PORT_UNUSED"
+    Info (12134): Parameter "port_locked" = "PORT_UNUSED"
+    Info (12134): Parameter "port_pfdena" = "PORT_UNUSED"
+    Info (12134): Parameter "port_phasecounterselect" = "PORT_UNUSED"
+    Info (12134): Parameter "port_phasedone" = "PORT_UNUSED"
+    Info (12134): Parameter "port_phasestep" = "PORT_UNUSED"
+    Info (12134): Parameter "port_phaseupdown" = "PORT_UNUSED"
+    Info (12134): Parameter "port_pllena" = "PORT_UNUSED"
+    Info (12134): Parameter "port_scanaclr" = "PORT_UNUSED"
+    Info (12134): Parameter "port_scanclk" = "PORT_UNUSED"
+    Info (12134): Parameter "port_scanclkena" = "PORT_UNUSED"
+    Info (12134): Parameter "port_scandata" = "PORT_UNUSED"
+    Info (12134): Parameter "port_scandataout" = "PORT_UNUSED"
+    Info (12134): Parameter "port_scandone" = "PORT_UNUSED"
+    Info (12134): Parameter "port_scanread" = "PORT_UNUSED"
+    Info (12134): Parameter "port_scanwrite" = "PORT_UNUSED"
+    Info (12134): Parameter "port_clk0" = "PORT_USED"
+    Info (12134): Parameter "port_clk1" = "PORT_UNUSED"
+    Info (12134): Parameter "port_clk2" = "PORT_UNUSED"
+    Info (12134): Parameter "port_clk3" = "PORT_UNUSED"
+    Info (12134): Parameter "port_clk4" = "PORT_UNUSED"
+    Info (12134): Parameter "port_clk5" = "PORT_UNUSED"
+    Info (12134): Parameter "port_clkena0" = "PORT_UNUSED"
+    Info (12134): Parameter "port_clkena1" = "PORT_UNUSED"
+    Info (12134): Parameter "port_clkena2" = "PORT_UNUSED"
+    Info (12134): Parameter "port_clkena3" = "PORT_UNUSED"
+    Info (12134): Parameter "port_clkena4" = "PORT_UNUSED"
+    Info (12134): Parameter "port_clkena5" = "PORT_UNUSED"
+    Info (12134): Parameter "port_extclk0" = "PORT_UNUSED"
+    Info (12134): Parameter "port_extclk1" = "PORT_UNUSED"
+    Info (12134): Parameter "port_extclk2" = "PORT_UNUSED"
+    Info (12134): Parameter "port_extclk3" = "PORT_UNUSED"
+    Info (12134): Parameter "width_clock" = "5"
+Info (12021): Found 1 design units, including 1 entities, in source file db/pll_altpll1.v
+    Info (12023): Found entity 1: PLL_altpll1 File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/pll_altpll1.v Line: 30
+Info (12128): Elaborating entity "PLL_altpll1" for hierarchy "PLL:inst1|altpll:altpll_component|PLL_altpll1:auto_generated" File: c:/intelfpga/20.1/quartus/libraries/megafunctions/altpll.tdf Line: 898
+Info (12128): Elaborating entity "transmitter" for hierarchy "transmitter:inst12"
+Warning (10036): Verilog HDL or VHDL warning at transmitter.v(29): object "data_rdy" assigned a value but never read File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/transmitter.v Line: 29
+Warning (10034): Output port "tp" at transmitter.v(5) has no driver File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/transmitter.v Line: 5
+Info (12128): Elaborating entity "reset" for hierarchy "reset:inst13"
+Info (12128): Elaborating entity "spi_fifo" for hierarchy "spi_fifo:inst15"
+Info (12128): Elaborating entity "dcfifo" for hierarchy "spi_fifo:inst15|dcfifo:dcfifo_component" File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/spi_fifo.v Line: 80
+Info (12130): Elaborated megafunction instantiation "spi_fifo:inst15|dcfifo:dcfifo_component" File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/spi_fifo.v Line: 80
+Info (12133): Instantiated megafunction "spi_fifo:inst15|dcfifo:dcfifo_component" with the following parameter: File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/spi_fifo.v Line: 80
+    Info (12134): Parameter "intended_device_family" = "Cyclone 10 LP"
+    Info (12134): Parameter "lpm_numwords" = "32"
+    Info (12134): Parameter "lpm_showahead" = "OFF"
+    Info (12134): Parameter "lpm_type" = "dcfifo"
+    Info (12134): Parameter "lpm_width" = "40"
+    Info (12134): Parameter "lpm_widthu" = "5"
+    Info (12134): Parameter "overflow_checking" = "ON"
+    Info (12134): Parameter "rdsync_delaypipe" = "4"
+    Info (12134): Parameter "underflow_checking" = "ON"
+    Info (12134): Parameter "use_eab" = "ON"
+    Info (12134): Parameter "wrsync_delaypipe" = "4"
+Info (12021): Found 1 design units, including 1 entities, in source file db/dcfifo_uif1.tdf
+    Info (12023): Found entity 1: dcfifo_uif1 File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/dcfifo_uif1.tdf Line: 37
+Info (12128): Elaborating entity "dcfifo_uif1" for hierarchy "spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated" File: c:/intelfpga/20.1/quartus/libraries/megafunctions/dcfifo.tdf Line: 191
+Info (12021): Found 1 design units, including 1 entities, in source file db/a_graycounter_hn6.tdf
+    Info (12023): Found entity 1: a_graycounter_hn6 File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/a_graycounter_hn6.tdf Line: 25
+Info (12128): Elaborating entity "a_graycounter_hn6" for hierarchy "spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|a_graycounter_hn6:rdptr_g1p" File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/dcfifo_uif1.tdf Line: 49
+Info (12021): Found 1 design units, including 1 entities, in source file db/a_graycounter_d5c.tdf
+    Info (12023): Found entity 1: a_graycounter_d5c File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/a_graycounter_d5c.tdf Line: 25
+Info (12128): Elaborating entity "a_graycounter_d5c" for hierarchy "spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|a_graycounter_d5c:wrptr_g1p" File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/dcfifo_uif1.tdf Line: 50
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_fb41.tdf
+    Info (12023): Found entity 1: altsyncram_fb41 File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/altsyncram_fb41.tdf Line: 28
+Info (12128): Elaborating entity "altsyncram_fb41" for hierarchy "spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|altsyncram_fb41:fifo_ram" File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/dcfifo_uif1.tdf Line: 51
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_synch_pipe_g9l.tdf
+    Info (12023): Found entity 1: alt_synch_pipe_g9l File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/alt_synch_pipe_g9l.tdf Line: 27
+Info (12128): Elaborating entity "alt_synch_pipe_g9l" for hierarchy "spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_g9l:rs_dgwp" File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/dcfifo_uif1.tdf Line: 58
+Info (12021): Found 1 design units, including 1 entities, in source file db/dffpipe_1v8.tdf
+    Info (12023): Found entity 1: dffpipe_1v8 File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/dffpipe_1v8.tdf Line: 25
+Info (12128): Elaborating entity "dffpipe_1v8" for hierarchy "spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_g9l:rs_dgwp|dffpipe_1v8:dffpipe5" File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/alt_synch_pipe_g9l.tdf Line: 34
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_synch_pipe_h9l.tdf
+    Info (12023): Found entity 1: alt_synch_pipe_h9l File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/alt_synch_pipe_h9l.tdf Line: 27
+Info (12128): Elaborating entity "alt_synch_pipe_h9l" for hierarchy "spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_h9l:ws_dgrp" File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/dcfifo_uif1.tdf Line: 59
+Info (12021): Found 1 design units, including 1 entities, in source file db/dffpipe_2v8.tdf
+    Info (12023): Found entity 1: dffpipe_2v8 File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/dffpipe_2v8.tdf Line: 25
+Info (12128): Elaborating entity "dffpipe_2v8" for hierarchy "spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|alt_synch_pipe_h9l:ws_dgrp|dffpipe_2v8:dffpipe8" File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/alt_synch_pipe_h9l.tdf Line: 34
+Info (12021): Found 1 design units, including 1 entities, in source file db/cmpr_566.tdf
+    Info (12023): Found entity 1: cmpr_566 File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/cmpr_566.tdf Line: 23
+Info (12128): Elaborating entity "cmpr_566" for hierarchy "spi_fifo:inst15|dcfifo:dcfifo_component|dcfifo_uif1:auto_generated|cmpr_566:rdempty_eq_comp" File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/dcfifo_uif1.tdf Line: 60
+Info (12128): Elaborating entity "sipo" for hierarchy "sipo:inst8"
+Info (12128): Elaborating entity "piso" for hierarchy "piso:inst18"
+Info (12128): Elaborating entity "fifo" for hierarchy "fifo:inst3"
+Info (12128): Elaborating entity "dcfifo" for hierarchy "fifo:inst3|dcfifo:dcfifo_component" File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/fifo.v Line: 76
+Info (12130): Elaborated megafunction instantiation "fifo:inst3|dcfifo:dcfifo_component" File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/fifo.v Line: 76
+Info (12133): Instantiated megafunction "fifo:inst3|dcfifo:dcfifo_component" with the following parameter: File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/fifo.v Line: 76
+    Info (12134): Parameter "intended_device_family" = "Cyclone 10 LP"
+    Info (12134): Parameter "lpm_numwords" = "32"
+    Info (12134): Parameter "lpm_showahead" = "OFF"
+    Info (12134): Parameter "lpm_type" = "dcfifo"
+    Info (12134): Parameter "lpm_width" = "40"
+    Info (12134): Parameter "lpm_widthu" = "5"
+    Info (12134): Parameter "overflow_checking" = "ON"
+    Info (12134): Parameter "rdsync_delaypipe" = "4"
+    Info (12134): Parameter "underflow_checking" = "ON"
+    Info (12134): Parameter "use_eab" = "ON"
+    Info (12134): Parameter "wrsync_delaypipe" = "4"
+Info (12021): Found 1 design units, including 1 entities, in source file db/dcfifo_3te1.tdf
+    Info (12023): Found entity 1: dcfifo_3te1 File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/dcfifo_3te1.tdf Line: 37
+Info (12128): Elaborating entity "dcfifo_3te1" for hierarchy "fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated" File: c:/intelfpga/20.1/quartus/libraries/megafunctions/dcfifo.tdf Line: 191
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_synch_pipe_o9l.tdf
+    Info (12023): Found entity 1: alt_synch_pipe_o9l File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/alt_synch_pipe_o9l.tdf Line: 27
+Info (12128): Elaborating entity "alt_synch_pipe_o9l" for hierarchy "fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_o9l:rs_dgwp" File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/dcfifo_3te1.tdf Line: 57
+Info (12021): Found 1 design units, including 1 entities, in source file db/dffpipe_9v8.tdf
+    Info (12023): Found entity 1: dffpipe_9v8 File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/dffpipe_9v8.tdf Line: 25
+Info (12128): Elaborating entity "dffpipe_9v8" for hierarchy "fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_o9l:rs_dgwp|dffpipe_9v8:dffpipe5" File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/alt_synch_pipe_o9l.tdf Line: 34
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_synch_pipe_p9l.tdf
+    Info (12023): Found entity 1: alt_synch_pipe_p9l File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/alt_synch_pipe_p9l.tdf Line: 27
+Info (12128): Elaborating entity "alt_synch_pipe_p9l" for hierarchy "fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_p9l:ws_dgrp" File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/dcfifo_3te1.tdf Line: 58
+Info (12021): Found 1 design units, including 1 entities, in source file db/dffpipe_av8.tdf
+    Info (12023): Found entity 1: dffpipe_av8 File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/dffpipe_av8.tdf Line: 25
+Info (12128): Elaborating entity "dffpipe_av8" for hierarchy "fifo:inst3|dcfifo:dcfifo_component|dcfifo_3te1:auto_generated|alt_synch_pipe_p9l:ws_dgrp|dffpipe_av8:dffpipe8" File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/db/alt_synch_pipe_p9l.tdf Line: 34
+Info (12128): Elaborating entity "receiver" for hierarchy "receiver:inst"
+Info (12128): Elaborating entity "phone_task" for hierarchy "phone_task:inst5"
+Info (12128): Elaborating entity "div256" for hierarchy "div256:inst6"
+Info (17026): Resynthesizing 0 WYSIWYG logic cells and I/Os using "speed" technology mapper which leaves 0 WYSIWYG logic cells and I/Os untouched
+Info (13000): Registers with preset signals will power-up high File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/piso.v Line: 37
+Info (13003): DEV_CLRn pin will set, and not reset, register with preset signal due to NOT Gate Push-Back
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 14 registers lost all their fanouts during netlist optimizations.
+Info (128000): Starting physical synthesis optimizations for speed
+Info (332164): Evaluating HDL-embedded SDC commands
+    Info (332165): Entity dcfifo_3te1
+        Info (332166): set_false_path -from *rdptr_g* -to *ws_dgrp|dffpipe_av8:dffpipe8|dffe9a* 
+        Info (332166): set_false_path -from *delayed_wrptr_g* -to *rs_dgwp|dffpipe_9v8:dffpipe5|dffe6a* 
+    Info (332165): Entity dcfifo_uif1
+        Info (332166): set_false_path -from *rdptr_g* -to *ws_dgrp|dffpipe_2v8:dffpipe8|dffe9a* 
+        Info (332166): set_false_path -from *delayed_wrptr_g* -to *rs_dgwp|dffpipe_1v8:dffpipe5|dffe6a* 
+Info (332104): Reading SDC File: 'hw.out.sdc'
+Warning (332174): Ignored filter at hw.out.sdc(101): CLCOK could not be matched with a clock File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/hw.out.sdc Line: 101
+Warning (332054): Assignment set_clock_groups is accepted but has some problems at hw.out.sdc(101): Argument -group with value [get_clocks {CLCOK}] contains zero elements File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/hw.out.sdc Line: 101
+    Info (332050): set_clock_groups -asynchronous -group [get_clocks {CLCOK}] -group [get_clocks {CLK_RX}]  File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/hw.out.sdc Line: 101
+Warning (332056): PLL cross checking found inconsistent PLL clock settings:
+    Warning (332056): Clock: inst1|altpll_component|auto_generated|pll1|clk[0] with master clock period: 40.000 found on PLL node: inst1|altpll_component|auto_generated|pll1|clk[0] does not match the master clock period requirement: 20.000
+Critical Warning (332168): The following clock transfers have no clock uncertainty assignment. For more accurate results, apply clock uncertainty assignments or use the derive_clock_uncertainty command.
+    Critical Warning (332169): From CLK_RX (Rise) to CLK_RX (Rise) (setup and hold)
+Info (332129): Detected timing requirements -- optimizing circuit to achieve only the specified requirements
+Info (332111): Found 3 clocks
+    Info (332111):   Period   Clock Name
+    Info (332111): ======== ============
+    Info (332111):  500.000       CLK_RX
+    Info (332111):   40.000        CLOCK
+    Info (332111): 1000.000 inst1|altpll_component|auto_generated|pll1|clk[0]
+Info (128002): Starting physical synthesis algorithm register retiming
+Info (128003): Physical synthesis algorithm register retiming complete: estimated slack improvement of 0 ps
+Info (128002): Starting physical synthesis algorithm combinational resynthesis using boolean division
+Info (128003): Physical synthesis algorithm combinational resynthesis using boolean division complete: estimated slack improvement of 0 ps
+Info (128001): Physical synthesis optimizations for speed complete: elapsed time is 00:00:01
+Info (144001): Generated suppressed messages file F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/hw.map.smsg
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 1 node(s), including 0 DDIO, 1 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 1316 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 17 input pins
+    Info (21059): Implemented 33 output pins
+    Info (21061): Implemented 1185 logic cells
+    Info (21064): Implemented 80 RAM segments
+    Info (21065): Implemented 1 PLLs
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 10 warnings
+    Info: Peak virtual memory: 4812 megabytes
+    Info: Processing ended: Fri Jun 14 11:06:00 2024
+    Info: Elapsed time: 00:00:14
+    Info: Total CPU time (on all processors): 00:00:29
+
+
++------------------------------------------+
+; Analysis & Synthesis Suppressed Messages ;
++------------------------------------------+
+The suppressed messages can be found in F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/hw.map.smsg.
+
+

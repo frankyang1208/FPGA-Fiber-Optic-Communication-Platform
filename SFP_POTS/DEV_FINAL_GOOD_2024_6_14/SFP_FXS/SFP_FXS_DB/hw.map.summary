@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Fri Jun 14 08:44:03 2024
+Quartus Prime Version : 20.1.0 Build 711 06/05/2020 SJ Standard Edition
+Revision Name : hw
+Top-level Entity Name : hw
+Family : Cyclone 10 LP
+Total logic elements : 1,384
+    Total combinational functions : 1,140
+    Dedicated logic registers : 852
+Total registers : 852
+Total pins : 50
+Total virtual pins : 0
+Total memory bits : 2,560
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 1

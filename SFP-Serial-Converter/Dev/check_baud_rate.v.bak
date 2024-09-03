@@ -1,0 +1,225 @@
+`timescale 1ns / 1ps
+
+`define MODE_4W           0
+`define MODE_2W           1
+
+`define MIN_COUNT_TIMES   15
+
+`define BAUD_2M_PULSE           50    
+`define BAUD_1M_PULSE           100
+`define BAUD_921K_PULSE         108
+`define BAUD_460K_PULSE         217 
+`define BAUD_256K_PULSE         390
+`define BAUD_230K_PULSE         434  
+`define BAUD_128K_PULSE         781   
+`define BAUD_115K_PULSE         868
+`define BAUD_57K_PULSE          1736
+`define BAUD_56K_PULSE          1786  
+`define BAUD_38K_PULSE          2604  
+`define BAUD_19K_PULSE          5208  
+`define BAUD_14K_PULSE          6944  
+`define BAUD_9600_PULSE         10417 
+`define BAUD_4800_PULSE         20833 
+`define BAUD_2400_PULSE         41667 
+`define BAUD_1200_PULSE         83333 
+`define BAUD_600_PULSE          166667
+`define BAUD_300_PULSE          333333
+
+
+`define BAUD_2M           0    
+`define BAUD_1M           1
+`define BAUD_921K         2
+`define BAUD_460K         3 
+`define BAUD_256K         4
+`define BAUD_230K         5  
+`define BAUD_128K         6   
+`define BAUD_115K         7
+`define BAUD_57K          8
+`define BAUD_56K          9  
+`define BAUD_38K          10  
+`define BAUD_19K          11  
+`define BAUD_14K          12  
+`define BAUD_9600         13 
+`define BAUD_4800         14 
+`define BAUD_2400         15 
+`define BAUD_1200         16 
+`define BAUD_600          17
+`define BAUD_300          18
+
+
+module check_baud_rate(
+        output wire in_valid,
+		output wire[4:0] rx_rate,   //from copper differential signal
+		output wire[31:0] rx_wait_cyc,
+		
+		output wire out_valid,
+		output wire[4:0] eth_rate,   //from eth signal
+		output wire[31:0] tx_wait_cyc,
+		
+		input switch2w4w,
+		input sig_diff_2w_line,
+		input sig_eth_line,
+		input clk            //100M
+); 
+			 
+			 
+localparam FS_CHECK_FALLING_EDGE    = 4'b0000,
+           FS_CHECK_RISING_EDGE     = 4'b0001,
+		   FS_PICK_MIN              = 4'b0010,
+		   FS_             = 4'b0110,
+		   FS_OUTPUT_DONE_CHECK     = 4'b0111;
+		   
+  
+		   
+localparam FS_2W_MODE               = 2'b00,
+           FS_2W_MODE_WAIT          = 2'b01, 
+           FS_4W_MODE               = 2'b10,
+		   FS_4W_MODE_WAIT          = 2'b11;
+		   	   
+assign in_valid = reg_in_valid; 
+assign rx_rate = reg_rx_rate;          
+
+reg reg_in_valid;
+reg [4:0] reg_rx_rate;
+reg [3:0] state;
+
+reg [7:0] diff_2w_total_cnt_times; 
+
+reg[31:0] diff_2w_pulse_cnt;
+reg[31:0] diff_2w_pulse_min_cnt;
+
+reg diff_2w_count_begin;
+
+
+
+reg [2:0] sig_diff_2w;
+reg [2:0] sig_fiber;
+always @(posedge clk)
+begin
+  sig_diff_2w <= {sig_diff_2w[1:0], sig_diff_2w_line};    //Tx data from differential line(RX485 chips)
+  sig_fiber <= {sig_fiber[1:0], sig_eth_line};
+end 
+
+wire sig_diff_2w_fallingedge = (sig_diff_2w[2:1]==2'b10);  
+wire sig_diff_2w_risingedge  = (sig_diff_2w[2:1]==2'b01)
+
+wire sig_fiber_fallingedge = (sig_fiber[2:1]==2'b10);  // fiber line state changed
+wire sig_fiber_risingedge  = (sig_fiber[2:1]==2'b01);  // fiber line state changed
+
+
+
+initial
+begin
+   diff_2w_count_begin = 1'b0;
+   diff_2w_pulse_cnt = 32'h0;
+   diff_2w_pulse_min_cnt = `BAUD_300_PULSE;
+   diff_2w_total_cnt_times = 8'h0;
+   reg_in_valid = 1'b0;
+   state = FS_CHECK_FALLING_EDGE;
+end
+
+always @(posedge clk)
+begin
+    case (state)
+        FS_CHECK_FALLING_EDGE:begin   
+            if (sig_diff_2w_fallingedge) begin
+	            diff_2w_count_begin <= 1'b1;
+				state <= FS_CHECK_RISING_EDGE;
+	    	end
+        end
+    	
+    	FS_CHECK_RISING_EDGE:begin
+    	    if (sig_diff_2w_risingedge) begin //There is RX data on diff line
+    			diff_2w_count_begin <= 1'b0;
+    		end
+			if (diff_2w_total_cnt_times < `MIN_COUNT_TIMES) begin
+			    diff_2w_total_cnt_times <= diff_2w_total_cnt_times + 1'b1;
+				if (diff_2w_pulse_cnt < diff_2w_pulse_min_cnt) begin
+				    diff_2w_pulse_min_cnt <= diff_2w_pulse_cnt;
+				end
+				reg_in_valid <= 1'b0;
+			end
+			else begin
+			    reg_in_valid <= 1'b1; 
+				diff_2w_total_cnt_times <= 8'h0;
+                cal_baudrate(diff_2w_pulse_min_cnt, reg_rx_rate);	
+			end
+			state <= FS_CHECK_FALLING_EDGE;		
+    	end
+        default: begin
+		    state <= FS_CHECK_FALLING_EDGE;	
+        end
+
+    endcase
+	
+	if (diff_2w_count_begin) begin
+	    diff_2w_pulse_cnt <= diff_2w_pulse_cnt + 1'b1;
+	end	
+end
+
+
+task cal_baudrate;
+    input  [31:0]  count;
+    output [4:0]   rate;
+    begin
+        if (count >= `BAUD_300_PULSE + 50 || count <= `BAUD_300_PULSE - 50) begin
+		    rate = `BAUD_300;
+		end
+		else if (count >= `BAUD_600_PULSE + 50 || count <= `BAUD_600_PULSE - 50) begin
+		    rate = `BAUD_600;
+		end
+		else if (count >= `BAUD_1200_PULSE + 50 || count <= `BAUD_1200_PULSE - 50) begin
+		    rate = `BAUD_1200;
+		end
+		else if (count >= `BAUD_2400_PULSE + 50 || count <= `BAUD_2400_PULSE - 50) begin
+		    rate = `BAUD_2400;
+		end
+		else if (count >= `BAUD_4800_PULSE + 50 || count <= `BAUD_4800_PULSE - 50) begin
+		    rate = `BAUD_4800;
+		end
+		else if (count >= `BAUD_9600_PULSE + 50 || count <= `BAUD_9600_PULSE - 50) begin
+		    rate = `BAUD_9600;
+		end
+		else if (count >= `BAUD_14k_PULSE + 50 || count <= `BAUD_14k_PULSE - 50) begin
+		    rate = `BAUD_14k;
+		end
+		else if (count >= `BAUD_19k_PULSE + 50 || count <= `BAUD_19k_PULSE - 50) begin
+		    rate = `BAUD_19k;
+		end
+		else if (count >= `BAUD_38k_PULSE + 50 || count <= `BAUD_38k_PULSE - 50) begin
+		    rate = `BAUD_38k;
+		end
+		else if (count >= `BAUD_56k_PULSE + 50 || count <= `BAUD_56k_PULSE - 50) begin
+		    rate = `BAUD_56k;
+		end
+		else if (count >= `BAUD_57k_PULSE + 20 || count <= `BAUD_57k_PULSE - 50) begin
+		    rate = `BAUD_57k;
+		end
+		else if (count >= `BAUD_115k_PULSE + 50 || count <= `BAUD_115k_PULSE - 20) begin
+		    rate = `BAUD_115k;
+		end
+		else if (count >= `BAUD_128k_PULSE + 100 || count <= `BAUD_128k_PULSE - 30) begin
+		    rate = `BAUD_128k;
+		end
+		else if (count >= `BAUD_230k_PULSE + 50 || count <= `BAUD_230k_PULSE - 10) begin
+		    rate = `BAUD_230k;
+		end
+		else if (count >= `BAUD_256k_PULSE + 10 || count <= `BAUD_256k_PULSE - 50) begin
+		    rate = `BAUD_256k;
+		end
+		else if (count >= `BAUD_460k_PULSE + 40 || count <= `BAUD_460k_PULSE - 40) begin
+		    rate = `BAUD_460k;
+		end
+		else if (count >= `BAUD_921k_PULSE + 5 || count <= `BAUD_921k_PULSE - 2) begin
+		    rate = `BAUD_921k;
+		end
+		else if (count >= `BAUD_1M_PULSE + 2 || count <= `BAUD_1M_PULSE - 10) begin
+		    rate = `BAUD_1M;
+		end
+		else begin
+		    rate = `BAUD_2M;
+		end
+    end
+endtask
+
+endmodule

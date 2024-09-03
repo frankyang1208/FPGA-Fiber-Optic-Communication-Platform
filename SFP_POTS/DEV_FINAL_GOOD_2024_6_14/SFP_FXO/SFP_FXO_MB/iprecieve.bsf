@@ -1,0 +1,208 @@
+/*
+WARNING: Do NOT edit the input and output ports in this file in a text
+editor if you plan to continue editing the block that represents it in
+the Block Editor! File corruption is VERY likely to occur.
+*/
+/*
+Copyright (C) 1991-2011 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+*/
+(header "symbol" (version "1.1"))
+(symbol
+	(rect 16 16 312 304)
+	(text "iprecieve" (rect 5 0 68 12)(font "Arial" ))
+	(text "inst" (rect 8 272 36 284)(font "Arial" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 21 12)(font "Arial" ))
+		(text "clk" (rect 21 27 42 39)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32)(line_width 1))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "datain[7..0]" (rect 0 0 84 12)(font "Arial" ))
+		(text "datain[7..0]" (rect 21 43 105 55)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48)(line_width 3))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "e_rxdv" (rect 0 0 42 12)(font "Arial" ))
+		(text "e_rxdv" (rect 21 59 63 71)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64)(line_width 1))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "clr" (rect 0 0 21 12)(font "Arial" ))
+		(text "clr" (rect 21 75 42 87)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80)(line_width 1))
+	)
+	(port
+		(pt 296 32)
+		(output)
+		(text "board_mac[47..0]" (rect 0 0 113 12)(font "Arial" ))
+		(text "board_mac[47..0]" (rect 162 27 275 39)(font "Arial" ))
+		(line (pt 296 32)(pt 280 32)(line_width 3))
+	)
+	(port
+		(pt 296 48)
+		(output)
+		(text "pc_mac[47..0]" (rect 0 0 92 12)(font "Arial" ))
+		(text "pc_mac[47..0]" (rect 183 43 275 55)(font "Arial" ))
+		(line (pt 296 48)(pt 280 48)(line_width 3))
+	)
+	(port
+		(pt 296 64)
+		(output)
+		(text "IP_Prtcl[15..0]" (rect 0 0 106 12)(font "Arial" ))
+		(text "IP_Prtcl[15..0]" (rect 169 59 275 71)(font "Arial" ))
+		(line (pt 296 64)(pt 280 64)(line_width 3))
+	)
+	(port
+		(pt 296 80)
+		(output)
+		(text "valid_ip_P" (rect 0 0 70 12)(font "Arial" ))
+		(text "valid_ip_P" (rect 205 75 275 87)(font "Arial" ))
+		(line (pt 296 80)(pt 280 80)(line_width 1))
+	)
+	(port
+		(pt 296 96)
+		(output)
+		(text "IP_layer[159..0]" (rect 0 0 113 12)(font "Arial" ))
+		(text "IP_layer[159..0]" (rect 162 91 275 103)(font "Arial" ))
+		(line (pt 296 96)(pt 280 96)(line_width 3))
+	)
+	(port
+		(pt 296 112)
+		(output)
+		(text "pc_IP[31..0]" (rect 0 0 84 12)(font "Arial" ))
+		(text "pc_IP[31..0]" (rect 191 107 275 119)(font "Arial" ))
+		(line (pt 296 112)(pt 280 112)(line_width 3))
+	)
+	(port
+		(pt 296 128)
+		(output)
+		(text "board_IP[31..0]" (rect 0 0 106 12)(font "Arial" ))
+		(text "board_IP[31..0]" (rect 169 123 275 135)(font "Arial" ))
+		(line (pt 296 128)(pt 280 128)(line_width 3))
+	)
+	(port
+		(pt 296 144)
+		(output)
+		(text "UDP_layer[63..0]" (rect 0 0 113 12)(font "Arial" ))
+		(text "UDP_layer[63..0]" (rect 162 139 275 151)(font "Arial" ))
+		(line (pt 296 144)(pt 280 144)(line_width 3))
+	)
+	(port
+		(pt 296 160)
+		(output)
+		(text "data_o[31..0]" (rect 0 0 92 12)(font "Arial" ))
+		(text "data_o[31..0]" (rect 183 155 275 167)(font "Arial" ))
+		(line (pt 296 160)(pt 280 160)(line_width 3))
+	)
+	(port
+		(pt 296 176)
+		(output)
+		(text "rx_total_length[15..0]" (rect 0 0 155 12)(font "Arial" ))
+		(text "rx_total_length[15..0]" (rect 120 171 275 183)(font "Arial" ))
+		(line (pt 296 176)(pt 280 176)(line_width 3))
+	)
+	(port
+		(pt 296 192)
+		(output)
+		(text "data_o_valid" (rect 0 0 84 12)(font "Arial" ))
+		(text "data_o_valid" (rect 191 187 275 199)(font "Arial" ))
+		(line (pt 296 192)(pt 280 192)(line_width 1))
+	)
+	(port
+		(pt 296 208)
+		(output)
+		(text "rx_state[3..0]" (rect 0 0 99 12)(font "Arial" ))
+		(text "rx_state[3..0]" (rect 176 203 275 215)(font "Arial" ))
+		(line (pt 296 208)(pt 280 208)(line_width 3))
+	)
+	(port
+		(pt 296 224)
+		(output)
+		(text "rx_data_length[15..0]" (rect 0 0 148 12)(font "Arial" ))
+		(text "rx_data_length[15..0]" (rect 127 219 275 231)(font "Arial" ))
+		(line (pt 296 224)(pt 280 224)(line_width 3))
+	)
+	(port
+		(pt 296 240)
+		(output)
+		(text "ram_wr_addr[8..0]" (rect 0 0 120 12)(font "Arial" ))
+		(text "ram_wr_addr[8..0]" (rect 155 235 275 247)(font "Arial" ))
+		(line (pt 296 240)(pt 280 240)(line_width 3))
+	)
+	(port
+		(pt 296 256)
+		(output)
+		(text "data_receive" (rect 0 0 84 12)(font "Arial" ))
+		(text "data_receive" (rect 191 251 275 263)(font "Arial" ))
+		(line (pt 296 256)(pt 280 256)(line_width 1))
+	)
+	(parameter
+		"idle"
+		"0000"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"six_55"
+		"0001"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"spd_d5"
+		"0010"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"rx_mac"
+		"0011"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"rx_IP_Protocol"
+		"0100"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"rx_IP_layer"
+		"0101"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"rx_UDP_layer"
+		"0110"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"rx_data"
+		"0111"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(parameter
+		"rx_finish"
+		"1000"
+		""
+		(type "PARAMETER_UNSIGNED_BIN")	)
+	(drawing
+		(rectangle (rect 16 16 280 272)(line_width 1))
+	)
+	(annotation_block (parameter)(rect 312 -64 412 16))
+)

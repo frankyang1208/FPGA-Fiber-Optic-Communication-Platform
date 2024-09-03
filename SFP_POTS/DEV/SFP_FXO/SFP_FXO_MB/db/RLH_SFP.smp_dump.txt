@@ -1,0 +1,38 @@
+
+State Machine - |sfp_top|transmitter:inst1|tx_state
+Name tx_state.REQ_DATA tx_state.TX_DATA tx_state.GET_DATA 
+tx_state.REQ_DATA 0 0 0 
+tx_state.GET_DATA 1 0 1 
+tx_state.TX_DATA 1 1 0 
+
+State Machine - |sfp_top|udp_receive:inst17|ipreceive:b2v_inst|rx_state
+Name rx_state.get_app_data rx_state.spd_d5 rx_state.six_55 rx_state.0000 
+rx_state.0000 0 0 0 0 
+rx_state.six_55 0 0 1 1 
+rx_state.spd_d5 0 1 0 1 
+rx_state.get_app_data 1 0 0 1 
+
+State Machine - |sfp_top|receiver:inst5|rx_state
+Name rx_state.FS_CAL_CRC rx_state.FS_RX_CRC rx_state.FS_RX_FRAME rx_state.FS_CHECK_HEAD rx_state.FS_WR_FIFO 
+rx_state.FS_CHECK_HEAD 0 0 0 0 0 
+rx_state.FS_RX_FRAME 0 0 1 1 0 
+rx_state.FS_RX_CRC 0 1 0 1 0 
+rx_state.FS_CAL_CRC 1 0 0 1 0 
+rx_state.FS_WR_FIFO 0 0 0 1 1 
+
+State Machine - |sfp_top|udp_send:inst6|ipsend:inst17|tx_state
+Name tx_state.sendcrc tx_state.senddata tx_state.sendheader tx_state.sendmac tx_state.send55 tx_state.make tx_state.start tx_state.idle 
+tx_state.idle 0 0 0 0 0 0 0 0 
+tx_state.start 0 0 0 0 0 0 1 1 
+tx_state.make 0 0 0 0 0 1 0 1 
+tx_state.send55 0 0 0 0 1 0 0 1 
+tx_state.sendmac 0 0 0 1 0 0 0 1 
+tx_state.sendheader 0 0 1 0 0 0 0 1 
+tx_state.senddata 0 1 0 0 0 0 0 1 
+tx_state.sendcrc 1 0 0 0 0 0 0 1 
+
+State Machine - |sfp_top|reset:inst15|state
+Name state.FS_RESET_START state.FS_RST_END state.FS_KEEP_LOW_RST 
+state.FS_RESET_START 0 0 0 
+state.FS_KEEP_LOW_RST 1 0 1 
+state.FS_RST_END 1 1 0 

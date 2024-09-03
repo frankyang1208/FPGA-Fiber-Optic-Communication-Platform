@@ -1,0 +1,11 @@
+Extra Info (176273): Performing register packing on registers with non-logic cell location assignments
+Extra Info (176274): Completed register packing on registers with non-logic cell location assignments
+Extra Info (176236): Started Fast Input/Output/OE register processing
+Extra Info (176237): Finished Fast Input/Output/OE register processing
+Extra Info (176238): Start inferring scan chains for DSP blocks
+Extra Info (176239): Inferring scan chains for DSP blocks is complete
+Extra Info (176248): Moving registers into I/O cells, Multiplier Blocks, and RAM blocks to improve timing and density
+Extra Info (176249): Finished moving registers into I/O cells, Multiplier Blocks, and RAM blocks
+Warning (15064): PLL "PLL:inst1|altpll:altpll_component|PLL_altpll1:auto_generated|pll1" output port clk[0] feeds output pin "MCR~output" via non-dedicated routing -- jitter performance depends on switching rate of other design elements. Use PLL dedicated clock outputs to ensure jitter performance File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXS/SFP_FXS_DB/db/pll_altpll1.v Line: 44
+Warning (15064): PLL "PLL:inst1|altpll:altpll_component|PLL_altpll1:auto_generated|pll1" output port clk[0] feeds output pin "MC~output" via non-dedicated routing -- jitter performance depends on switching rate of other design elements. Use PLL dedicated clock outputs to ensure jitter performance File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXS/SFP_FXS_DB/db/pll_altpll1.v Line: 44
+Warning (15064): PLL "PLL:inst1|altpll:altpll_component|PLL_altpll1:auto_generated|pll1" output port clk[0] feeds output pin "MCX~output" via non-dedicated routing -- jitter performance depends on switching rate of other design elements. Use PLL dedicated clock outputs to ensure jitter performance File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXS/SFP_FXS_DB/db/pll_altpll1.v Line: 44

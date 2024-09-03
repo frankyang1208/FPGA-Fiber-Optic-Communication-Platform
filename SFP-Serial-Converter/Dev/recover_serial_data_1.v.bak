@@ -1,0 +1,165 @@
+`timescale 1ns / 1ps
+
+`define NORMAL_MODE       1
+`define RING_MODE         0
+`define MASTER       1
+`define SLAVE        0
+
+
+module recover_serial_data_1( 
+             output  rx232,
+			 //output  rx485,
+			 output reg req,
+			 //output   tp,
+			 
+			 input rst_n,
+			 input mode,
+			 input master_slave,
+			 input rd_clk,    
+			 input wr_clk,
+			 input [47:0] appdata,
+			 input valid
+             ); 
+           
+//reg[7:0]  count;
+reg[19:0] data_232;
+reg[19:0] data_485;
+reg active_232;
+reg active_485;
+//reg rx232t, rx485t;
+
+reg [2:0] rd_state;
+reg reg_data;
+
+localparam 
+    req_data        = 3'd0,
+	get_data        = 3'd1,
+	check_data       = 3'd2;
+   
+assign rx232 =  reg_data; 
+//assign rx232 = data_232[10]; 
+//assign rx485 = (master==1'b0)? data_485[10] : 1'b1; 
+always @(posedge rd_clk or negedge rst_n)  
+begin
+    if (!rst_n) begin
+		reg_data <= 1'b1;
+	end
+	else begin
+	    if (mode == `NORMAL_MODE) begin
+	        reg_data <= data_232[10];
+	    end
+		else if (mode == `RING_MODE && master_slave == `MASTER) begin
+		    reg_data <= 1'b1;
+		end
+		else if (mode == `RING_MODE && master_slave == `SLAVE) begin
+		    reg_data <= data_232[10];
+		end
+		else begin
+		    reg_data <= 1'b1;
+		end
+	end	
+end
+
+
+
+always @(posedge rd_clk or negedge rst_n)  
+begin
+    if (!rst_n) begin
+		rd_state <= req_data;
+	end
+	else begin
+	    case (rd_state) 
+		req_data: begin
+		    if (valid) begin
+			    req <= 1'b1;
+				rd_state <= get_data;
+			end
+			else 
+			    req <= 1'b0;
+		end
+		
+		get_data: begin
+		    req   <= 1'b0;
+			if (appdata[38:36] == 3'b101) 
+			    data_232[10] = 1'b1;
+			else if (appdata[38:36] == 3'b010) 
+			    data_232[10] = 1'b0;
+			else 
+				 data_232[10] = appdata[37];
+				 /***
+            data_232[19:0] = appdata[47:28];
+			active_232 = appdata[27];
+			data_485[19:0] = appdata[26:7];
+			active_485 = appdata[6];
+			if (data_232[11:9] == 3'b101) 
+			    data_232[9] = 1'b1;
+			else if (data_232[11:9] == 3'b010) 
+			    data_232[9] = 1'b0;
+				***/
+			rd_state <= req_data;
+			//rd_state = check_data;
+		end
+		
+		check_data: begin
+		    if (data_232[11:9] == 3'b101) 
+			    data_232[9] = 1'b1;
+			else if (data_232[11:9] == 3'b010) 
+			    data_232[9] = 1'b0;
+			rd_state <= req_data;
+		end
+		endcase
+	end
+end
+
+//reg write_done;
+
+//always @(posedge wr_clk or negedge rst_n)  
+//begin
+//    if (!rst_n) begin
+//	    rx232t <= 1'b1;
+//		rx485t <= 1'b1;
+//	end
+//	else begin
+//		rx232t  <= data_232[9] & data_232[10];
+//		rx485t  <= data_485[9] & data_485[10];
+//	end	
+//end
+/***
+always @(*)  
+begin
+    if (master == 0) begin
+
+        if (active_232 && !active_485) 
+	    begin
+	        rx232 = rx232t;  
+	    	rx485 = rx232t;
+	    end
+	    else if (active_485 && !active_232) 
+	    begin
+	        rx232 = rx485t;
+	    	rx485 = rx485t;
+	    end
+	    else if (active_232 && active_485) 
+	    begin
+	        rx232 = rx232t;
+	    	rx485 = rx485t;
+	    end
+	    else begin
+	        rx232 = 1'b1; 
+            rx485 = 1'b1; 
+	    end
+		
+
+		rx232 = rx232t;  
+	    rx485 = rx232t;
+    end
+    else begin
+        rx232 = 1'b1; 
+        rx485 = 1'b1;    
+	end
+end
+***/
+
+
+endmodule                     
+

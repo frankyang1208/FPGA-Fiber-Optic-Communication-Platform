@@ -1,0 +1,16 @@
+Fitter Status : Successful - Tue Aug 01 11:20:43 2023
+Quartus Prime Version : 20.1.0 Build 711 06/05/2020 SJ Standard Edition
+Revision Name : hw
+Top-level Entity Name : hw
+Family : Cyclone 10 LP
+Device : 10CL006ZE144I8G
+Timing Models : Final
+Total logic elements : 599 / 6,272 ( 10 % )
+    Total combinational functions : 523 / 6,272 ( 8 % )
+    Dedicated logic registers : 384 / 6,272 ( 6 % )
+Total registers : 384
+Total pins : 60 / 89 ( 67 % )
+Total virtual pins : 0
+Total memory bits : 2,048 / 276,480 ( < 1 % )
+Embedded Multiplier 9-bit elements : 0 / 30 ( 0 % )
+Total PLLs : 1 / 2 ( 50 % )

@@ -1,0 +1,28 @@
+Info: Starting: Create block symbol file (.bsf)
+Info: qsys-generate E:\RLH_SFP\project\Dev_1G_FIBER\i2c.qsys --block-symbol-file --output-directory=E:\RLH_SFP\project\Dev_1G_FIBER\i2c --family="Cyclone 10 LP" --part=10CL006ZE144I8G
+Progress: Loading Dev_1G_FIBER/i2c.qsys
+Progress: Reading input file
+Progress: Adding i2cslave_to_avlmm_bridge_0 [altera_i2cslave_to_avlmm_bridge 18.0]
+Progress: Parameterizing module i2cslave_to_avlmm_bridge_0
+Progress: Building connections
+Progress: Parameterizing connections
+Progress: Validating
+Progress: Done reading input file
+Info: qsys-generate succeeded.
+Info: Finished: Create block symbol file (.bsf)
+Info: 
+Info: Starting: Create HDL design files for synthesis
+Info: qsys-generate E:\RLH_SFP\project\Dev_1G_FIBER\i2c.qsys --synthesis=VERILOG --output-directory=E:\RLH_SFP\project\Dev_1G_FIBER\i2c\synthesis --family="Cyclone 10 LP" --part=10CL006ZE144I8G
+Progress: Loading Dev_1G_FIBER/i2c.qsys
+Progress: Reading input file
+Progress: Adding i2cslave_to_avlmm_bridge_0 [altera_i2cslave_to_avlmm_bridge 18.0]
+Progress: Parameterizing module i2cslave_to_avlmm_bridge_0
+Progress: Building connections
+Progress: Parameterizing connections
+Progress: Validating
+Progress: Done reading input file
+Info: i2c: Generating i2c "i2c" for QUARTUS_SYNTH
+Info: i2cslave_to_avlmm_bridge_0: "i2c" instantiated altera_i2cslave_to_avlmm_bridge "i2cslave_to_avlmm_bridge_0"
+Info: i2c: Done "i2c" with 2 modules, 11 files
+Info: qsys-generate succeeded.
+Info: Finished: Create HDL design files for synthesis

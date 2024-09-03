@@ -1,0 +1,33 @@
+
+State Machine - |hw|adc_dac_reset:inst3|state
+Name state.FS_RST_END state.FS_KEEP_RST state.FS_RESET state.FS_START state.FS_END 
+state.FS_START 0 0 0 0 0 
+state.FS_RESET 0 0 1 1 0 
+state.FS_KEEP_RST 0 1 0 1 0 
+state.FS_RST_END 1 0 0 1 0 
+state.FS_END 0 0 0 1 1 
+
+State Machine - |hw|reset:inst13|state
+Name state.FS_RESET_START state.FS_RST_END state.FS_KEEP_LOW_RST 
+state.FS_RESET_START 0 0 0 
+state.FS_KEEP_LOW_RST 1 0 1 
+state.FS_RST_END 1 1 0 
+
+State Machine - |hw|ADCControl:inst|state
+Name state.FS_END state.FS_AVG state.FS_WAIT state.FS_READ_B state.FS_READ_A state.FS_RD_START state.FS_BUSY state.FS_CV_END state.FS_CV_START state.FS_START 
+state.FS_START 0 0 0 0 0 0 0 0 0 0 
+state.FS_CV_START 0 0 0 0 0 0 0 0 1 1 
+state.FS_CV_END 0 0 0 0 0 0 0 1 0 1 
+state.FS_BUSY 0 0 0 0 0 0 1 0 0 1 
+state.FS_RD_START 0 0 0 0 0 1 0 0 0 1 
+state.FS_READ_A 0 0 0 0 1 0 0 0 0 1 
+state.FS_READ_B 0 0 0 1 0 0 0 0 0 1 
+state.FS_WAIT 0 0 1 0 0 0 0 0 0 1 
+state.FS_AVG 0 1 0 0 0 0 0 0 0 1 
+state.FS_END 1 0 0 0 0 0 0 0 0 1 
+
+State Machine - |hw|transmitter:inst12|tx_state
+Name tx_state.REQ_DATA tx_state.TX_START tx_state.GET_DATA 
+tx_state.REQ_DATA 0 0 0 
+tx_state.GET_DATA 1 0 1 
+tx_state.TX_START 1 1 0 

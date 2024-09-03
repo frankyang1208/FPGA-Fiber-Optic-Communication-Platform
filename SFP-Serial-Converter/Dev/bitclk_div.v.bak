@@ -1,0 +1,121 @@
+`timescale 1ns / 1ps
+
+`define MODE_4W           0
+`define MODE_2W           1
+
+`define BAUD_2M_PULSE           50    
+`define BAUD_1M_PULSE           100
+`define BAUD_921K_PULSE         108
+`define BAUD_460K_PULSE         217 
+`define BAUD_256K_PULSE         390
+`define BAUD_230K_PULSE         434  
+`define BAUD_128K_PULSE         781   
+`define BAUD_115K_PULSE         868
+`define BAUD_57K_PULSE          1736
+`define BAUD_56K_PULSE          1786  
+`define BAUD_38K_PULSE          2604  
+`define BAUD_19K_PULSE          5208  
+`define BAUD_14K_PULSE          6944
+`define BAUD_9600_PULSE         10417 
+`define BAUD_4800_PULSE         20833 
+`define BAUD_2400_PULSE         41667 
+`define BAUD_1200_PULSE         83333 
+`define BAUD_600_PULSE          166667
+`define BAUD_300_PULSE          333333
+`define BAUD_110_PULSE          909090
+`define BAUD_0_PULSE            10000000
+
+module bitclk_div(
+		output wire clkout,
+		
+		input rst_n,
+		
+		input [31:0] bitrate,
+		input val,
+		input clk
+); 
+
+assign clkout = (num[0] == 1'b0) ? clk_even_out: clk_odd_out;
+//assign clkout =  clk_even_out;
+			 
+
+		   
+reg [1:0]  rd_bitrate_state;	
+reg [7:0]  num;      // "100M/bitrate"  is read from FIFO, 再除以16就是分频系数 )
+
+initial
+begin
+    num = 8'h6;  
+end
+
+
+always @(val,  bitrate)
+begin
+    num = 8'h6;
+    //if (val) 
+	//    num = bitrate;
+    //else 
+    //    num = 'bz;	
+end	
+
+reg clk_even_out;
+reg[31:0] cnt;
+
+always @(posedge clk or negedge rst_n)
+begin
+    if (!rst_n) begin
+        cnt     <= 0;
+        clk_even_out <= 1'b0;
+    end
+    else begin
+	    if (cnt == (num/2 - 1)) begin
+            cnt     <= 0;
+            clk_even_out <= ~clk_even_out;
+        end
+        else if (cnt == num - 1)
+           cnt <= cnt + 1;
+	end
+end
+ 
+reg  [31:0] cnt_p, cnt_n;  //posedge, negedge count
+reg  clk_p, clk_n;         //posedge, negedge generate clock
+wire clk_odd_out;
+//====================================================  clk_p unit
+always @(posedge clk or negedge rst_n) begin
+   if (!rst_n) begin
+       cnt_p  <= 0;
+       clk_p  <= 1'b0;
+   end
+   else if (cnt_p == (num-1)/2) begin
+       clk_p  <= ~clk_p;
+       cnt_p  <= cnt_p + 1;
+   end
+   else if (cnt_p == (num-1)) begin
+       cnt_p  <= 0;
+       clk_p  <= ~clk_p;
+   end
+   else
+       cnt_p  <= cnt_p + 1;
+end
+
+//====================================================  clk_n unit
+always @(negedge clk or negedge rst_n) begin
+   if (!rst_n) begin
+       cnt_n  <= 0;
+       clk_n  <= 1'b0;
+   end
+   else if (cnt_n == (num-1)/2) begin
+       clk_n  <= ~clk_n;
+       cnt_n  <= cnt_n + 1;
+   end  
+   else if (cnt_n == (num-1)) begin
+       cnt_n  <= 0;
+       clk_n  <= ~clk_n;
+   end
+   else
+       cnt_n  <= cnt_n + 1;   
+end
+
+assign clk_odd_out = clk_p | clk_n;
+
+endmodule

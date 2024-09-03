@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Thu Jun 13 10:15:38 2024
+Quartus Prime Version : 20.1.0 Build 711 06/05/2020 SJ Standard Edition
+Revision Name : RLH_SFP
+Top-level Entity Name : sfp_top
+Family : Cyclone 10 LP
+Total logic elements : 3,685
+    Total combinational functions : 3,057
+    Dedicated logic registers : 1,102
+Total registers : 1114
+Total pins : 26
+Total virtual pins : 0
+Total memory bits : 3,968
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 1

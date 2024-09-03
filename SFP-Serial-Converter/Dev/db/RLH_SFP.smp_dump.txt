@@ -1,0 +1,95 @@
+
+State Machine - |sfp_top|count_min_pulse:inst6|state
+Name state.FS_RESET state.FS_GET_MIN_CNTS state.FS_CHECK_RISING_EDGE state.FS_CHECK_FALLING_EDGE 
+state.FS_CHECK_FALLING_EDGE 0 0 0 0 
+state.FS_CHECK_RISING_EDGE 0 0 1 1 
+state.FS_GET_MIN_CNTS 0 1 0 1 
+state.FS_RESET 1 0 0 1 
+
+State Machine - |sfp_top|count_min_pulse:inst20|state
+Name state.FS_RESET state.FS_GET_MIN_CNTS state.FS_CHECK_RISING_EDGE state.FS_CHECK_FALLING_EDGE 
+state.FS_CHECK_FALLING_EDGE 0 0 0 0 
+state.FS_CHECK_RISING_EDGE 0 0 1 1 
+state.FS_GET_MIN_CNTS 0 1 0 1 
+state.FS_RESET 1 0 0 1 
+
+State Machine - |sfp_top|direction_rs485_state_machine:inst22|rs485_state
+Name rs485_state.FS_SET_2W_TX rs485_state.FS_CHECK_TX_DONE rs485_state.FS_CHECK_RX_DONE rs485_state.FS_SET_2W_RX rs485_state.FS_LINE_IDLE rs485_state.FS_INIT_WAIT 
+rs485_state.FS_INIT_WAIT 0 0 0 0 0 0 
+rs485_state.FS_LINE_IDLE 0 0 0 0 1 1 
+rs485_state.FS_SET_2W_RX 0 0 0 1 0 1 
+rs485_state.FS_CHECK_RX_DONE 0 0 1 0 0 1 
+rs485_state.FS_CHECK_TX_DONE 0 1 0 0 0 1 
+rs485_state.FS_SET_2W_TX 1 0 0 0 0 1 
+
+State Machine - |sfp_top|direction_rs485_state_machine:inst22|rd_output_bitrate_rs485_state
+Name rd_output_bitrate_rs485_state.FS_RD_OUTPUT_BITRATE_FIFO rd_output_bitrate_rs485_state.FS_OUTPUT_WAIT_PULSE rd_output_bitrate_rs485_state.FS_OUTPUT_RD_REQ 
+rd_output_bitrate_rs485_state.FS_OUTPUT_RD_REQ 0 0 0 
+rd_output_bitrate_rs485_state.FS_RD_OUTPUT_BITRATE_FIFO 1 0 1 
+rd_output_bitrate_rs485_state.FS_OUTPUT_WAIT_PULSE 0 1 1 
+
+State Machine - |sfp_top|direction_rs485_state_machine:inst22|rd_input_bitrate_rs485_state
+Name rd_input_bitrate_rs485_state.FS_RD_INPUT_BITRATE_FIFO rd_input_bitrate_rs485_state.FS_INPUT_WAIT_PULSE rd_input_bitrate_rs485_state.FS_INPUT_RD_REQ 
+rd_input_bitrate_rs485_state.FS_INPUT_RD_REQ 0 0 0 
+rd_input_bitrate_rs485_state.FS_RD_INPUT_BITRATE_FIFO 1 0 1 
+rd_input_bitrate_rs485_state.FS_INPUT_WAIT_PULSE 0 1 1 
+
+State Machine - |sfp_top|led:inst36|state
+Name state.FS_CHECK_FALLING_EDGE state.FS_LED_OFF_QUART_S state.FS_LED_ON_QUART_S 
+state.FS_CHECK_FALLING_EDGE 0 0 0 
+state.FS_LED_ON_QUART_S 1 0 1 
+state.FS_LED_OFF_QUART_S 1 1 0 
+
+State Machine - |sfp_top|led:inst34|state
+Name state.FS_CHECK_FALLING_EDGE state.FS_LED_OFF_QUART_S state.FS_LED_ON_QUART_S 
+state.FS_CHECK_FALLING_EDGE 0 0 0 
+state.FS_LED_ON_QUART_S 1 0 1 
+state.FS_LED_OFF_QUART_S 1 1 0 
+
+State Machine - |sfp_top|collect_serial_data:inst28|run_state
+Name run_state.FS_CHECK_SIGNAL run_state.FS_IDLE run_state.FS_WR_FIFO 
+run_state.FS_IDLE 0 0 0 
+run_state.FS_CHECK_SIGNAL 1 1 0 
+run_state.FS_WR_FIFO 0 1 1 
+
+State Machine - |sfp_top|udp_receive:inst17|ipreceive:b2v_inst|rx_state
+Name rx_state.FS_GET_APP_DATA rx_state.FS_IP_LAYER rx_state.FS_IP_Protocol rx_state.FS_GET_MAC rx_state.FS_SPD_D5 rx_state.FS_SIX_55 rx_state.FS_IDLE rx_state.FS_FINISH 
+rx_state.FS_IDLE 0 0 0 0 0 0 0 0 
+rx_state.FS_SIX_55 0 0 0 0 0 1 1 0 
+rx_state.FS_SPD_D5 0 0 0 0 1 0 1 0 
+rx_state.FS_GET_MAC 0 0 0 1 0 0 1 0 
+rx_state.FS_IP_Protocol 0 0 1 0 0 0 1 0 
+rx_state.FS_IP_LAYER 0 1 0 0 0 0 1 0 
+rx_state.FS_GET_APP_DATA 1 0 0 0 0 0 1 0 
+rx_state.FS_FINISH 0 0 0 0 0 0 1 1 
+
+State Machine - |sfp_top|dispatch_rx_data:inst9|run_state
+Name run_state.FS_IDLE run_state.FS_READ_SERIAL_DATA run_state.FS_REQ_SERIAL 
+run_state.FS_IDLE 0 0 0 
+run_state.FS_REQ_SERIAL 1 0 1 
+run_state.FS_READ_SERIAL_DATA 1 1 0 
+
+State Machine - |sfp_top|dispatch_rx_data:inst9|ring_run_state
+Name ring_run_state.FS_RING_IDLE ring_run_state.FS_RING_READ_SERIAL_DATA ring_run_state.FS_RING_REQ_SERIAL 
+ring_run_state.FS_RING_IDLE 0 0 0 
+ring_run_state.FS_RING_REQ_SERIAL 1 0 1 
+ring_run_state.FS_RING_READ_SERIAL_DATA 1 1 0 
+
+State Machine - |sfp_top|udp_send:inst13|ipsend:inst17|tx_state
+Name tx_state.FS_SEND_CRC tx_state.FS_SEND_DATA tx_state.FS_SEND_HEADER tx_state.FS_SEND_MAC tx_state.FS_SEND55 tx_state.FS_MAKE tx_state.FS_START tx_state.FS_READ_LOCAL_DATA tx_state.FS_READ_LINE_DATA tx_state.FS_IDLE 
+tx_state.FS_IDLE 0 0 0 0 0 0 0 0 0 0 
+tx_state.FS_READ_LINE_DATA 0 0 0 0 0 0 0 0 1 1 
+tx_state.FS_READ_LOCAL_DATA 0 0 0 0 0 0 0 1 0 1 
+tx_state.FS_START 0 0 0 0 0 0 1 0 0 1 
+tx_state.FS_MAKE 0 0 0 0 0 1 0 0 0 1 
+tx_state.FS_SEND55 0 0 0 0 1 0 0 0 0 1 
+tx_state.FS_SEND_MAC 0 0 0 1 0 0 0 0 0 1 
+tx_state.FS_SEND_HEADER 0 0 1 0 0 0 0 0 0 1 
+tx_state.FS_SEND_DATA 0 1 0 0 0 0 0 0 0 1 
+tx_state.FS_SEND_CRC 1 0 0 0 0 0 0 0 0 1 
+
+State Machine - |sfp_top|reset:inst15|state
+Name state.FS_RESET_START state.FS_RST_END state.FS_KEEP_LOW_RST 
+state.FS_RESET_START 0 0 0 
+state.FS_KEEP_LOW_RST 1 0 1 
+state.FS_RST_END 1 1 0 

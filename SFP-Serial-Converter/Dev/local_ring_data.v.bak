@@ -1,0 +1,24 @@
+module local_ring_data( 
+             output  wire   clk,
+             output  wire   wrreq,
+			 output wire [175:0] eth_data,
+             
+			 input rcv_mac_clk,
+			 input ring_wreq,
+			 input [175:0] ring_data,
+			 
+			 
+			 input local_clk,
+			 input local_wreq,			 
+			 input [175:0] local_data,
+			 
+			 input slave_mode
+             ); 
+			 
+	 
+ assign wreq = (slave_mode == 1)? ring_wreq : local_wreq; 
+ assign clk  = (slave_mode == 1)? rcv_mac_clk : local_clk; 
+ assign eth_data = (slave_mode == 1)? ring_data : local_data;
+
+endmodule                     
+

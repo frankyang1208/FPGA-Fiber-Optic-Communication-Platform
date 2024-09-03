@@ -1,0 +1,93 @@
+{
+	"partitions" : [
+		{
+			"name" : "Top",
+			"pins" : [
+				{
+					"name" : "FIBERLED",
+					"strict" : false
+				},
+				{
+					"name" : "ALARM",
+					"strict" : false
+				},
+				{
+					"name" : "RESET_N",
+					"strict" : false
+				},
+				{
+					"name" : "TX_CLK",
+					"strict" : false
+				},
+				{
+					"name" : "TX_CTRL",
+					"strict" : false
+				},
+				{
+					"name" : "POTS_SENDER",
+					"strict" : false
+				},
+				{
+					"name" : "TX_PIN",
+					"strict" : false
+				},
+				{
+					"name" : "CONNECTION",
+					"strict" : false
+				},
+				{
+					"name" : "CLK_TO_DB_TX",
+					"strict" : false
+				},
+				{
+					"name" : "RGMII_OUT[3]",
+					"strict" : false
+				},
+				{
+					"name" : "RGMII_OUT[2]",
+					"strict" : false
+				},
+				{
+					"name" : "RGMII_OUT[1]",
+					"strict" : false
+				},
+				{
+					"name" : "RGMII_OUT[0]",
+					"strict" : false
+				},
+				{
+					"name" : "RX_CLK",
+					"strict" : false
+				},
+				{
+					"name" : "RX_CTRL",
+					"strict" : false
+				},
+				{
+					"name" : "RGMII_IN[3]",
+					"strict" : false
+				},
+				{
+					"name" : "RGMII_IN[1]",
+					"strict" : false
+				},
+				{
+					"name" : "RGMII_IN[2]",
+					"strict" : false
+				},
+				{
+					"name" : "RGMII_IN[0]",
+					"strict" : false
+				},
+				{
+					"name" : "CLK_FROM_DB_RX",
+					"strict" : false
+				},
+				{
+					"name" : "RX_PIN",
+					"strict" : false
+				}
+			]
+		}
+	]
+}

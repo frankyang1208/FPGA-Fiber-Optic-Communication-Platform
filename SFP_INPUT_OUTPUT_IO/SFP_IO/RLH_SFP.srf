@@ -1,0 +1,7 @@
+{ "" "" "" "Output pins are stuck at VCC or GND" {  } {  } 0 13024 "" 0 0 "Design Software" 0 -1 0 ""}
+{ "" "" "" "Memory depth (16) in the design file differs from memory depth (14) in the Memory Initialization File \"E:/RLH_SFP/project/Dev_1G_FIBER/db/RLH_SFP.ram0_ipsend_d6926dce.hdl.mif\" -- setting initial value for remaining addresses to 0" {  } {  } 0 127005 "" 0 0 "Design Software" 0 -1 0 ""}
+{ "" "" "" "Synthesized away the following node(s):" {  } {  } 0 14284 "" 0 0 "Design Software" 0 -1 0 ""}
+{ "" "" "" "Net \"mac_addr.data_a\" at ipsend.v(29) has no driver or initial value, using a default initial value '0'" {  } {  } 0 10030 "" 0 0 "Design Software" 0 -1 0 ""}
+{ "" "" "" "Net \"mac_addr.waddr_a\" at ipsend.v(29) has no driver or initial value, using a default initial value '0'" {  } {  } 0 10030 "" 0 0 "Design Software" 0 -1 0 ""}
+{ "" "" "" "Net \"mac_addr.we_a\" at ipsend.v(29) has no driver or initial value, using a default initial value '0'" {  } {  } 0 10030 "" 0 0 "Design Software" 0 -1 0 ""}
+{ "" "" "" "1 hierarchies have connectivity warnings - see the Connectivity Checks report folder" {  } {  } 0 12241 "" 0 0 "Design Software" 0 -1 0 ""}

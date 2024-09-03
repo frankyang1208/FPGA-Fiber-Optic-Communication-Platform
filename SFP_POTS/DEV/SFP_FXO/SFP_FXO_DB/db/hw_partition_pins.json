@@ -1,0 +1,161 @@
+{
+	"partitions" : [
+		{
+			"name" : "Top",
+			"pins" : [
+				{
+					"name" : "TX_PIN",
+					"strict" : false
+				},
+				{
+					"name" : "CLK_TX",
+					"strict" : false
+				},
+				{
+					"name" : "DR_CH[3]",
+					"strict" : false
+				},
+				{
+					"name" : "DR_CH[2]",
+					"strict" : false
+				},
+				{
+					"name" : "DR_CH[1]",
+					"strict" : false
+				},
+				{
+					"name" : "DR_CH[0]",
+					"strict" : false
+				},
+				{
+					"name" : "FSR_CH[3]",
+					"strict" : false
+				},
+				{
+					"name" : "FSR_CH[2]",
+					"strict" : false
+				},
+				{
+					"name" : "FSR_CH[1]",
+					"strict" : false
+				},
+				{
+					"name" : "FSR_CH[0]",
+					"strict" : false
+				},
+				{
+					"name" : "FSX_CH[3]",
+					"strict" : false
+				},
+				{
+					"name" : "FSX_CH[2]",
+					"strict" : false
+				},
+				{
+					"name" : "FSX_CH[1]",
+					"strict" : false
+				},
+				{
+					"name" : "FSX_CH[0]",
+					"strict" : false
+				},
+				{
+					"name" : "LED[3]",
+					"strict" : false
+				},
+				{
+					"name" : "LED[2]",
+					"strict" : false
+				},
+				{
+					"name" : "LED[1]",
+					"strict" : false
+				},
+				{
+					"name" : "LED[0]",
+					"strict" : false
+				},
+				{
+					"name" : "RC_CH[3]",
+					"strict" : false
+				},
+				{
+					"name" : "RC_CH[2]",
+					"strict" : false
+				},
+				{
+					"name" : "RC_CH[1]",
+					"strict" : false
+				},
+				{
+					"name" : "RC_CH[0]",
+					"strict" : false
+				},
+				{
+					"name" : "CONNECTION",
+					"strict" : false
+				},
+				{
+					"name" : "SHK2_CH4",
+					"strict" : false
+				},
+				{
+					"name" : "SHK1_CH4",
+					"strict" : false
+				},
+				{
+					"name" : "SHK2_CH3",
+					"strict" : false
+				},
+				{
+					"name" : "SHK1_CH3",
+					"strict" : false
+				},
+				{
+					"name" : "SHK2_CH2",
+					"strict" : false
+				},
+				{
+					"name" : "SHK1_CH2",
+					"strict" : false
+				},
+				{
+					"name" : "SHK1_CH1",
+					"strict" : false
+				},
+				{
+					"name" : "SHK2_CH1",
+					"strict" : false
+				},
+				{
+					"name" : "SENDER",
+					"strict" : false
+				},
+				{
+					"name" : "CLK_RX",
+					"strict" : false
+				},
+				{
+					"name" : "DX_CH[0]",
+					"strict" : false
+				},
+				{
+					"name" : "RX_PIN",
+					"strict" : false
+				},
+				{
+					"name" : "DX_CH[1]",
+					"strict" : false
+				},
+				{
+					"name" : "DX_CH[3]",
+					"strict" : false
+				},
+				{
+					"name" : "DX_CH[2]",
+					"strict" : false
+				}
+			]
+		}
+	]
+}

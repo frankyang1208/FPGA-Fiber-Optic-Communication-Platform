@@ -1,0 +1,16 @@
+Fitter Status : Successful - Thu Jun 06 11:21:58 2024
+Quartus Prime Version : 20.1.0 Build 711 06/05/2020 SJ Standard Edition
+Revision Name : RLH_SFP
+Top-level Entity Name : sfp_top
+Family : Cyclone 10 LP
+Device : 10CL006ZE144I8G
+Timing Models : Final
+Total logic elements : 1,537 / 6,272 ( 25 % )
+    Total combinational functions : 1,042 / 6,272 ( 17 % )
+    Dedicated logic registers : 1,076 / 6,272 ( 17 % )
+Total registers : 1088
+Total pins : 23 / 89 ( 26 % )
+Total virtual pins : 0
+Total memory bits : 5,504 / 276,480 ( 2 % )
+Embedded Multiplier 9-bit elements : 0 / 30 ( 0 % )
+Total PLLs : 2 / 2 ( 100 % )

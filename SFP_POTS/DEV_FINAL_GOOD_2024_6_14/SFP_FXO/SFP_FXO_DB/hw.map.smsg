@@ -1,0 +1,5 @@
+Warning (10268): Verilog HDL information at receiver.v(49): always construct contains both blocking and non-blocking assignments File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/receiver.v Line: 49
+Warning (10268): Verilog HDL information at sipo.v(17): always construct contains both blocking and non-blocking assignments File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/sipo.v Line: 17
+Warning (10268): Verilog HDL information at transmitter.v(50): always construct contains both blocking and non-blocking assignments File: F:/Development/RLH_SFP/SFP_POTS/DEV/SFP_FXO/SFP_FXO_DB/transmitter.v Line: 50
+Warning (13024): Output pins are stuck at VCC or GND
+Warning (332060): Node: div256:inst6|out was determined to be a clock but was found without an associated clock assignment.

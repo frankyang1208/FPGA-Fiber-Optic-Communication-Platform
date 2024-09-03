@@ -1,0 +1,29 @@
+
+State Machine - |sfp_top|udp_receive:inst17|ipreceive:b2v_inst|rx_state
+Name rx_state.FS_GET_APP_DATA rx_state.FS_IP_LAYER rx_state.FS_IP_Protocol rx_state.FS_GET_MAC rx_state.FS_SPD_D5 rx_state.FS_SIX_55 rx_state.FS_IDLE rx_state.FS_FINISH 
+rx_state.FS_IDLE 0 0 0 0 0 0 0 0 
+rx_state.FS_SIX_55 0 0 0 0 0 1 1 0 
+rx_state.FS_SPD_D5 0 0 0 0 1 0 1 0 
+rx_state.FS_GET_MAC 0 0 0 1 0 0 1 0 
+rx_state.FS_IP_Protocol 0 0 1 0 0 0 1 0 
+rx_state.FS_IP_LAYER 0 1 0 0 0 0 1 0 
+rx_state.FS_GET_APP_DATA 1 0 0 0 0 0 1 0 
+rx_state.FS_FINISH 0 0 0 0 0 0 1 1 
+
+State Machine - |sfp_top|udp_send:inst13|ipsend:inst17|tx_state
+Name tx_state.FS_SEND_CRC tx_state.FS_SEND_DATA tx_state.FS_SEND_HEADER tx_state.FS_SEND_MAC tx_state.FS_SEND55 tx_state.FS_MAKE tx_state.FS_START tx_state.FS_READ_DATA tx_state.FS_IDLE 
+tx_state.FS_IDLE 0 0 0 0 0 0 0 0 0 
+tx_state.FS_READ_DATA 0 0 0 0 0 0 0 1 1 
+tx_state.FS_START 0 0 0 0 0 0 1 0 1 
+tx_state.FS_MAKE 0 0 0 0 0 1 0 0 1 
+tx_state.FS_SEND55 0 0 0 0 1 0 0 0 1 
+tx_state.FS_SEND_MAC 0 0 0 1 0 0 0 0 1 
+tx_state.FS_SEND_HEADER 0 0 1 0 0 0 0 0 1 
+tx_state.FS_SEND_DATA 0 1 0 0 0 0 0 0 1 
+tx_state.FS_SEND_CRC 1 0 0 0 0 0 0 0 1 
+
+State Machine - |sfp_top|reset:inst15|state
+Name state.FS_RESET_START state.FS_RST_END state.FS_KEEP_LOW_RST 
+state.FS_RESET_START 0 0 0 
+state.FS_KEEP_LOW_RST 1 0 1 
+state.FS_RST_END 1 1 0 

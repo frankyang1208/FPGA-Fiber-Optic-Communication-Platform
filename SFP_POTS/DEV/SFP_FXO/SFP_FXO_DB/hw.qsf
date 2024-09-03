@@ -1,0 +1,165 @@
+# -------------------------------------------------------------------------- #
+#
+# Copyright (C) 1991-2011 Altera Corporation
+# Your use of Altera Corporation's design tools, logic functions 
+# and other software and tools, and its AMPP partner logic 
+# functions, and any output files from any of the foregoing 
+# (including device programming or simulation files), and any 
+# associated documentation or information are expressly subject 
+# to the terms and conditions of the Altera Program License 
+# Subscription Agreement, Altera MegaCore Function License 
+# Agreement, or other applicable license agreement, including, 
+# without limitation, that your use is for the sole purpose of 
+# programming logic devices manufactured by Altera and sold by 
+# Altera or its authorized distributors.  Please refer to the 
+# applicable agreement for further details.
+#
+# -------------------------------------------------------------------------- #
+#
+# Quartus II 64-Bit
+# Version 11.0 Build 208 07/03/2011 Service Pack 1 SJ Full Version
+# Date created = 15:36:01  June 19, 2015
+#
+# -------------------------------------------------------------------------- #
+#
+# Notes:
+#
+# 1) The default values for assignments are stored in the file:
+#		hw_assignment_defaults.qdf
+#    If this file doesn't exist, see file:
+#		assignment_defaults.qdf
+#
+# 2) Altera recommends that you do not modify this file. This
+#    file is updated automatically by the Quartus II software
+#    and any changes you make may be lost or overwritten.
+#
+# -------------------------------------------------------------------------- #
+
+
+set_global_assignment -name FAMILY "Cyclone 10 LP"
+set_global_assignment -name DEVICE 10CL006ZE144I8G
+set_global_assignment -name TOP_LEVEL_ENTITY hw
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION "11.0 SP1"
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "15:36:01  JUNE 19, 2015"
+set_global_assignment -name LAST_QUARTUS_VERSION "20.1.0 Standard Edition"
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP "-40"
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 100
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 1
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name ENABLE_INIT_DONE_OUTPUT OFF
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "2.5 V"
+set_global_assignment -name USE_CONFIGURATION_DEVICE ON
+set_global_assignment -name CYCLONEIII_CONFIGURATION_DEVICE AUTO
+set_global_assignment -name CRC_ERROR_OPEN_DRAIN OFF
+set_global_assignment -name OUTPUT_IO_TIMING_NEAR_END_VMEAS "HALF VCCIO" -rise
+set_global_assignment -name OUTPUT_IO_TIMING_NEAR_END_VMEAS "HALF VCCIO" -fall
+set_global_assignment -name OUTPUT_IO_TIMING_FAR_END_VMEAS "HALF SIGNAL SWING" -rise
+set_global_assignment -name OUTPUT_IO_TIMING_FAR_END_VMEAS "HALF SIGNAL SWING" -fall
+set_location_assignment PIN_23 -to CLOCK
+set_location_assignment PIN_77 -to FXS_CS
+set_location_assignment PIN_142 -to MC
+set_location_assignment PIN_141 -to MCX
+set_location_assignment PIN_138 -to MCR
+set_location_assignment PIN_2 -to SHK1_CH1
+set_location_assignment PIN_3 -to SHK2_CH1
+set_location_assignment PIN_31 -to SHK1_CH2
+set_location_assignment PIN_32 -to SHK2_CH2
+set_location_assignment PIN_43 -to SHK1_CH3
+set_location_assignment PIN_44 -to SHK2_CH3
+set_location_assignment PIN_53 -to SHK1_CH4
+set_location_assignment PIN_54 -to SHK2_CH4
+set_location_assignment PIN_73 -to LED[0]
+set_location_assignment PIN_74 -to LED[1]
+set_location_assignment PIN_75 -to LED[2]
+set_location_assignment PIN_76 -to LED[3]
+set_global_assignment -name PHYSICAL_SYNTHESIS_EFFORT NORMAL
+set_location_assignment PIN_135 -to CH4_CUT
+set_location_assignment PIN_129 -to CH1_CUT
+set_location_assignment PIN_132 -to CH2_CUT
+set_location_assignment PIN_133 -to CH3_CUT
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"
+set_global_assignment -name PHYSICAL_SYNTHESIS_REGISTER_RETIMING ON
+set_global_assignment -name PHYSICAL_SYNTHESIS_COMBO_LOGIC_FOR_AREA ON
+set_location_assignment PIN_125 -to TP5
+set_location_assignment PIN_126 -to TP6
+set_location_assignment PIN_127 -to TP7
+set_location_assignment PIN_1 -to RC_CH[0]
+set_location_assignment PIN_7 -to DX_CH[0]
+set_location_assignment PIN_10 -to FSX_CH[0]
+set_location_assignment PIN_11 -to FSR_CH[0]
+set_location_assignment PIN_28 -to DR_CH[0]
+set_location_assignment PIN_124 -to RC_CH[1]
+set_location_assignment PIN_33 -to DX_CH[1]
+set_location_assignment PIN_34 -to FSX_CH[1]
+set_location_assignment PIN_38 -to FSR_CH[1]
+set_location_assignment PIN_39 -to DR_CH[1]
+set_location_assignment PIN_42 -to RC_CH[2]
+set_location_assignment PIN_46 -to DX_CH[2]
+set_location_assignment PIN_49 -to FSX_CH[2]
+set_location_assignment PIN_50 -to FSR_CH[2]
+set_location_assignment PIN_51 -to DR_CH[2]
+set_location_assignment PIN_52 -to RC_CH[3]
+set_location_assignment PIN_55 -to DX_CH[3]
+set_location_assignment PIN_58 -to FSX_CH[3]
+set_location_assignment PIN_59 -to FSR_CH[3]
+set_location_assignment PIN_60 -to DR_CH[3]
+set_location_assignment PIN_87 -to SENDER
+set_location_assignment PIN_100 -to CONNECTION
+set_location_assignment PIN_128 -to TP8
+set_location_assignment PIN_65 -to TX_PIN
+set_location_assignment PIN_66 -to RX_PIN
+set_location_assignment PIN_67 -to CLK_TX
+set_location_assignment PIN_106 -to CLK_RX
+set_global_assignment -name SDC_FILE hw.out.sdc
+set_global_assignment -name VERILOG_FILE phonectr_1.v
+set_global_assignment -name VERILOG_FILE receiver.v
+set_global_assignment -name VERILOG_FILE spi_fifo.v
+set_global_assignment -name VERILOG_FILE reset.v
+set_global_assignment -name VERILOG_FILE div321.v
+set_global_assignment -name VERILOG_FILE fifo.v
+set_global_assignment -name VERILOG_FILE sipo.v
+set_global_assignment -name VERILOG_FILE fxoled.v
+set_global_assignment -name VERILOG_FILE checklinecutoff.v
+set_global_assignment -name VERILOG_FILE checklinestatus.v
+set_global_assignment -name VERILOG_FILE div32.v
+set_global_assignment -name VERILOG_FILE piso.v
+set_global_assignment -name VERILOG_FILE Ctr.v
+set_global_assignment -name BDF_FILE hw.bdf
+set_global_assignment -name VERILOG_FILE hookcheck.v
+set_global_assignment -name VERILOG_FILE clk1s.v
+set_global_assignment -name VERILOG_FILE ctrled.v
+set_global_assignment -name VERILOG_FILE ringctr.v
+set_global_assignment -name VERILOG_FILE phone_task.v
+set_global_assignment -name VERILOG_FILE d.v
+set_global_assignment -name VERILOG_FILE clk.v
+set_global_assignment -name VERILOG_FILE div10.v
+set_global_assignment -name BDF_FILE conn_ctr.bdf
+set_global_assignment -name BDF_FILE changefxsLine.bdf
+set_global_assignment -name BDF_FILE checkcutoff.bdf
+set_global_assignment -name BDF_FILE bpiso.bdf
+set_global_assignment -name BDF_FILE phonectr.bdf
+set_global_assignment -name VERILOG_FILE div256.v
+set_global_assignment -name QIP_FILE pll20.qip
+set_global_assignment -name QIP_FILE PLL.qip
+set_global_assignment -name BDF_FILE channels.bdf
+set_global_assignment -name VERILOG_FILE transmitter.v
+set_global_assignment -name VERILOG_FILE fxs_ring.v
+set_global_assignment -name TIMING_ANALYZER_MULTICORNER_ANALYSIS ON
+set_global_assignment -name SMART_RECOMPILE ON
+set_global_assignment -name CYCLONEII_OPTIMIZATION_TECHNIQUE SPEED
+set_global_assignment -name PHYSICAL_SYNTHESIS_COMBO_LOGIC ON
+set_global_assignment -name PHYSICAL_SYNTHESIS_REGISTER_DUPLICATION ON
+set_global_assignment -name ROUTER_LCELL_INSERTION_AND_LOGIC_DUPLICATION ON
+set_global_assignment -name ROUTER_TIMING_OPTIMIZATION_LEVEL MAXIMUM
+set_global_assignment -name QII_AUTO_PACKED_REGISTERS NORMAL
+set_global_assignment -name FITTER_EFFORT "STANDARD FIT"
+set_global_assignment -name ADV_NETLIST_OPT_SYNTH_WYSIWYG_REMAP ON
+set_global_assignment -name MUX_RESTRUCTURE OFF
+set_global_assignment -name PHYSICAL_SYNTHESIS_ASYNCHRONOUS_SIGNAL_PIPELINING ON
+set_global_assignment -name ROUTER_CLOCKING_TOPOLOGY_ANALYSIS ON
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

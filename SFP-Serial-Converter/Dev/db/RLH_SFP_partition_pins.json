@@ -1,0 +1,117 @@
+{
+	"partitions" : [
+		{
+			"name" : "Top",
+			"pins" : [
+				{
+					"name" : "FIBERLED",
+					"strict" : false
+				},
+				{
+					"name" : "ALARM",
+					"strict" : false
+				},
+				{
+					"name" : "RESET_N",
+					"strict" : false
+				},
+				{
+					"name" : "TX_CLK",
+					"strict" : false
+				},
+				{
+					"name" : "TX_CTRL",
+					"strict" : false
+				},
+				{
+					"name" : "TX_LED",
+					"strict" : false
+				},
+				{
+					"name" : "RX_LED",
+					"strict" : false
+				},
+				{
+					"name" : "RX232",
+					"strict" : false
+				},
+				{
+					"name" : "INPUT4W_EN",
+					"strict" : false
+				},
+				{
+					"name" : "INPUT2W_EN",
+					"strict" : false
+				},
+				{
+					"name" : "OUTPUT2W_EN",
+					"strict" : false
+				},
+				{
+					"name" : "OUTPUT2W",
+					"strict" : false
+				},
+				{
+					"name" : "RGMII_OUT[3]",
+					"strict" : false
+				},
+				{
+					"name" : "RGMII_OUT[2]",
+					"strict" : false
+				},
+				{
+					"name" : "RGMII_OUT[1]",
+					"strict" : false
+				},
+				{
+					"name" : "RGMII_OUT[0]",
+					"strict" : false
+				},
+				{
+					"name" : "CONNECTION",
+					"strict" : false
+				},
+				{
+					"name" : "NORMAL_RING",
+					"strict" : false
+				},
+				{
+					"name" : "SWITCH24",
+					"strict" : false
+				},
+				{
+					"name" : "INPUT2W",
+					"strict" : false
+				},
+				{
+					"name" : "TX232",
+					"strict" : false
+				},
+				{
+					"name" : "INPUT4W",
+					"strict" : false
+				},
+				{
+					"name" : "RX_CTRL",
+					"strict" : false
+				},
+				{
+					"name" : "RGMII_IN[0]",
+					"strict" : false
+				},
+				{
+					"name" : "RGMII_IN[1]",
+					"strict" : false
+				},
+				{
+					"name" : "RGMII_IN[2]",
+					"strict" : false
+				},
+				{
+					"name" : "RGMII_IN[3]",
+					"strict" : false
+				}
+			]
+		}
+	]
+}

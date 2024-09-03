@@ -1,0 +1,288 @@
+/*
+WARNING: Do NOT edit the input and output ports in this file in a text
+editor if you plan to continue editing the block that represents it in
+the Block Editor! File corruption is VERY likely to occur.
+*/
+/*
+Copyright (C) 1991-2011 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+*/
+(header "symbol" (version "1.1"))
+(symbol
+	(rect 16 16 272 400)
+	(text "wire4data" (rect 5 0 68 12)(font "Arial" ))
+	(text "inst" (rect 8 368 36 380)(font "Arial" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "dx0" (rect 0 0 21 12)(font "Arial" ))
+		(text "dx0" (rect 21 27 42 39)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32)(line_width 1))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "dx1" (rect 0 0 21 12)(font "Arial" ))
+		(text "dx1" (rect 21 43 42 55)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48)(line_width 1))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "dx2" (rect 0 0 21 12)(font "Arial" ))
+		(text "dx2" (rect 21 59 42 71)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64)(line_width 1))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "dx3" (rect 0 0 21 12)(font "Arial" ))
+		(text "dx3" (rect 21 75 42 87)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80)(line_width 1))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "clk2m" (rect 0 0 35 12)(font "Arial" ))
+		(text "clk2m" (rect 21 91 56 103)(font "Arial" ))
+		(line (pt 0 96)(pt 16 96)(line_width 1))
+	)
+	(port
+		(pt 0 112)
+		(input)
+		(text "clk_rd" (rect 0 0 42 12)(font "Arial" ))
+		(text "clk_rd" (rect 21 107 63 119)(font "Arial" ))
+		(line (pt 0 112)(pt 16 112)(line_width 1))
+	)
+	(port
+		(pt 0 128)
+		(input)
+		(text "rd_req" (rect 0 0 42 12)(font "Arial" ))
+		(text "rd_req" (rect 21 123 63 135)(font "Arial" ))
+		(line (pt 0 128)(pt 16 128)(line_width 1))
+	)
+	(port
+		(pt 0 144)
+		(input)
+		(text "m0" (rect 0 0 14 12)(font "Arial" ))
+		(text "m0" (rect 21 139 35 151)(font "Arial" ))
+		(line (pt 0 144)(pt 16 144)(line_width 1))
+	)
+	(port
+		(pt 0 160)
+		(input)
+		(text "m1" (rect 0 0 14 12)(font "Arial" ))
+		(text "m1" (rect 21 155 35 167)(font "Arial" ))
+		(line (pt 0 160)(pt 16 160)(line_width 1))
+	)
+	(port
+		(pt 0 176)
+		(input)
+		(text "m2" (rect 0 0 14 12)(font "Arial" ))
+		(text "m2" (rect 21 171 35 183)(font "Arial" ))
+		(line (pt 0 176)(pt 16 176)(line_width 1))
+	)
+	(port
+		(pt 0 192)
+		(input)
+		(text "m3" (rect 0 0 14 12)(font "Arial" ))
+		(text "m3" (rect 21 187 35 199)(font "Arial" ))
+		(line (pt 0 192)(pt 16 192)(line_width 1))
+	)
+	(port
+		(pt 0 208)
+		(input)
+		(text "wrreq" (rect 0 0 35 12)(font "Arial" ))
+		(text "wrreq" (rect 21 203 56 215)(font "Arial" ))
+		(line (pt 0 208)(pt 16 208)(line_width 1))
+	)
+	(port
+		(pt 0 224)
+		(input)
+		(text "wr_clk" (rect 0 0 42 12)(font "Arial" ))
+		(text "wr_clk" (rect 21 219 63 231)(font "Arial" ))
+		(line (pt 0 224)(pt 16 224)(line_width 1))
+	)
+	(port
+		(pt 0 240)
+		(input)
+		(text "conn" (rect 0 0 28 12)(font "Arial" ))
+		(text "conn" (rect 21 235 49 247)(font "Arial" ))
+		(line (pt 0 240)(pt 16 240)(line_width 1))
+	)
+	(port
+		(pt 0 256)
+		(input)
+		(text "clk8k" (rect 0 0 35 12)(font "Arial" ))
+		(text "clk8k" (rect 21 251 56 263)(font "Arial" ))
+		(line (pt 0 256)(pt 16 256)(line_width 1))
+	)
+	(port
+		(pt 0 272)
+		(input)
+		(text "rxdata[35..0]" (rect 0 0 92 12)(font "Arial" ))
+		(text "rxdata[35..0]" (rect 21 267 113 279)(font "Arial" ))
+		(line (pt 0 272)(pt 16 272)(line_width 3))
+	)
+	(port
+		(pt 256 32)
+		(output)
+		(text "LED_E0" (rect 0 0 42 12)(font "Arial" ))
+		(text "LED_E0" (rect 193 27 235 39)(font "Arial" ))
+		(line (pt 256 32)(pt 240 32)(line_width 1))
+	)
+	(port
+		(pt 256 48)
+		(output)
+		(text "LED_E1" (rect 0 0 42 12)(font "Arial" ))
+		(text "LED_E1" (rect 193 43 235 55)(font "Arial" ))
+		(line (pt 256 48)(pt 240 48)(line_width 1))
+	)
+	(port
+		(pt 256 64)
+		(output)
+		(text "LED_E2" (rect 0 0 42 12)(font "Arial" ))
+		(text "LED_E2" (rect 193 59 235 71)(font "Arial" ))
+		(line (pt 256 64)(pt 240 64)(line_width 1))
+	)
+	(port
+		(pt 256 80)
+		(output)
+		(text "LED_E3" (rect 0 0 42 12)(font "Arial" ))
+		(text "LED_E3" (rect 193 75 235 87)(font "Arial" ))
+		(line (pt 256 80)(pt 240 80)(line_width 1))
+	)
+	(port
+		(pt 256 96)
+		(output)
+		(text "LED_M0" (rect 0 0 42 12)(font "Arial" ))
+		(text "LED_M0" (rect 193 91 235 103)(font "Arial" ))
+		(line (pt 256 96)(pt 240 96)(line_width 1))
+	)
+	(port
+		(pt 256 112)
+		(output)
+		(text "LED_M1" (rect 0 0 42 12)(font "Arial" ))
+		(text "LED_M1" (rect 193 107 235 119)(font "Arial" ))
+		(line (pt 256 112)(pt 240 112)(line_width 1))
+	)
+	(port
+		(pt 256 128)
+		(output)
+		(text "LED_M2" (rect 0 0 42 12)(font "Arial" ))
+		(text "LED_M2" (rect 193 123 235 135)(font "Arial" ))
+		(line (pt 256 128)(pt 240 128)(line_width 1))
+	)
+	(port
+		(pt 256 144)
+		(output)
+		(text "LED_M3" (rect 0 0 42 12)(font "Arial" ))
+		(text "LED_M3" (rect 193 139 235 151)(font "Arial" ))
+		(line (pt 256 144)(pt 240 144)(line_width 1))
+	)
+	(port
+		(pt 256 160)
+		(output)
+		(text "rd_ready" (rect 0 0 56 12)(font "Arial" ))
+		(text "rd_ready" (rect 179 155 235 167)(font "Arial" ))
+		(line (pt 256 160)(pt 240 160)(line_width 1))
+	)
+	(port
+		(pt 256 176)
+		(output)
+		(text "wrfull" (rect 0 0 42 12)(font "Arial" ))
+		(text "wrfull" (rect 193 171 235 183)(font "Arial" ))
+		(line (pt 256 176)(pt 240 176)(line_width 1))
+	)
+	(port
+		(pt 256 192)
+		(output)
+		(text "e0" (rect 0 0 14 12)(font "Arial" ))
+		(text "e0" (rect 221 187 235 199)(font "Arial" ))
+		(line (pt 256 192)(pt 240 192)(line_width 1))
+	)
+	(port
+		(pt 256 208)
+		(output)
+		(text "e1" (rect 0 0 14 12)(font "Arial" ))
+		(text "e1" (rect 221 203 235 215)(font "Arial" ))
+		(line (pt 256 208)(pt 240 208)(line_width 1))
+	)
+	(port
+		(pt 256 224)
+		(output)
+		(text "e2" (rect 0 0 14 12)(font "Arial" ))
+		(text "e2" (rect 221 219 235 231)(font "Arial" ))
+		(line (pt 256 224)(pt 240 224)(line_width 1))
+	)
+	(port
+		(pt 256 240)
+		(output)
+		(text "e3" (rect 0 0 14 12)(font "Arial" ))
+		(text "e3" (rect 221 235 235 247)(font "Arial" ))
+		(line (pt 256 240)(pt 240 240)(line_width 1))
+	)
+	(port
+		(pt 256 256)
+		(output)
+		(text "dr[3..0]" (rect 0 0 56 12)(font "Arial" ))
+		(text "dr[3..0]" (rect 179 251 235 263)(font "Arial" ))
+		(line (pt 256 256)(pt 240 256)(line_width 3))
+	)
+	(port
+		(pt 256 272)
+		(output)
+		(text "fsr[3..0]" (rect 0 0 63 12)(font "Arial" ))
+		(text "fsr[3..0]" (rect 172 267 235 279)(font "Arial" ))
+		(line (pt 256 272)(pt 240 272)(line_width 3))
+	)
+	(port
+		(pt 256 288)
+		(output)
+		(text "wire4data[35..0]" (rect 0 0 113 12)(font "Arial" ))
+		(text "wire4data[35..0]" (rect 122 283 235 295)(font "Arial" ))
+		(line (pt 256 288)(pt 240 288)(line_width 3))
+	)
+	(port
+		(pt 256 304)
+		(output)
+		(text "wire_fsx[3..0]" (rect 0 0 99 12)(font "Arial" ))
+		(text "wire_fsx[3..0]" (rect 136 299 235 311)(font "Arial" ))
+		(line (pt 256 304)(pt 240 304)(line_width 3))
+	)
+	(port
+		(pt 256 320)
+		(output)
+		(text "MCX" (rect 0 0 21 12)(font "Arial" ))
+		(text "MCX" (rect 214 315 235 327)(font "Arial" ))
+		(line (pt 256 320)(pt 240 320)(line_width 1))
+	)
+	(port
+		(pt 256 336)
+		(output)
+		(text "MC" (rect 0 0 14 12)(font "Arial" ))
+		(text "MC" (rect 221 331 235 343)(font "Arial" ))
+		(line (pt 256 336)(pt 240 336)(line_width 1))
+	)
+	(port
+		(pt 256 352)
+		(output)
+		(text "MCR" (rect 0 0 21 12)(font "Arial" ))
+		(text "MCR" (rect 214 347 235 359)(font "Arial" ))
+		(line (pt 256 352)(pt 240 352)(line_width 1))
+	)
+	(drawing
+		(rectangle (rect 16 16 240 368)(line_width 1))
+	)
+)

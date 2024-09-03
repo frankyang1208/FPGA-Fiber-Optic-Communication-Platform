@@ -1,0 +1,8 @@
+Warning (10268): Verilog HDL information at transmitter.v(47): always construct contains both blocking and non-blocking assignments File: F:/Development/RLH_SFP/SFP_POTS/DEV - Copy/SFP_FXO/SFP_FXO_MB_GOOD/transmitter.v Line: 47
+Warning (10268): Verilog HDL information at ipsend.v(83): always construct contains both blocking and non-blocking assignments File: F:/Development/RLH_SFP/SFP_POTS/DEV - Copy/SFP_FXO/SFP_FXO_MB_GOOD/ipsend.v Line: 83
+Warning (10268): Verilog HDL information at ipreceive.v(77): always construct contains both blocking and non-blocking assignments File: F:/Development/RLH_SFP/SFP_POTS/DEV - Copy/SFP_FXO/SFP_FXO_MB_GOOD/ipreceive.v Line: 77
+Warning (10268): Verilog HDL information at receiver.v(50): always construct contains both blocking and non-blocking assignments File: F:/Development/RLH_SFP/SFP_POTS/DEV - Copy/SFP_FXO/SFP_FXO_MB_GOOD/receiver.v Line: 50
+Warning (10030): Net "mac_addr.data_a" at ipsend.v(29) has no driver or initial value, using a default initial value '0' File: F:/Development/RLH_SFP/SFP_POTS/DEV - Copy/SFP_FXO/SFP_FXO_MB_GOOD/ipsend.v Line: 29
+Warning (10030): Net "mac_addr.waddr_a" at ipsend.v(29) has no driver or initial value, using a default initial value '0' File: F:/Development/RLH_SFP/SFP_POTS/DEV - Copy/SFP_FXO/SFP_FXO_MB_GOOD/ipsend.v Line: 29
+Warning (10030): Net "mac_addr.we_a" at ipsend.v(29) has no driver or initial value, using a default initial value '0' File: F:/Development/RLH_SFP/SFP_POTS/DEV - Copy/SFP_FXO/SFP_FXO_MB_GOOD/ipsend.v Line: 29
+Warning (13024): Output pins are stuck at VCC or GND

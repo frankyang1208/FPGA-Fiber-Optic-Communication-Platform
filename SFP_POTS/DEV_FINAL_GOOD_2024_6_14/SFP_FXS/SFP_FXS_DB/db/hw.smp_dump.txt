@@ -1,0 +1,88 @@
+
+State Machine - |hw|phone_task:inst14|fsm
+Name fsm.SMOUTPUT fsm.SMCHECK_FIRST fsm.SM1SDELAY 
+fsm.SMCHECK_FIRST 0 0 0 
+fsm.SM1SDELAY 0 1 1 
+fsm.SMOUTPUT 1 1 0 
+
+State Machine - |hw|phone_task:inst14|state
+Name state.idle state.silence state.tone 
+state.idle 0 0 0 
+state.tone 1 0 1 
+state.silence 1 1 0 
+
+State Machine - |hw|phone_task:inst22|fsm
+Name fsm.SMOUTPUT fsm.SMCHECK_FIRST fsm.SM1SDELAY 
+fsm.SMCHECK_FIRST 0 0 0 
+fsm.SM1SDELAY 0 1 1 
+fsm.SMOUTPUT 1 1 0 
+
+State Machine - |hw|phone_task:inst22|state
+Name state.idle state.silence state.tone 
+state.idle 0 0 0 
+state.tone 1 0 1 
+state.silence 1 1 0 
+
+State Machine - |hw|phone_task:inst26|fsm
+Name fsm.SMOUTPUT fsm.SMCHECK_FIRST fsm.SM1SDELAY 
+fsm.SMCHECK_FIRST 0 0 0 
+fsm.SM1SDELAY 0 1 1 
+fsm.SMOUTPUT 1 1 0 
+
+State Machine - |hw|phone_task:inst26|state
+Name state.idle state.silence state.tone 
+state.idle 0 0 0 
+state.tone 1 0 1 
+state.silence 1 1 0 
+
+State Machine - |hw|phone_task:inst5|fsm
+Name fsm.SMOUTPUT fsm.SMCHECK_FIRST fsm.SM1SDELAY 
+fsm.SMCHECK_FIRST 0 0 0 
+fsm.SM1SDELAY 0 1 1 
+fsm.SMOUTPUT 1 1 0 
+
+State Machine - |hw|phone_task:inst5|state
+Name state.idle state.silence state.tone 
+state.idle 0 0 0 
+state.tone 1 0 1 
+state.silence 1 1 0 
+
+State Machine - |hw|transmitter:inst12|tx_state
+Name tx_state.REQ_DATA tx_state.TX_START tx_state.GET_DATA 
+tx_state.REQ_DATA 0 0 0 
+tx_state.GET_DATA 1 0 1 
+tx_state.TX_START 1 1 0 
+
+State Machine - |hw|reset:inst13|state
+Name state.FS_RESET_START state.FS_RST_END state.FS_KEEP_LOW_RST 
+state.FS_RESET_START 0 0 0 
+state.FS_KEEP_LOW_RST 1 0 1 
+state.FS_RST_END 1 1 0 
+
+State Machine - |hw|checkcutoff:inst19|checklinecutoff:inst28|cutoff_fsm
+Name cutoff_fsm.SM2SWAIT cutoff_fsm.SMONHOOK cutoff_fsm.SM1SDELAY cutoff_fsm.SMCHECKING 
+cutoff_fsm.SMCHECKING 0 0 0 0 
+cutoff_fsm.SM1SDELAY 0 0 1 1 
+cutoff_fsm.SMONHOOK 0 1 0 1 
+cutoff_fsm.SM2SWAIT 1 0 0 1 
+
+State Machine - |hw|checkcutoff:inst19|checklinecutoff:inst23|cutoff_fsm
+Name cutoff_fsm.SM2SWAIT cutoff_fsm.SMONHOOK cutoff_fsm.SM1SDELAY cutoff_fsm.SMCHECKING 
+cutoff_fsm.SMCHECKING 0 0 0 0 
+cutoff_fsm.SM1SDELAY 0 0 1 1 
+cutoff_fsm.SMONHOOK 0 1 0 1 
+cutoff_fsm.SM2SWAIT 1 0 0 1 
+
+State Machine - |hw|checkcutoff:inst19|checklinecutoff:inst27|cutoff_fsm
+Name cutoff_fsm.SM2SWAIT cutoff_fsm.SMONHOOK cutoff_fsm.SM1SDELAY cutoff_fsm.SMCHECKING 
+cutoff_fsm.SMCHECKING 0 0 0 0 
+cutoff_fsm.SM1SDELAY 0 0 1 1 
+cutoff_fsm.SMONHOOK 0 1 0 1 
+cutoff_fsm.SM2SWAIT 1 0 0 1 
+
+State Machine - |hw|checkcutoff:inst19|checklinecutoff:inst19|cutoff_fsm
+Name cutoff_fsm.SM2SWAIT cutoff_fsm.SMONHOOK cutoff_fsm.SM1SDELAY cutoff_fsm.SMCHECKING 
+cutoff_fsm.SMCHECKING 0 0 0 0 
+cutoff_fsm.SM1SDELAY 0 0 1 1 
+cutoff_fsm.SMONHOOK 0 1 0 1 
+cutoff_fsm.SM2SWAIT 1 0 0 1 

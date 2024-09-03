@@ -1,0 +1,2 @@
+Warning (10268): Verilog HDL information at receiver.v(48): always construct contains both blocking and non-blocking assignments File: F:/Development/RLH_SFP/SFP_INPUT_OUTPUT_IO/SFP_IO/receiver.v Line: 48
+Warning (12241): 1 hierarchies have connectivity warnings - see the Connectivity Checks report folder

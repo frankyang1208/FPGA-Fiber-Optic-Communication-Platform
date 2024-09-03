@@ -1,0 +1,9 @@
+set_global_assignment -name IP_TOOL_NAME "ALTDDIO_OUT"
+set_global_assignment -name IP_TOOL_VERSION "11.0"
+set_global_assignment -name VERILOG_FILE [file join $::quartus(qip_path) "gmii_rgmii.v"]
+set_global_assignment -name MISC_FILE [file join $::quartus(qip_path) "gmii_rgmii.bsf"]
+set_global_assignment -name MISC_FILE [file join $::quartus(qip_path) "gmii_rgmii_inst.v"]
+set_global_assignment -name MISC_FILE [file join $::quartus(qip_path) "gmii_rgmii_bb.v"]
+set_global_assignment -name MISC_FILE [file join $::quartus(qip_path) "gmii_rgmii.inc"]
+set_global_assignment -name MISC_FILE [file join $::quartus(qip_path) "gmii_rgmii.cmp"]
+set_global_assignment -name MISC_FILE [file join $::quartus(qip_path) "gmii_rgmii.ppf"]
